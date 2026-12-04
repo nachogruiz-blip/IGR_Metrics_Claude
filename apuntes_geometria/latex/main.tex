@@ -1,0 +1,95 @@
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figuras/}}
+\setlist{itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{chapter}
+
+\definecolor{azul}{HTML}{1f4e79}
+\definecolor{rojo}{HTML}{c0504d}
+\definecolor{verde}{HTML}{4f9a5b}
+\definecolor{fondo}{HTML}{f4f6f9}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}[chapter]
+\newtheorem{proposicion}[teorema]{Proposición}
+\newtheorem{lema}[teorema]{Lema}
+\newtheorem{corolario}[teorema]{Corolario}
+\theoremstyle{definition}
+\newtheorem{definicion}[teorema]{Definición}
+\newtheorem{ejemplo}[teorema]{Ejemplo}
+\newtheorem{algoritmo}[teorema]{Algoritmo}
+\theoremstyle{remark}
+\newtheorem{observacion}[teorema]{Observación}
+
+\newtcolorbox{clave}[1][Idea clave]{colback=azul!5,colframe=azul,fonttitle=\bfseries,title={#1},breakable}
+\newtcolorbox{aviso}[1][Cuidado]{colback=rojo!5,colframe=rojo,fonttitle=\bfseries,title={#1},breakable}
+\newtcolorbox{codigo}[1][En el código]{colback=verde!5,colframe=verde,fonttitle=\bfseries,title={#1},breakable}
+\newtcolorbox{ejercicios}{colback=fondo,colframe=black!40,fonttitle=\bfseries,title=Ejercicios,breakable}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\py}[1]{\texttt{#1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Ric}{Ric}
+\DeclareMathOperator{\Scal}{Scal}
+\DeclareMathOperator{\grad}{grad}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\arcsinh}{arcsinh}
+\DeclareMathOperator{\arccosh}{arccosh}
+
+\title{\Huge\bfseries Análisis funcional y geometría diferencial\\[6pt]
+\Large Vectores covariantes y contravariantes, variedades riemannianas\\ y aplicaciones en física, estadística, procesos estocásticos y finanzas\\[14pt]
+\normalsize Apuntes de nivel de cuarto curso de grado y máster, con verificaciones numéricas en Python (\texttt{geodif})}
+\author{IGR Metrics}
+\date{Edición 0.1 · diciembre de 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+\frontmatter
+\maketitle
+\tableofcontents
+\mainmatter
+\input{capitulos/00_introduccion}
+\part{Análisis funcional}
+\input{capitulos/01_banach}
+\input{capitulos/02_hilbert}
+\input{capitulos/03_distribuciones_semigrupos}
+\input{capitulos/04_probabilidad_funcional}
+\part{Geometría diferencial}
+\input{capitulos/05_multilineal}
+\input{capitulos/06_variedades}
+\input{capitulos/07_riemann}
+\input{capitulos/08_lie}
+\part{Aplicaciones en física}
+\input{capitulos/09_mecanica}
+\input{capitulos/10_relatividad}
+\part{Estadística y procesos estocásticos}
+\input{capitulos/11_informacion}
+\input{capitulos/12_estocastica}
+\part{Finanzas}
+\input{capitulos/13_finanzas}
+\appendix
+\input{capitulos/A_formulario}
+\backmatter
+\input{capitulos/bibliografia}
+\end{document}

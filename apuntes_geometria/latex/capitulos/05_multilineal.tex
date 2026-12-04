@@ -1,0 +1,180 @@
+\chapter{Álgebra multilineal: vectores contravariantes y covariantes}\chaptermark{Álgebra multilineal}\label{cap:multilineal}
+
+Este capítulo es el corazón conceptual de los apuntes. Todo lo que sigue (variedades, relatividad,
+geometría de la información, carteras) usa sus reglas de transformación.
+
+\section{Espacio dual y bases duales}
+
+Sea $V$ un espacio vectorial real de dimensión $n$ y $V^*=\mathcal L(V,\R)$ su dual. Dada una base
+$(e_1,\dots,e_n)$ de $V$, la \emph{base dual} $(\varepsilon^1,\dots,\varepsilon^n)$ de $V^*$ está
+definida por $\varepsilon^i(e_j)=\delta^i_j$. Escribimos
+\[
+v=v^ie_i\in V,\qquad \alpha=\alpha_i\varepsilon^i\in V^*,\qquad v^i=\varepsilon^i(v),\quad \alpha_i=\alpha(e_i),
+\]
+y la evaluación es la \emph{contracción} $\alpha(v)=\alpha_iv^i$. Los elementos de $V$ se llaman
+\emph{vectores} y los de $V^*$ \emph{covectores} o \emph{formas lineales}.
+
+\begin{aviso}[Lo que no es un vector]
+Una lista de $n$ números no es un vector ni un covector: es la \emph{representación} de uno de ellos en
+una base. Lo que distingue a un vector de un covector es \emph{cómo cambia esa lista} cuando cambia la
+base. Pensar «un covector es un vector fila» es correcto en una base fija y engañoso en cuanto se
+cambia de base.
+\end{aviso}
+
+\section{Cambio de base: la regla de transformación}\label{sec:cambiobase}
+
+Sea una nueva base $e'_j=A^i_{\ j}e_i$, con $A=(A^i_{\ j})$ invertible: las \emph{columnas} de $A$ son los
+vectores nuevos escritos en la base antigua.
+\begin{equation}\label{eq:cambiobase}
+e'_j=A^i_{\ j}\,e_i .
+\end{equation}
+
+\begin{proposicion}[co- y contravarianza]\label{prop:covcontra}
+Con el cambio de base~\eqref{eq:cambiobase}:
+\begin{align*}
+\text{base dual:}\quad & \varepsilon'^j=(A^{-1})^j_{\ i}\,\varepsilon^i,\\
+\text{componentes de un vector:}\quad & v'^j=(A^{-1})^j_{\ i}\,v^i\qquad(\text{\emph{contravariantes}}),\\
+\text{componentes de un covector:}\quad & \alpha'_j=\alpha_i\,A^i_{\ j}\qquad(\text{\emph{covariantes}}).
+\end{align*}
+\end{proposicion}
+
+\begin{proof}
+$v=v'^je'_j=v'^jA^i_{\ j}e_i$, luego $v^i=A^i_{\ j}v'^j$ y $v'=A^{-1}v$. Para el covector,
+$\alpha'_j=\alpha(e'_j)=\alpha(A^i_{\ j}e_i)=A^i_{\ j}\alpha_i$. La base dual se obtiene imponiendo
+$\varepsilon'^j(e'_k)=\delta^j_k$.
+\end{proof}
+
+Los nombres vienen de comparar con la base: los covectores \emph{co-varían} con ella (misma matriz $A$),
+los vectores \emph{contra-varían} (matriz inversa). La contracción es invariante:
+\begin{equation}\label{eq:contraccion}
+\alpha'_jv'^j=\alpha_iA^i_{\ j}(A^{-1})^j_{\ k}v^k=\alpha_iv^i .
+\end{equation}
+
+\begin{ejemplo}[cambio de unidades]
+Si medimos longitudes en centímetros en vez de metros, $e'=\frac1{100}e$ ($A=\frac1{100}$). Un
+desplazamiento de $2$\,m pasa a tener componente $v'=200$ (contravariante: la componente crece cuando
+la base encoge). Un gradiente de temperatura de $3$\,K/m pasa a $\alpha'=0.03$\,K/cm (covariante: varía
+como la base). El producto $\alpha v=6$\,K no cambia.
+\end{ejemplo}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{f01_covariante}
+\caption{Un vector $v$ (flecha) y un covector $\alpha$ (familia de rectas $\alpha=\text{cte.}$) en dos
+bases. Las componentes cambian con reglas opuestas, pero $\alpha_iv^i$ (cuántas rectas de nivel cruza
+la flecha) es el mismo número. (\texttt{f01})}
+\end{figure}
+
+\begin{clave}[Imagen geométrica]
+Un vector es una \emph{flecha}; un covector es una \emph{pila de hiperplanos paralelos equiespaciados}
+(sus conjuntos de nivel). $\alpha(v)$ cuenta cuántos hiperplanos atraviesa la flecha. El gradiente de una
+función es naturalmente un covector: sus curvas de nivel ya están ahí antes de elegir ningún producto
+escalar.
+\end{clave}
+
+\section{Tensores}
+
+\begin{definicion}
+Un \emph{tensor de tipo $(r,s)$} es una aplicación multilineal
+$T:\underbrace{V^*\times\dots\times V^*}_{r}\times\underbrace{V\times\dots\times V}_{s}\to\R$; equivalentemente
+un elemento de $V^{\otimes r}\otimes V^{*\otimes s}$. Sus componentes son
+$T^{i_1\dots i_r}_{\ j_1\dots j_s}=T(\varepsilon^{i_1},\dots,\varepsilon^{i_r},e_{j_1},\dots,e_{j_s})$ y se
+transforman con un factor $A^{-1}$ por cada índice superior y un factor $A$ por cada índice inferior:
+\begin{equation}\label{eq:tensor}
+T'^{\,k_1\dots}_{\ \ l_1\dots}=(A^{-1})^{k_1}_{\ i_1}\cdots A^{j_1}_{\ l_1}\cdots\ T^{i_1\dots}_{\ j_1\dots}.
+\end{equation}
+\end{definicion}
+
+\begin{ejemplo}
+\begin{itemize}
+\item Tipo $(1,1)$: endomorfismos de $V$, $T'=A^{-1}TA$ (semejanza). La traza $T^i_{\ i}$ es una contracción
+  y por tanto invariante.
+\item Tipo $(0,2)$: formas bilineales, $B'=A^\top BA$ (congruencia). Un producto escalar, la matriz de
+  covarianza de unos rendimientos (§\ref{sec:carteras}), la métrica de Fisher.
+\item Tipo $(2,0)$: $B'^{-1}=A^{-1}B^{-1}A^{-\top}$; la inversa de una métrica, la matriz de difusión
+  $a^{ij}=\sigma^i_{\ k}\sigma^j_{\ k}$ de una EDE.
+\end{itemize}
+\end{ejemplo}
+
+\begin{aviso}
+Endomorfismos y formas bilineales se representan ambos con matrices cuadradas, pero se transforman de
+forma distinta ($A^{-1}TA$ frente a $A^\top BA$). Por eso los \emph{autovalores} de una forma bilineal
+no son invariantes: sólo tienen sentido relativos a otra forma (problema generalizado
+$Bv=\lambda Gv$). Los autovalores de una matriz de covarianza dependen de las unidades de cada activo;
+los de $\Sigma_1^{-1}\Sigma_2$, no.
+\end{aviso}
+
+\section{Métricas e isomorfismos musicales}\label{sec:musical}
+
+Un \emph{producto escalar} es un tensor $(0,2)$ simétrico definido positivo $g_{ij}$. Define el
+isomorfismo $\flat:V\to V^*$, $v\mapsto g(v,\cdot)$, cuya inversa es $\sharp$:
+\[
+v_i=g_{ij}v^j\quad(\text{bajar el índice}),\qquad \alpha^i=g^{ij}\alpha_j\quad(\text{subir el índice}),
+\qquad g^{ik}g_{kj}=\delta^i_j .
+\]
+Estas operaciones \emph{conmutan} con los cambios de base (son tensoriales), pero dependen de $g$: con
+otra métrica, el mismo covector produce otro vector. Ésta es la raíz del concepto de gradiente.
+
+\begin{definicion}
+El \emph{gradiente} de $f$ respecto de $g$ es el vector $\grad f=(\dd f)^\sharp$, con componentes
+$(\grad f)^i=g^{ij}\partial_jf$.
+\end{definicion}
+
+\begin{ejemplo}[coordenadas polares]
+En $\R^2$ con $x=r\cos\theta$, $y=r\sin\theta$, la métrica euclídea es $\dd r^2+r^2\dd\theta^2$ y
+$\dd f=\partial_rf\,\dd r+\partial_\theta f\,\dd\theta$, pero
+$\grad f=\partial_rf\,\partial_r+r^{-2}\partial_\theta f\,\partial_\theta$. Escribir
+$(\partial_rf,\partial_\theta f)$ como «el gradiente» es un error dimensional ($\partial_\theta f$ y
+$\partial_r f$ ni siquiera tienen las mismas unidades).
+\end{ejemplo}
+
+\begin{codigo}
+\py{geodif.tensors}: \py{vector\_components} ($A^{-1}v$), \py{covector\_components} ($\alpha A$),
+\py{bilinear\_components} ($A^\top gA$), \py{inverse\_bilinear\_components}, \py{lower}, \py{raise\_},
+\py{pairing}, \py{wedge2}. Los tests verifican la invariancia de $\alpha_iv^i$ y de $g_{ij}v^iv^j$, y que
+bajar un índice conmuta con el cambio de base.
+\end{codigo}
+
+\section{Álgebra exterior y volúmenes}\label{sec:exterior}
+
+Las $k$-formas son los tensores $(0,k)$ alternados, $\Lambda^kV^*$, de dimensión $\binom nk$. El
+\emph{producto exterior} de covectores es
+$(\alpha\wedge\beta)(u,v)=\alpha(u)\beta(v)-\alpha(v)\beta(u)$, y en general
+$\varepsilon^{i_1}\wedge\dots\wedge\varepsilon^{i_k}(v_1,\dots,v_k)=\det(\varepsilon^{i_a}(v_b))$.
+
+\begin{proposicion}
+$\Lambda^nV^*$ tiene dimensión 1 y $\varepsilon'^1\wedge\dots\wedge\varepsilon'^n=\det(A)^{-1}\,\varepsilon^1\wedge\dots\wedge\varepsilon^n$.
+La \emph{forma de volumen} de una métrica, $\mathrm{vol}_g=\sqrt{\det g}\,\varepsilon^1\wedge\dots\wedge\varepsilon^n$,
+no depende de la base (orientada), porque $\sqrt{\det g'}=|\det A|\sqrt{\det g}$.
+\end{proposicion}
+
+Las magnitudes que se transforman con una potencia de $\det A$ se llaman \emph{densidades tensoriales};
+la densidad de probabilidad de un vector aleatorio es una de ellas (fórmula del cambio de variable), lo
+que explica por qué la moda de una densidad no es invariante por reparametrización y la mediana sí.
+
+\section{Resumen de reglas}
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Objeto & Componentes & Se transforma con\\
+\midrule
+Vector (velocidad, posición de cartera) & $v^i$ & $A^{-1}$\\
+Covector (gradiente, momento, precio, $\mu$) & $\alpha_i$ & $A$ (como la base)\\
+Forma bilineal (métrica, covarianza $\Sigma$) & $g_{ij}$ & $A^\top gA$\\
+Métrica inversa (difusión $a=\sigma\sigma^\top$) & $g^{ij}$ & $A^{-1}g^{-1}A^{-\top}$\\
+Endomorfismo & $T^i_{\ j}$ & $A^{-1}TA$\\
+Forma de volumen, densidad & $\rho$ & $|\det A|^{\pm1}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Demuestra que $\delta^i_j$ es un tensor $(1,1)$ con las mismas componentes en toda base, pero
+  que $\delta_{ij}$ no es un tensor $(0,2)$ invariante salvo para cambios ortogonales.
+\item Prueba que el producto tensorial de un vector y un covector, $v^i\alpha_j$, es un
+  endomorfismo de rango 1 y que su traza es $\alpha(v)$.
+\item Sea $\Sigma$ simétrica definida positiva. Prueba que los autovalores de $\Sigma$ cambian bajo
+  $\Sigma\mapsto D\Sigma D$ con $D$ diagonal (cambio de divisa o de unidad de cada activo) pero los
+  de la matriz de correlación no. ¿Qué tensor es la correlación?
+\end{enumerate}
+\end{ejercicios}

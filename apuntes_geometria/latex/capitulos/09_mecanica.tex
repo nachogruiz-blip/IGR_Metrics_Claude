@@ -1,0 +1,81 @@
+\chapter{Mecánica geométrica}\label{cap:mecanica}
+
+\section{Mecánica lagrangiana en el fibrado tangente}
+
+Un sistema mecánico con espacio de configuraciones $Q$ (una variedad: el péndulo doble vive en el toro
+$T^2$, el sólido rígido en $SO(3)$) tiene estados $(q,\dot q)\in TQ$: la velocidad es un \emph{vector}
+tangente. Un lagrangiano es una función $L:TQ\to\R$, típicamente
+\[
+L(q,\dot q)=\tfrac12g_{ij}(q)\dot q^i\dot q^j-V(q),
+\]
+donde la energía cinética define una métrica riemanniana en $Q$ (la \emph{métrica de masas}). El
+principio de Hamilton $\delta\int L\,\dd t=0$ da las ecuaciones de Euler--Lagrange
+$\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q^k}=\frac{\partial L}{\partial q^k}$, que para este $L$
+son
+\[
+\ddot q^k+\Gamma^k_{ij}\dot q^i\dot q^j=-g^{kl}\partial_lV .
+\]
+Sin potencial, el movimiento es geodésico (principio de Jacobi--Maupertuis). La fuerza
+$-\partial_lV$ es un covector (la diferencial de la energía potencial); para obtener una aceleración (un
+vector) hay que subir el índice con la inversa de la métrica de masas: es la segunda ley de Newton
+escrita covariantemente, $m\,a=F$ con $m$ como métrica.
+
+\section{Mecánica hamiltoniana en el fibrado cotangente}
+
+\begin{definicion}
+La \emph{transformada de Legendre} $\mathbb FL:TQ\to T^*Q$ es $p_i=\partial L/\partial\dot q^i$. Para
+el $L$ anterior, $p_i=g_{ij}\dot q^j$: \textbf{el momento es la velocidad con el índice bajado}. El
+hamiltoniano es $H=p_i\dot q^i-L=\frac12g^{ij}p_ip_j+V$.
+\end{definicion}
+
+\begin{clave}[{Velocidad contravariante, momento covariante}]
+La velocidad pertenece a $T_qQ$ y el momento a $T_q^*Q$. El trabajo virtual $p_i\delta q^i$ es la
+contracción de un covector con un vector y no depende de las coordenadas. Por eso el momento conjugado
+a un ángulo es un momento angular y el conjugado a una longitud es un momento lineal: las unidades
+de $p_i$ son las de «energía por unidad de $q^i$».
+\end{clave}
+
+\section{Estructura simpléctica}\label{sec:simplectica}
+
+$T^*Q$ tiene una 1-forma canónica $\theta=p_i\dd q^i$ (forma de Liouville), definida sin coordenadas
+por $\theta_{(q,p)}(v)=p(\dd\pi\,v)$, y la 2-forma $\omega=-\dd\theta=\dd q^i\wedge\dd p_i$, cerrada y no
+degenerada: una \emph{forma simpléctica}. El campo hamiltoniano $X_H$ se define por
+$\iota_{X_H}\omega=\dd H$ y en coordenadas da las ecuaciones de Hamilton
+\[
+\dot q^i=\frac{\partial H}{\partial p_i},\qquad \dot p_i=-\frac{\partial H}{\partial q^i}.
+\]
+Aquí $\omega$ hace el papel que $g$ hacía en el gradiente: convierte el covector $\dd H$ en un vector,
+pero es \emph{antisimétrica}, de modo que $\dd H(X_H)=\omega(X_H,X_H)=0$ y la energía se conserva.
+
+\begin{teorema}[Liouville]
+El flujo hamiltoniano preserva $\omega$ y, por tanto, el volumen de fase $\omega^n/n!$.
+\end{teorema}
+
+El corchete de Poisson $\{f,h\}=\omega(X_f,X_h)=\partial_{q^i}f\,\partial_{p_i}h-\partial_{p_i}f\,\partial_{q^i}h$
+da $\dot f=\{f,H\}$; la cuantización canónica lo sustituye por $\frac1{i\hbar}[\hat f,\hat h]$ entre
+operadores autoadjuntos (§\ref{sec:noacotados}).
+
+\section{Integradores simplécticos}\label{sec:integradores}
+
+Un integrador numérico es \emph{simpléctico} si cada paso es una transformación simpléctica. El Euler
+simpléctico $p_{n+1}=p_n-h\,V'(q_n)$, $q_{n+1}=q_n+h\,p_{n+1}/m$ lo es (composición de dos cizallas,
+cada una de jacobiano 1); el Euler explícito no: para el oscilador armónico multiplica el área de fase
+por $1+h^2$ en cada paso y la energía crece exponencialmente. Los integradores simplécticos conservan
+una energía modificada $\tilde H=H+O(h)$ durante tiempos exponencialmente largos (análisis de error
+regresivo) y son la base del Monte Carlo hamiltoniano (HMC) en estadística bayesiana, donde la
+conservación del volumen hace trivial la corrección de Metropolis.
+
+\begin{codigo}
+\py{geodif.physics.symplectic\_euler} y \py{explicit\_euler}: el test calcula el jacobiano del flujo
+discreto del oscilador tras 50 pasos ($\det=1$ exacto frente a $(1+h^2)^{50}$).
+\end{codigo}
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Escribe el lagrangiano del péndulo esférico en $(\theta,\phi)$, la métrica de masas y el momento
+  conjugado a $\phi$; identifica la cantidad conservada.
+\item Prueba que $\omega=\dd q\wedge\dd p$ es invariante por el cambio $(q,p)\mapsto(q',p')$ inducido por
+  un cambio de coordenadas $q'=\varphi(q)$ en $Q$ (con $p'=p\,/\varphi'(q)$: el momento es covariante).
+\item Implementa el integrador de Störmer--Verlet (leapfrog) y comprueba que es simpléctico y de orden 2.
+\end{enumerate}
+\end{ejercicios}

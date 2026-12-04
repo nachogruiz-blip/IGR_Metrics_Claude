@@ -1,0 +1,144 @@
+\chapter{Variedades riemannianas}\label{cap:riemann}
+
+\section{Métricas riemannianas}
+
+Una \emph{métrica riemanniana} es un campo tensorial $(0,2)$ simétrico definido positivo
+$g=g_{ij}\dd x^i\otimes\dd x^j$, que escribimos $\dd s^2=g_{ij}\dd x^i\dd x^j$. Si sólo es no
+degenerado se habla de métrica \emph{pseudo-riemanniana} (relatividad, cap.~\ref{cap:relatividad}).
+La longitud de una curva es $L(\gamma)=\int\sqrt{g(\dot\gamma,\dot\gamma)}\,\dd t$ y la distancia
+$d(p,q)$ el ínfimo de longitudes.
+
+\begin{ejemplo}[métricas modelo]\label{ej:modelos}
+\begin{itemize}
+\item Esfera de radio $r$: $\dd s^2=r^2(\dd\theta^2+\sin^2\theta\,\dd\phi^2)$, curvatura $K=1/r^2$.
+\item Semiplano de Poincaré $\mathbb H=\{(x,y):y>0\}$: $\dd s^2=(\dd x^2+\dd y^2)/y^2$, $K=-1$, con
+  distancia
+  \begin{equation}\label{eq:dhip}
+  d_{\mathbb H}(p,q)=\arccosh\Big(1+\frac{|p-q|^2}{2p_yq_y}\Big).
+  \end{equation}
+  Con $\dd s^2=(\dd x^2+\dd y^2)/(c^2y^2)$ la curvatura es $-c^2$ y las distancias se dividen por $c$.
+\item Métrica inducida por una inmersión $f:U\to\R^N$: $g=Df^\top Df$ (pull-back de la euclídea).
+\end{itemize}
+\end{ejemplo}
+
+\section{Conexión de Levi-Civita y símbolos de Christoffel}\label{sec:christoffel}
+
+La derivada direccional de un campo vectorial \emph{no} es tensorial en coordenadas curvilíneas: las
+derivadas $\partial_iX^k$ no se transforman como un tensor porque la base $\partial_k$ cambia de punto
+a punto. Una \emph{conexión afín} $\nabla$ corrige esto: es un operador
+$\nabla:\mathfrak X\times\mathfrak X\to\mathfrak X$, $C^\infty$-lineal en la primera variable y de Leibniz
+en la segunda. En coordenadas, $\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k$ y
+\[
+\nabla_iX^k=\partial_iX^k+\Gamma^k_{ij}X^j,\qquad \nabla_i\alpha_k=\partial_i\alpha_k-\Gamma^j_{ik}\alpha_j .
+\]
+Los $\Gamma^k_{ij}$ \emph{no} son un tensor: su ley de transformación tiene un término inhomogéneo con
+segundas derivadas del cambio de carta, que cancela exactamente el de $\partial_iX^k$.
+
+\begin{teorema}[fundamental de la geometría riemanniana]\label{teo:levicivita}
+Existe una única conexión simétrica ($\Gamma^k_{ij}=\Gamma^k_{ji}$) y compatible con la métrica
+($\nabla g=0$): la de Levi-Civita, con
+\begin{equation}\label{eq:christoffel}
+\Gamma^k_{ij}=\tfrac12g^{kl}\big(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij}\big).
+\end{equation}
+\end{teorema}
+
+\begin{proof}
+Se escribe $\partial_ig_{jl}=\Gamma_{l,ij}+\Gamma_{j,il}$ (compatibilidad, con $\Gamma_{l,ij}=g_{lk}\Gamma^k_{ij}$),
+se permutan cíclicamente los índices, se suman dos y se resta la tercera usando la simetría.
+\end{proof}
+
+\begin{ejemplo}[esfera]\label{ej:christoffelesfera}
+Para $g=\mathrm{diag}(1,\sin^2\theta)$: $\Gamma^\theta_{\phi\phi}=-\sin\theta\cos\theta$,
+$\Gamma^\phi_{\theta\phi}=\Gamma^\phi_{\phi\theta}=\cot\theta$, y el resto nulos.
+\end{ejemplo}
+
+\section{Transporte paralelo y geodésicas}\label{sec:geodesicas}
+
+Un campo $V$ a lo largo de $\gamma$ es \emph{paralelo} si $D_tV=0$:
+\begin{equation}\label{eq:paralelo}
+\dot V^k+\Gamma^k_{ij}\dot\gamma^iV^j=0 .
+\end{equation}
+Por la compatibilidad con $g$, el transporte paralelo es una isometría entre espacios tangentes. Una
+\emph{geodésica} es una curva cuya velocidad es paralela:
+\begin{equation}\label{eq:geodesica}
+\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0 .
+\end{equation}
+Son los puntos críticos de la energía $\frac12\int g(\dot\gamma,\dot\gamma)\dd t$ (las
+ecuaciones~\eqref{eq:geodesica} son sus ecuaciones de Euler--Lagrange) y localmente minimizan la
+longitud. La aplicación exponencial $\exp_p(v)=\gamma_v(1)$ es un difeomorfismo local (coordenadas
+normales, donde $g_{ij}(p)=\delta_{ij}$ y $\Gamma^k_{ij}(p)=0$).
+
+\begin{teorema}[Hopf--Rinow]
+Para $M$ conexa son equivalentes: $(M,d)$ es completo; las geodésicas están definidas en todo $\R$;
+los cerrados acotados son compactos. Entonces dos puntos cualesquiera se unen por una geodésica
+minimizante.
+\end{teorema}
+
+\begin{ejemplo}[holonomía en la esfera]\label{ej:holonomia}
+Transportando un vector a lo largo del paralelo $\theta=\theta_0$ de $S^2$ y volviendo al punto inicial,
+el vector ha girado un ángulo $2\pi(1-\cos\theta_0)$, que es el área del casquete encerrado (por
+curvatura $K=1$). Es la versión infinitesimal del teorema de Gauss--Bonnet y el origen del péndulo de
+Foucault y de la fase geométrica de Berry.
+\end{ejemplo}
+
+\begin{codigo}
+\py{geodif.riemann}: \py{christoffel} (ec.~\eqref{eq:christoffel} por diferencias centradas),
+\py{geodesic} (ec.~\eqref{eq:geodesica} con \py{solve\_ivp}), \py{parallel\_transport}
+(ec.~\eqref{eq:paralelo}). Los tests comprueban el ejemplo~\ref{ej:christoffelesfera}, que las
+geodésicas de $S^2$ son círculos máximos recorridos a velocidad constante, que la longitud de una
+geodésica de $\mathbb H$ coincide con~\eqref{eq:dhip} y el ángulo de holonomía del
+ejemplo~\ref{ej:holonomia}.
+\end{codigo}
+
+\section{Curvatura}\label{sec:curvatura}
+
+\begin{definicion}\label{def:riemann}
+El tensor de curvatura es $R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z$. En coordenadas,
+$R(\partial_j,\partial_k)\partial_i=R^l_{\ ijk}\partial_l$ con
+\begin{equation}\label{eq:riemann}
+R^l_{\ ijk}=\partial_j\Gamma^l_{ik}-\partial_k\Gamma^l_{ij}+\Gamma^l_{jm}\Gamma^m_{ik}-\Gamma^l_{km}\Gamma^m_{ij}.
+\end{equation}
+\end{definicion}
+
+\begin{definicion}
+El tensor de Ricci es $\Ric_{ik}=R^l_{\ ilk}$ y la curvatura escalar $\Scal=g^{ik}\Ric_{ik}$. En una
+superficie, $R_{1212}=K\det g$ y $\Scal=2K$, con $K$ la curvatura de Gauss.
+\end{definicion}
+
+$R=0$ si y sólo si la métrica es localmente euclídea; la curvatura mide la dependencia del transporte
+paralelo respecto al camino. La curvatura seccional de un plano $\sigma=\langle X,Y\rangle$ es
+$K(\sigma)=\ip{R(X,Y)Y}{X}/(|X|^2|Y|^2-\ip XY^2)$.
+
+\begin{teorema}[Gauss--Bonnet]
+Si $M$ es una superficie compacta orientable, $\int_MK\,\dd A=2\pi\chi(M)$.
+\end{teorema}
+
+\begin{codigo}
+\py{riemann\_tensor}, \py{ricci\_tensor}, \py{scalar\_curvature}, \py{gaussian\_curvature} implementan
+\eqref{eq:riemann} con diferencias anidadas. Tests: $K=1/r^2$ en la esfera, $K=-c^2$ en el semiplano,
+$K=0$ en polares, y la métrica de Schwarzschild es Ricci-plana con $R\ne0$ (§\ref{sec:einstein}).
+\end{codigo}
+
+\section{Operador de Laplace--Beltrami}\label{sec:laplacebeltrami}
+
+\begin{proposicion}\label{prop:lb}
+El laplaciano de $f$ en $(M,g)$, $\Delta_gf=\mathrm{div}\,\grad f$, se escribe
+\[
+\Delta_gf=\frac1{\sqrt{\det g}}\partial_i\big(\sqrt{\det g}\,g^{ij}\partial_jf\big)
+=g^{ij}\big(\partial_{ij}f-\Gamma^k_{ij}\partial_kf\big).
+\]
+\end{proposicion}
+
+En $S^2$, $\Delta_{S^2}Y_\ell=-\ell(\ell+1)Y_\ell$ para los armónicos esféricos de grado $\ell$; por
+ejemplo $\Delta\cos\theta=-2\cos\theta$ (test de \py{laplace\_beltrami}). El laplaciano es el generador
+(por 2) del movimiento browniano en $M$ (cap.~\ref{cap:estocastica}), y su espectro codifica la
+geometría («¿se puede oír la forma de un tambor?»).
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Calcula los Christoffel y la curvatura de $\mathbb H$ y comprueba que las geodésicas son
+  semicircunferencias centradas en el eje $x$ y rectas verticales.
+\item Prueba que $\Delta_g$ es simétrico en $L^2(M,\mathrm{vol}_g)$ si $M$ es compacta sin borde.
+\item Deduce~\eqref{eq:geodesica} como ecuaciones de Euler--Lagrange de $L=\frac12g_{ij}\dot x^i\dot x^j$.
+\end{enumerate}
+\end{ejercicios}

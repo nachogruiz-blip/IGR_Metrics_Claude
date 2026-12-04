@@ -1,0 +1,202 @@
+\chapter{Geometría en finanzas}\label{cap:finanzas}
+
+\section{Carteras: vectores, precios y rentabilidades: covectores}\label{sec:carteras}
+
+Sea un mercado con $n$ activos. Una \emph{cartera} es un vector $w=w^ie_i$ del espacio de posiciones $V$
+($w^i$ unidades monetarias invertidas en el activo $i$). La rentabilidad esperada es una forma lineal
+sobre carteras, $w\mapsto\mu_iw^i$: \textbf{$\mu$ es un covector}. La varianza es una forma cuadrática,
+$w\mapsto\Sigma_{ij}w^iw^j$: \textbf{$\Sigma$ es un tensor $(0,2)$}.
+
+Supongamos que en lugar de los activos originales operamos con $n$ \emph{activos nuevos} que son carteras
+de los antiguos (ETF, factores, carteras propias, componentes principales): el activo nuevo $j$
+contiene $A^i_{\ j}$ del antiguo $i$. Es exactamente el cambio de base~\eqref{eq:cambiobase}, y por la
+proposición~\ref{prop:covcontra}
+\[
+w'=A^{-1}w,\qquad \mu'=A^\top\mu,\qquad \Sigma'=A^\top\Sigma A .
+\]
+
+\begin{proposicion}[Markowitz es covariante]\label{prop:markowitz}
+La cartera que maximiza $\mu_iw^i-\frac\gamma2\Sigma_{ij}w^iw^j$ es
+\[
+w^i=\gamma^{-1}\Sigma^{ij}\mu_j,
+\]
+es decir, $\mu$ con el índice subido por la «métrica de riesgo» $\Sigma$. Calculada con $(\mu',\Sigma')$ da
+$w'=A^{-1}w$: la misma cartera física. La razón de Sharpe máxima es
+$\sqrt{\mu_i\Sigma^{ij}\mu_j}=\norm\mu_{\Sigma^{-1}}$, la norma dual de $\mu$, invariante.
+\end{proposicion}
+
+\begin{proof}
+La condición de primer orden $\mu_j=\gamma\Sigma_{ji}w^i$ iguala dos covectores; $\Sigma_{ji}w^i$ es $w$ con el
+índice bajado. Que el resultado sea covariante es automático porque la ecuación lo es.
+\end{proof}
+
+\begin{observacion}[lo que no es covariante]\label{obs:nocov}
+\begin{itemize}
+\item El paso de gradiente «euclídeo» $w\leftarrow w+\eta\mu$ suma un covector a un vector: su resultado
+  depende de la base de activos elegida. El paso $w\leftarrow w+\eta\,\Sigma^{-1}\mu$ (gradiente respecto de
+  la métrica de riesgo) sí es intrínseco.
+\item La cartera «equiponderada» $w^i=1/n$ y la de «mínima norma» $\min\sum(w^i)^2$ dependen de la base:
+  usan implícitamente la métrica euclídea $\delta_{ij}$, que no tiene significado económico.
+\item Las contribuciones al riesgo $w^i(\Sigma w)_i$ (sin sumar) dependen de la base; sólo su suma
+  $w^\top\Sigma w$ es invariante. La «paridad de riesgo» es por ello una elección de base, no una
+  propiedad intrínseca de la cartera.
+\item Los autovalores de $\Sigma$ (PCA) dependen de las unidades; los de $\Sigma_1^{-1}\Sigma_2$ no.
+\end{itemize}
+\end{observacion}
+
+\begin{codigo}
+\py{geodif.finance}: \py{markowitz}, \py{repackage}, \py{naive\_gradient\_step}, \py{natural\_gradient\_step}.
+El test reempaqueta cuatro activos con una matriz aleatoria $A$ y comprueba $Aw'=w$, la invariancia de
+media y varianza, y que el paso euclídeo no es covariante y el natural sí.
+\end{codigo}
+
+\begin{clave}[Precios y numerarios]
+Los \emph{precios} también son covectores: el valor de una cartera es $V=S_iw^i$. Cambiar de numerario
+(medir en otra divisa o en unidades de un bono) multiplica todos los precios por el mismo factor
+positivo y deja invariantes las relaciones de no arbitraje: es una simetría «gauge». En la dualidad del
+§\ref{sec:ftap}, la medida de valoración es un covector positivo sobre pagos, y un cambio de numerario
+$N$ cambia $\Q$ por $\dd\Q^N/\dd\Q=N_T/(N_0B_T)$ manteniendo los precios.
+\end{clave}
+
+\section{La variedad de las matrices de covarianza}\label{sec:spd}
+
+El conjunto $\mathcal P_n$ de matrices simétricas definidas positivas es un cono abierto de dimensión
+$n(n+1)/2$. La media aritmética de covarianzas tiene un defecto: \emph{infla} el determinante (la
+varianza generalizada), y la distancia euclídea $\norm{\Sigma_1-\Sigma_2}_F$ depende de las unidades. La
+geometría natural es la que respeta el cambio de base de activos $\Sigma\mapsto P\Sigma P^\top$.
+
+\begin{definicion}
+La \emph{métrica afín-invariante} en $\mathcal P_n$ es
+$\ip XY_\Sigma=\tr(\Sigma^{-1}X\Sigma^{-1}Y)$ para $X,Y$ simétricas (vectores tangentes en $\Sigma$).
+\end{definicion}
+
+\begin{proposicion}\label{prop:spd}
+\begin{enumerate}
+\item Las congruencias $\Sigma\mapsto P\Sigma P^\top$, $P\in GL(n)$, son isometrías.
+\item La geodésica de $A$ a $B$ es $\gamma(t)=A^{1/2}(A^{-1/2}BA^{-1/2})^tA^{1/2}$ y
+  $d(A,B)=\norm{\log(A^{-1/2}BA^{-1/2})}_F=\big(\sum_i\log^2\lambda_i\big)^{1/2}$, $\lambda_i$ autovalores de $A^{-1}B$.
+\item $\det\gamma(t)=(\det A)^{1-t}(\det B)^t$: la varianza generalizada se interpola geométricamente.
+\item $\mathcal P_n$ es completa, simplemente conexa y de curvatura seccional $\le0$ (espacio de
+  Hadamard): la media de Fréchet--Karcher $\arg\min_X\sum_kd(X,\Sigma_k)^2$ existe y es única.
+\end{enumerate}
+\end{proposicion}
+
+Por el §\ref{sec:fisherspd}, ésta es (por 2) la métrica de Fisher de las normales centradas: la
+geometría de las covarianzas \emph{es} la geometría de la información de los modelos gaussianos.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=0.9\textwidth]{f06_covarianzas}
+\caption{Interpolación entre dos covarianzas de $2\times2$ (elipses de concentración). La euclídea infla el
+determinante («efecto hinchazón»); la geodésica afín-invariante lo mantiene. (\texttt{f06})}
+\end{figure}
+
+\begin{codigo}
+\py{spd\_distance}, \py{spd\_geodesic}, \py{spd\_karcher\_mean}. Tests: invariancia por congruencia,
+$\det$ del punto medio $=\sqrt{\det A\det B}$, $d(A,\gamma(\frac12))=\frac12d(A,B)$ y media de Karcher de
+dos puntos $=$ punto medio.
+\end{codigo}
+
+Aplicaciones: promediar estimaciones de covarianza de distintas ventanas o fuentes; contracción
+(\emph{shrinkage}) geodésica hacia un objetivo; detección de cambios de régimen midiendo $d(\Sigma_t,\Sigma_{t-1})$,
+que no depende de las unidades de cada activo.
+
+\section{Volatilidad implícita a vencimiento corto: fórmula BBF}\label{sec:bbf}
+
+En un modelo de volatilidad local $\dd S_t=S_t\,\sigma(S_t)\,\dd W_t$ (tipos nulos), la métrica de la
+difusión en $y=\log S$ es $g=\dd y^2/\sigma(e^y)^2$ (§\ref{sec:metricadifusion}), con distancia
+\[
+d(S_0,K)=\Big|\int_{\log S_0}^{\log K}\frac{\dd y}{\sigma(e^y)}\Big| .
+\]
+En Black--Scholes con volatilidad $\sigma_{BS}$ la distancia es $|\log(K/S_0)|/\sigma_{BS}$.
+
+\begin{teorema}[Berestycki--Busca--Florent]\label{teo:bbf}
+\[
+\lim_{T\to0}\sigma_{BS}(K,T)=\frac{|\log(K/S_0)|}{d(S_0,K)}=\bigg(\frac{1}{\log(K/S_0)}\int_{\log S_0}^{\log K}\frac{\dd y}{\sigma(e^y)}\bigg)^{-1}:
+\]
+la volatilidad implícita a vencimiento corto es la \emph{media armónica} de la volatilidad local entre
+el spot y el strike.
+\end{teorema}
+
+\begin{proof}[Idea]
+Para una opción fuera del dinero, $-T\log C(K,T)\to\frac12d(S_0,K)^2$ (Varadhan,
+teorema~\ref{teo:varadhan}, más un argumento de grandes desviaciones para pasar de la densidad al
+precio). La misma asintótica en Black--Scholes da $\frac12\log^2(K/S_0)/\sigma_{BS}^2$. Igualar los dos
+exponentes da la fórmula. La versión rigurosa usa la ecuación eikonal $\sigma^2(\partial_y\psi)^2=1$ que
+satisface el límite de $-T\log C$ (Berestycki, Busca y Florent, 2002).
+\end{proof}
+
+\begin{ejemplo}[CEV]\label{ej:cev}
+Para $\sigma(S)=\sigma_0(S/S_0)^{\beta-1}$,
+$d(S_0,K)=\frac{S_0^{\beta-1}(K^{1-\beta}-S_0^{1-\beta})}{(1-\beta)\sigma_0}$. Como $\sigma$ es decreciente para
+$\beta<1$, la implícita es decreciente en $K$ (sesgo negativo), con la mitad de pendiente que la local
+en el dinero (la regla «la implícita se mueve la mitad que la local»).
+\end{ejemplo}
+
+\section{SABR y el plano hiperbólico}\label{sec:sabr}
+
+En el modelo SABR con $\beta=0$ y $\rho=0$, $\dd F=\alpha\,\dd W^1$, $\dd\alpha=\nu\alpha\,\dd W^2$, la métrica
+de la difusión es $g=(\dd F^2+\dd\alpha^2/\nu^2)/\alpha^2$. Con $y=\alpha/\nu$,
+\[
+g=\frac{\dd F^2+\dd y^2}{\nu^2y^2}:
+\]
+el semiplano de Poincaré con curvatura $-\nu^2$. El estado inicial es el punto $(F_0,\alpha_0/\nu)$; el
+pago de una opción con strike $K$ sólo depende de $F_T$, así que la distancia relevante es la del punto a
+la geodésica vertical $\{F=K\}$ (la volatilidad final $\alpha_T$ es libre).
+
+\begin{teorema}[Hagan a orden cero vía geometría]\label{teo:sabr}
+En el semiplano de Poincaré, la distancia de $(x_0,y_0)$ a la recta $\{x=k\}$ cumple
+$\sinh d_{\mathbb H}=|x_0-k|/y_0$. Por tanto $d=\frac1\nu\arcsinh\zeta$ con $\zeta=\nu(K-F_0)/\alpha_0$, y la
+volatilidad normal (Bachelier) implícita a vencimiento corto es
+\[
+\sigma_N(K)=\frac{|K-F_0|}{d}=\alpha_0\,\frac{\zeta}{\arcsinh\zeta}=\alpha_0\,\frac{\zeta}{\log\big(\zeta+\sqrt{1+\zeta^2}\big)},
+\]
+que es el término principal de la fórmula de Hagan et al.\ (2002) para $\beta=\rho=0$.
+\end{teorema}
+
+\begin{proof}[Idea]
+En Bachelier, $\dd F=\sigma_N\dd W$, la distancia es $|K-F_0|/\sigma_N$; se igualan los exponentes de
+Varadhan como en el teorema~\ref{teo:bbf}. La fórmula de la distancia punto--recta se obtiene llevando por
+una isometría la recta al eje imaginario y el punto al eje real positivo.
+\end{proof}
+
+Con correlación $\rho\neq0$ la métrica sigue siendo de curvatura constante tras una cizalla, y aparece
+la conocida función $x(\zeta)=\log\frac{\sqrt{1-2\rho\zeta+\zeta^2}+\zeta-\rho}{1-\rho}$; el término de
+orden $T$ de Hagan procede de $a_1$ y de la curvatura en el desarrollo del núcleo del calor
+(Henry-Labordère, 2008).
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{f05_vol_geodesica}
+\caption{Izquierda: fórmula BBF para CEV con $\beta\in\{1,0.5,0\}$ (implícita continua, local discontinua).
+Derecha: volatilidad normal SABR ($\beta=\rho=0$, $\alpha_0=0.2$) por distancia geodésica numérica (puntos)
+frente a la fórmula de Hagan (líneas). (\texttt{f05})}
+\end{figure}
+
+\begin{codigo}
+\py{bbf\_implied\_vol} (cuadratura de Gauss--Legendre vectorizada en $K$), \py{cev\_bbf\_closed},
+\py{sabr\_normal\_vol\_geodesic} (minimiza numéricamente la distancia hiperbólica a la recta $\{F=K\}$
+sobre la volatilidad final) y \py{hagan\_normal\_vol\_b0r0}. Los tests comprueban BBF contra el
+ejemplo~\ref{ej:cev} y la igualdad geodésica--Hagan a $10^{-7}$.
+\end{codigo}
+
+\section{Más conexiones}
+\begin{itemize}
+\item \textbf{Cálculo de Malliavin} (guía del repositorio): la derivada de Malliavin es el gradiente en
+  Cameron--Martin (§\ref{sec:cm}) y las griegas por integración por partes son dualidad
+  gradiente/divergencia (Skorokhod) en el espacio de Wiener.
+\item \textbf{Signaturas de caminos} (curso de trader, cap.~16): la signatura vive en el álgebra tensorial
+  $T((\R^d))$ y el área de Lévy es una 2-forma evaluada sobre el camino.
+\item \textbf{Transporte óptimo}: la distancia de Wasserstein entre gaussianas induce en $\mathcal P_n$ la
+  métrica de Bures--Wasserstein, otra alternativa a la afín-invariante.
+\item \textbf{Volatilidad rugosa}: la geometría de Cameron--Martin de un fBm de Hurst $H<\frac12$ explica
+  las asintóticas de grandes desviaciones del sesgo ($\propto T^{H-1/2}$).
+\end{itemize}
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Demuestra que la razón de Sharpe de la cartera tangente es $\sqrt{\mu^\top\Sigma^{-1}\mu}$ y que es
+  invariante por reempaquetado. Relaciónala con la cota de Hansen--Jagannathan.
+\item Comprueba con \py{bbf\_implied\_vol} la regla de la mitad de pendiente del ejemplo~\ref{ej:cev}
+  derivando numéricamente en $K=S_0$.
+\item Prueba la fórmula $\sinh d_{\mathbb H}=|x_0-k|/y_0$ para la distancia de un punto a una geodésica vertical.
+\end{enumerate}
+\end{ejercicios}

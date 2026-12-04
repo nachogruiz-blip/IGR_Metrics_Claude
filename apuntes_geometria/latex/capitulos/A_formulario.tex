@@ -1,0 +1,32 @@
+\chapter{Formulario}\label{ap:formulario}
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.58\textwidth}@{}}
+\toprule
+Concepto & Fórmula\\
+\midrule
+Cambio de base & $e'_j=A^i_{\ j}e_i$; $v'=A^{-1}v$; $\alpha'=\alpha A$; $g'=A^\top gA$\\
+Cambio de carta & $X'^j=\frac{\partial x'^j}{\partial x^i}X^i$, $\alpha'_j=\frac{\partial x^i}{\partial x'^j}\alpha_i$\\
+Subir / bajar & $v_i=g_{ij}v^j$, $\alpha^i=g^{ij}\alpha_j$, $(\grad f)^i=g^{ij}\partial_jf$\\
+Christoffel & $\Gamma^k_{ij}=\frac12g^{kl}(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij})$\\
+Geodésicas & $\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0$\\
+Riemann & $R^l_{\ ijk}=\partial_j\Gamma^l_{ik}-\partial_k\Gamma^l_{ij}+\Gamma^l_{jm}\Gamma^m_{ik}-\Gamma^l_{km}\Gamma^m_{ij}$\\
+Laplace--Beltrami & $\Delta_gf=|g|^{-1/2}\partial_i(|g|^{1/2}g^{ij}\partial_jf)$\\
+Semiplano de Poincaré & $\dd s^2=\frac{\dd x^2+\dd y^2}{y^2}$, $d=\arccosh\big(1+\frac{|p-q|^2}{2p_yq_y}\big)$, $K=-1$\\
+Karhunen--Loève (browniano) & $\lambda_k=\frac{T^2}{(k-\frac12)^2\pi^2}$, $e_k=\sqrt{\frac2T}\sin\frac{(k-\frac12)\pi t}{T}$\\
+Cameron--Martin & $\E F(W+h)=\E\big[F(W)e^{\int\dot h\dd W-\frac12\int\dot h^2}\big]$\\
+Riesgo entrópico & $\frac1\gamma\log\E e^{-\gamma X}=\sup_\Q\{\E_\Q[-X]-\frac1\gamma H(\Q|\Prob)\}$\\
+Legendre (mecánica) & $p_i=g_{ij}\dot q^j$, $H=\frac12g^{ij}p_ip_j+V$\\
+Faraday & $F_{0i}=-E_i$, $F_{ij}=\varepsilon_{ijk}B_k$, $\frac12F_{\mu\nu}F^{\mu\nu}=B^2-E^2$\\
+Fisher (normal) & $g=(\dd\mu^2+2\dd\sigma^2)/\sigma^2$, $K=-\frac12$\\
+Cramér--Rao & $\Cov(T)^{ij}\succeq\frac1ng^{ij}$\\
+Itô $\to$ Stratonovich & $b^i\mapsto b^i-\frac12\sigma^j_k\partial_j\sigma^i_k$\\
+Browniano en $S^{d-1}$ & $\dd X=P(X)\circ\dd W$, $\E\ip{X_t}{x_0}=e^{-(d-1)t/2}$\\
+Métrica de una difusión & $g=(\sigma\sigma^\top)^{-1}$; Varadhan: $-2t\log p_t\to d^2$\\
+Markowitz & $w^i=\gamma^{-1}\Sigma^{ij}\mu_j$; Sharpe máx.\ $=\sqrt{\mu_i\Sigma^{ij}\mu_j}$\\
+Covarianzas & $d(A,B)=\norm{\log(A^{-1/2}BA^{-1/2})}_F$\\
+BBF & $\sigma_{BS}(K,0^+)=|\log\frac K{S_0}|\big/\big|\int_{\log S_0}^{\log K}\frac{\dd y}{\sigma(e^y)}\big|$\\
+SABR $\beta=\rho=0$ & $\sigma_N=\alpha_0\zeta/\arcsinh\zeta$, $\zeta=\nu(K-F_0)/\alpha_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
