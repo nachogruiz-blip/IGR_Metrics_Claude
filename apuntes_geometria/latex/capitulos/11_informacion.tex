@@ -1,0 +1,137 @@
+\chapter{Geometría de la información}\label{cap:informacion}
+
+\section{Variedades estadísticas y métrica de Fisher}
+
+Sea $\{p_\theta:\theta\in\Theta\}$, $\Theta\subset\R^n$ abierto, una familia regular de densidades
+respecto a una medida $\nu$. Su espacio de parámetros es una variedad y el \emph{score}
+$s_i=\partial_i\log p_\theta$ es, en cada $\theta$, un \emph{covector} (una diferencial) con valores en
+variables aleatorias, de media cero.
+
+\begin{definicion}\label{def:fisher}
+La \emph{métrica de Fisher} es $g_{ij}(\theta)=\E_\theta[\partial_i\log p_\theta\,\partial_j\log p_\theta]
+=-\E_\theta[\partial_{ij}\log p_\theta]$.
+\end{definicion}
+
+Es un tensor $(0,2)$: bajo una reparametrización $\theta=\theta(\xi)$,
+$g^{(\xi)}_{ab}=\frac{\partial\theta^i}{\partial\xi^a}\frac{\partial\theta^j}{\partial\xi^b}g_{ij}$. No
+depende pues de cómo se parametrice el modelo, y además es invariante por estadísticos suficientes.
+
+\begin{teorema}[Chentsov]
+Salvo un factor constante, la métrica de Fisher es la única métrica riemanniana sobre las familias de
+probabilidades finitas que es invariante por las aplicaciones de Markov suficientes.
+\end{teorema}
+
+\begin{proposicion}[Fisher como curvatura de la divergencia]\label{prop:klfisher}
+$\KL(p_\theta\|p_{\theta+\dd\theta})=\frac12g_{ij}(\theta)\dd\theta^i\dd\theta^j+O(|\dd\theta|^3)$.
+\end{proposicion}
+
+\section{El ejemplo gaussiano: un plano hiperbólico}\label{sec:gaussfisher}
+
+\begin{ejemplo}\label{ej:fishernormal}
+Para $N(\mu,\sigma^2)$, $\log p=-\frac{(x-\mu)^2}{2\sigma^2}-\log\sigma-\frac12\log2\pi$, y
+\[
+g=\frac{\dd\mu^2+2\,\dd\sigma^2}{\sigma^2}.
+\]
+Con $u=\mu/\sqrt2$, $g=2(\dd u^2+\dd\sigma^2)/\sigma^2$: el doble de la métrica del semiplano de Poincaré.
+La curvatura es constante, $K=-\frac12$.
+\end{ejemplo}
+
+\begin{proposicion}[distancia de Fisher--Rao entre normales]\label{prop:fisherrao}
+\[
+d_F\big(N(\mu_1,\sigma_1^2),N(\mu_2,\sigma_2^2)\big)=\sqrt2\,\arccosh\Big(1+\frac{(\mu_1-\mu_2)^2/2+(\sigma_1-\sigma_2)^2}{2\sigma_1\sigma_2}\Big).
+\]
+\end{proposicion}
+
+\begin{proof}
+Por el ejemplo~\ref{ej:fishernormal}, $d_F=\sqrt2\,d_{\mathbb H}$ en las coordenadas $(u,\sigma)$; se aplica
+\eqref{eq:dhip}.
+\end{proof}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{f02_hiperbolico_fisher}
+\caption{Izquierda: geodésicas del semiplano de Poincaré por un punto. Derecha: densidades a lo largo de
+la geodésica de Fisher--Rao entre $N(-2,0.6^2)$ y $N(2,0.6^2)$: el camino más corto \emph{ensancha} la
+distribución en el centro, porque mover la media es «más caro» cuando $\sigma$ es pequeña. (\texttt{f02})}
+\end{figure}
+
+\begin{codigo}
+\py{geodif.information}: \py{fisher\_metric\_1d} (cuadratura del score), \py{normal\_fisher},
+\py{normal\_fisher\_rao}, \py{kl\_normal}. Los tests verifican el ejemplo~\ref{ej:fishernormal} por
+cuadratura, $K=-\frac12$ con \py{gaussian\_curvature}, que una geodésica integrada numéricamente tiene la
+longitud de la proposición~\ref{prop:fisherrao}, y la proposición~\ref{prop:klfisher}.
+\end{codigo}
+
+\section{Cramér--Rao como desigualdad tensorial}
+
+\begin{teorema}[Cramér--Rao]\label{teo:cr}
+Si $T$ es un estimador insesgado de $\theta$ con $n$ observaciones i.i.d., $\Cov_\theta(T)\succeq\frac1ng^{-1}(\theta)$.
+\end{teorema}
+
+\begin{clave}[Los índices cuadran]
+$\Cov(T)^{ij}=\E[(T^i-\theta^i)(T^j-\theta^j)]$ es un tensor $(2,0)$: un estimador produce desplazamientos
+(vectores) en el espacio de parámetros. La cota es la métrica \emph{inversa} $g^{ij}$, también $(2,0)$.
+Una desigualdad entre $\Cov$ y $g_{ij}$ no tendría sentido geométrico. La eficiencia asintótica del EMV
+($\sqrt n(\hat\theta-\theta)\to N(0,g^{-1})$) dice que la métrica de Fisher es la inversa de la «matriz de
+difusión» del error de estimación, la misma relación $g=a^{-1}$ que en el cap.~\ref{cap:estocastica}.
+\end{clave}
+
+El \emph{prior de Jeffreys} $\pi(\theta)\propto\sqrt{\det g(\theta)}$ es la forma de volumen
+riemanniana: el único prior construido sin elegir coordenadas. Para la normal, $\pi\propto\sigma^{-2}$.
+
+\section{Familias exponenciales y estructura dualmente plana}
+
+Una familia exponencial $p_\theta(x)=\exp(\theta^iT_i(x)-\psi(\theta))h(x)$ tiene dos sistemas de
+coordenadas naturales: los parámetros naturales $\theta^i$ y los de expectación
+$\eta_i=\E_\theta[T_i]=\partial_i\psi(\theta)$. Entonces:
+\begin{itemize}
+\item $g_{ij}=\partial_{ij}\psi$ (la función de partición logarítmica es un potencial de Hesse) y
+  $\partial\eta_i/\partial\theta^j=g_{ij}$: los $\eta$ son las coordenadas «con el índice bajado».
+\item La conjugada de Legendre $\phi(\eta)=\sup_\theta\{\theta^i\eta_i-\psi(\theta)\}$ es la entropía
+  negativa, y $\KL(p_\theta\|p_{\theta'})=\psi(\theta')+\phi(\eta)-\theta'^i\eta_i$ (divergencia de
+  Bregman).
+\item Hay dos conexiones planas, $\nabla^{(e)}$ (geodésicas rectas en $\theta$: familias exponenciales) y
+  $\nabla^{(m)}$ (rectas en $\eta$: mezclas), duales respecto de $g$; Levi-Civita es su media. Las
+  $\alpha$-conexiones de Amari interpolan entre ellas.
+\item \emph{Teorema de Pitágoras}: si la $m$-geodésica de $p$ a $q$ y la $e$-geodésica de $q$ a $r$ son
+  $g$-ortogonales en $q$, $\KL(p\|r)=\KL(p\|q)+\KL(q\|r)$. Es la base geométrica de los algoritmos
+  EM, de la proyección de información y del principio de máxima entropía.
+\end{itemize}
+
+\section{Normales multivariantes}\label{sec:fisherspd}
+Para $N(0,\Sigma)$ en $\R^d$, la métrica de Fisher es
+$g_\Sigma(\dot\Sigma,\dot\Sigma)=\frac12\tr\big(\Sigma^{-1}\dot\Sigma\Sigma^{-1}\dot\Sigma\big)$: la mitad de
+la métrica afín-invariante del cono $\mathcal P_d$ (§\ref{sec:spd}), y
+$d_F(\Sigma_1,\Sigma_2)=\big(\frac12\sum_i\log^2\lambda_i\big)^{1/2}$ con $\lambda_i$ los autovalores de
+$\Sigma_1^{-1}\Sigma_2$ (\py{spd\_fisher\_distance}).
+
+\section{Gradiente natural}\label{sec:gradnatural}
+
+Para maximizar la log-verosimilitud media $\ell(\theta)$, el gradiente euclídeo $\theta\leftarrow\theta+\eta\,\partial\ell$
+\emph{suma un covector a un punto}: su resultado depende de la parametrización (reescalar $\sigma$
+cambia la trayectoria). El \emph{gradiente natural} de Amari sube el índice con Fisher,
+\[
+\theta^i\leftarrow\theta^i+\eta\,g^{ij}(\theta)\,\partial_j\ell(\theta),
+\]
+y es, a primer orden, invariante por reparametrización: es la dirección de máximo ascenso cuando las
+distancias se miden con $\KL$. Coincide con el método de Fisher scoring (para una familia exponencial
+en parámetros naturales, con el método de Newton). Escrito en los parámetros de expectación $\eta$,
+donde la métrica es $g^{-1}$, el paso es $\eta\leftarrow\eta+\eta_{\text{paso}}(\bar T-\eta)$: con paso 1
+alcanza el EMV $\hat\eta=\bar T$ en una sola iteración.
+
+\begin{codigo}
+\py{natural\_gradient\_normal}: el test ajusta $N(3,0.5^2)$ desde $(0,2)$; con gradiente natural converge
+al EMV con paso 0.5, mientras que el euclídeo con paso 0.05 sigue lejos tras el mismo número de
+iteraciones (y con paso 0.5 no converge: la curvatura de $\ell$ en $\sigma$ escala como $\sigma^{-2}$, así
+que el paso útil depende de la parametrización).
+\end{codigo}
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Calcula la métrica de Fisher de la familia de Poisson en $\lambda$ y en $\log\lambda$; comprueba la
+  ley tensorial y halla una parametrización en la que $g$ sea constante.
+\item Prueba la proposición~\ref{prop:klfisher} desarrollando $\log p_{\theta+\dd\theta}$ a segundo orden.
+\item Para una familia exponencial con $\ell(\theta)=\theta^i\bar T_i-\psi(\theta)$, prueba que el gradiente
+  natural en coordenadas $\theta$ es $g^{ij}(\bar T_j-\eta_j)$ y que en coordenadas $\eta$ es
+  $\bar T-\eta$. ¿Por qué no coinciden las trayectorias discretas aunque ambos sean «el mismo» vector?
+\end{enumerate}
+\end{ejercicios}

@@ -1,0 +1,135 @@
+\chapter{Análisis funcional en probabilidad y finanzas}\label{cap:probfun}
+
+\section{Medidas gaussianas en espacios de Banach}
+
+\begin{definicion}
+Una medida de probabilidad boreliana $\mu$ en un Banach separable $B$ es \emph{gaussiana (centrada)} si
+para todo covector $\alpha\in B^*$ la ley de $\alpha$ bajo $\mu$ es una normal centrada.
+\end{definicion}
+
+Fíjate en que la definición usa \emph{covectores}: en dimensión infinita no hay coordenadas, pero sí
+funcionales lineales, y «gaussiano» significa «gaussiano en toda dirección dual». La covarianza es el
+operador $C_\mu:B^*\to B$, $\beta(C_\mu\alpha)=\int\alpha(x)\beta(x)\,\mu(\dd x)$: lleva covectores en
+vectores, como una métrica inversa $g^{ij}$.
+
+\begin{teorema}[Fernique]
+Si $\mu$ es gaussiana en $B$, existe $\varepsilon>0$ con $\int e^{\varepsilon\norm x^2}\mu(\dd x)<\infty$.
+\end{teorema}
+
+\section{El espacio de Cameron--Martin}\label{sec:cm}
+
+\begin{definicion}\label{def:cm}
+El \emph{espacio de Cameron--Martin} $H_\mu$ es la compleción de $C_\mu(B^*)$ con el producto escalar
+$\ip{C_\mu\alpha}{C_\mu\beta}_{H}=\beta(C_\mu\alpha)$. Para el browniano en $B=C_0([0,T])$,
+\[
+H=\Big\{h:h(t)=\int_0^t\dot h(s)\,\dd s,\ \dot h\in L^2[0,T]\Big\},\qquad \norm h_H^2=\int_0^T\dot h(s)^2\,\dd s .
+\]
+\end{definicion}
+
+$H$ es la «dirección de traslación admisible»: es denso en $B$ y tiene medida cero, y la terna
+$(B,H,\mu)$ se llama \emph{espacio de Wiener abstracto} (Gross).
+
+\begin{teorema}[Cameron--Martin--Girsanov]\label{teo:cm}
+Para $h\in B$, la trasladada $\mu_h=\mu(\cdot-h)$ es equivalente a $\mu$ si y sólo si $h\in H$, y
+entonces, para el browniano,
+\[
+\frac{\dd\mu_h}{\dd\mu}(W)=\exp\Big(\int_0^T\dot h(s)\,\dd W_s-\tfrac12\norm h_H^2\Big),
+\qquad
+\E[F(W+h)]=\E\Big[F(W)\,e^{\int_0^T\dot h\,\dd W-\frac12\norm h_H^2}\Big].
+\]
+Si $h\notin H$, $\mu_h$ y $\mu$ son mutuamente singulares (Feldman--Hájek).
+\end{teorema}
+
+\begin{proof}[Idea]
+Por Karhunen--Loève, $W=\sum\sqrt{\lambda_k}\xi_ke_k$ y trasladar por $h$ desplaza cada $\xi_k$ en
+$h_k/\sqrt{\lambda_k}$ con $h_k=\ip h{e_k}_{L^2}$. Un producto infinito de gaussianas desplazadas es
+equivalente al original si y sólo si $\sum_kh_k^2/\lambda_k<\infty$ (Kakutani), y esa suma es
+$\norm h_H^2$.
+\end{proof}
+
+\begin{clave}[Girsanov como cambio de coordenadas]
+Cambiar la deriva de un proceso (de la medida histórica $\Prob$ a la riesgo-neutral $\Q$) es trasladar
+la medida de Wiener por un elemento de Cameron--Martin. La densidad de Radón--Nikodym es el «jacobiano»
+de esa traslación. La derivada de Malliavin $DF$ es el gradiente de $F$ \emph{respecto al producto
+escalar de $H$}: $\frac{\dd}{\dd\varepsilon}F(W+\varepsilon h)|_0=\ip{DF}{h}_H$.
+\end{clave}
+
+\begin{codigo}
+\py{geodif.functional.cameron\_martin\_norm2} y \py{girsanov\_expectation}: el test comprueba
+$\E[(W_1+h_1)^2]=1+h_1^2$ con $h(t)=0.8t^2$ mediante el peso de Girsanov, y $\norm h_H^2=0.64\cdot\frac43$.
+\end{codigo}
+
+\section{Teorema fundamental de valoración y Hahn--Banach}\label{sec:ftap}
+
+Sea $\mathcal K\subset L^\infty(\Omega,\mathcal F,\Prob)$ el cono convexo de los pagos que se pueden
+replicar con coste cero (ganancias de estrategias autofinanciadas) menos consumo, y
+$L^\infty_+$ el cono de pagos no negativos. \emph{No arbitraje} es $\mathcal K\cap L^\infty_+=\{0\}$.
+
+\begin{teorema}[Kreps--Yan; Dalang--Morton--Willinger en tiempo discreto]\label{teo:ftap}
+Si $\overline{\mathcal K}^{\,\sigma(L^\infty,L^1)}\cap L^\infty_+=\{0\}$ (no hay «free lunch»), existe una
+probabilidad $\Q\sim\Prob$ con $\E_\Q[k]\le0$ para todo $k\in\mathcal K$. En particular, los precios
+descontados son martingalas bajo $\Q$.
+\end{teorema}
+
+\begin{proof}[Idea]
+Para cada $f\in L^\infty_+\setminus\{0\}$, Hahn--Banach geométrico (teor.~\ref{teo:hbgeo}) en la dualidad
+$(L^\infty,L^1)$ separa el compacto $\{f\}$ del convexo cerrado $\overline{\mathcal K}$ con un $z_f\in L^1$,
+que puede tomarse $\ge0$ porque $\mathcal K$ contiene $-L^\infty_+$. Un argumento de exhaustión (Yan)
+pega los $z_f$ en un $z>0$ c.s.; $\dd\Q=z\,\dd\Prob/\E[z]$.
+\end{proof}
+
+\begin{clave}
+Una medida de valoración es un \emph{covector} estrictamente positivo que anula las ganancias de
+trading: el precio es una forma lineal sobre pagos. La no unicidad de $\Q$ (mercados incompletos) es la
+no unicidad de la extensión de Hahn--Banach.
+\end{clave}
+
+\section{Medidas de riesgo convexas y dualidad}\label{sec:riesgo}
+
+\begin{definicion}
+$\rho:L^\infty\to\R$ es una \emph{medida de riesgo convexa} si es monótona ($X\le Y\Rightarrow\rho(X)\ge\rho(Y)$),
+invariante por efectivo ($\rho(X+m)=\rho(X)-m$) y convexa. Es \emph{coherente} si además es positivamente
+homogénea.
+\end{definicion}
+
+\begin{teorema}[Föllmer--Schied, Frittelli--Rosazza Gianin]\label{teo:dualriesgo}
+Si $\rho$ es convexa y tiene la propiedad de Fatou, entonces
+\[
+\rho(X)=\sup_{\Q\ll\Prob}\big\{\E_\Q[-X]-\alpha(\Q)\big\},\qquad
+\alpha(\Q)=\sup_X\{\E_\Q[-X]-\rho(X)\}.
+\]
+Si es coherente, $\alpha$ toma sólo los valores $0$ e $\infty$: $\rho(X)=\sup_{\Q\in\mathcal Q}\E_\Q[-X]$.
+\end{teorema}
+
+Es Fenchel--Moreau (teor.~\ref{teo:fm}) en la dualidad $(L^\infty,L^1)$: los escenarios $\Q$ son
+covectores y $\alpha$ es la conjugada. Ejemplos: el CVaR (coherente, con
+$\mathcal Q=\{\Q:\dd\Q/\dd\Prob\le1/\alpha\}$) y la medida entrópica.
+
+\begin{proposicion}[riesgo entrópico]\label{prop:entropica}
+Para $\gamma>0$, $\rho_\gamma(X)=\frac1\gamma\log\E[e^{-\gamma X}]$ es convexa con penalización
+$\alpha(\Q)=\frac1\gamma H(\Q\mid\Prob)$, $H$ la entropía relativa, y el supremo se alcanza en
+$\dd\Q^*/\dd\Prob=e^{-\gamma X}/\E[e^{-\gamma X}]$ (fórmula variacional de Donsker--Varadhan). Si
+$X\sim N(m,s^2)$, $\rho_\gamma(X)=-m+\gamma s^2/2$: media--varianza.
+\end{proposicion}
+
+\begin{proof}
+Para $\Q\ll\Prob$ con densidad $q$, $\E_\Q[-X]-\frac1\gamma H(\Q|\Prob)-\rho_\gamma(X)=-\frac1\gamma H(\Q|\Q^*)\le0$,
+con igualdad sólo si $\Q=\Q^*$.
+\end{proof}
+
+\begin{codigo}
+\py{geodif.functional.entropic\_risk}, \py{entropic\_dual}, \py{entropic\_optimal\_measure}: el test
+verifica sobre una muestra que el dual en $\Q^*$ reproduce $\rho_\gamma$ a precisión de máquina y que
+cualquier otra medida da un valor menor.
+\end{codigo}
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Prueba que el espacio de Cameron--Martin de $\sigma W$ tiene norma $\norm h^2=\sigma^{-2}\int\dot h^2$
+  y relaciónalo con la métrica $g=a^{-1}$ del cap.~\ref{cap:estocastica}.
+\item Deduce el CVaR como medida coherente con $\mathcal Q=\{\dd\Q/\dd\Prob\le1/\alpha\}$ y comprueba la
+  fórmula de Rockafellar--Uryasev.
+\item En un modelo de un periodo con dos activos y tres estados, describe el conjunto de medidas
+  martingala como un politopo y su relación con los precios de no arbitraje de un derivado.
+\end{enumerate}
+\end{ejercicios}

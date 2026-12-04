@@ -51,3 +51,8 @@ Antes de modificarlo, lee `comparador_precios/CLAUDE.md`. Las reglas de LaTeX/fi
 Proyecto independiente (sus propias dependencias y tests: `pytest curso_trader/tests`).
 Antes de modificarlo, lee `curso_trader/AGENTS.md` (incluye la sección «Estado»). Las reglas de LaTeX/figuras
 de arriba no le aplican; tiene las suyas (su PDF es `curso_trader/latex/main.pdf`).
+
+## Apuntes de análisis funcional y geometría diferencial (`apuntes_geometria/`)
+Proyecto independiente (sus propias dependencias y tests: `pytest apuntes_geometria/tests`).
+Antes de modificarlo, lee `apuntes_geometria/AGENTS.md` (incluye la sección «Estado»). Las reglas de LaTeX/figuras
+de arriba no le aplican; tiene las suyas (su PDF es `apuntes_geometria/latex/main.pdf`).

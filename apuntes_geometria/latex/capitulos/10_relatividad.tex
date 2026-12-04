@@ -1,0 +1,81 @@
+\chapter{Relatividad y electromagnetismo}\label{cap:relatividad}
+
+\section{Espacio de Minkowski}
+
+El espacio-tiempo de la relatividad especial es $\R^4$ con la métrica de Minkowski
+$\eta=\mathrm{diag}(-1,1,1,1)$, $\dd s^2=-\dd t^2+\dd x^2+\dd y^2+\dd z^2$ ($c=1$). Los cambios de sistema
+inercial son las transformaciones de Lorentz $x'^\mu=\Lambda^\mu_{\ \nu}x^\nu$ con
+$\Lambda^\top\eta\Lambda=\eta$. Un \emph{boost} de velocidad $\boldsymbol\beta$, $\gamma=(1-\beta^2)^{-1/2}$, es
+\begin{equation}\label{eq:boost}
+\Lambda^0_{\ 0}=\gamma,\qquad \Lambda^0_{\ i}=\Lambda^i_{\ 0}=-\gamma\beta_i,\qquad
+\Lambda^i_{\ j}=\delta_{ij}+(\gamma-1)\frac{\beta_i\beta_j}{\beta^2}.
+\end{equation}
+
+Aquí el papel de la matriz $A^{-1}$ del cap.~\ref{cap:multilineal} lo hace $\Lambda$: los
+\emph{cuadrivectores} (posición $x^\mu$, cuadrivelocidad $u^\mu=\dd x^\mu/\dd\tau$, cuadrimomento
+$p^\mu=(E,\mathbf p)$) se transforman con $\Lambda$; los \emph{covectores} (el gradiente $\partial_\mu\phi$,
+el cuadrivector de onda $k_\mu$ de una fase $e^{ik_\mu x^\mu}$) con $\Lambda^{-1}$. La métrica baja
+índices: $x_\mu=\eta_{\mu\nu}x^\nu=(-t,\mathbf x)$. Como $\eta$ no es definida positiva, subir y bajar
+cambia el signo de la componente temporal, y confundir $x^\mu$ con $x_\mu$ produce errores de signo
+reales. Los invariantes son contracciones: $p_\mu p^\mu=-m^2$ (masa en reposo), $k_\mu x^\mu$ (fase).
+
+\section{El tensor electromagnético}\label{sec:faraday}
+
+Los campos $\mathbf E$ y $\mathbf B$ no son cuadrivectores: son las seis componentes de una 2-forma, el
+\emph{tensor de Faraday} $F=\frac12F_{\mu\nu}\dd x^\mu\wedge\dd x^\nu$, con
+\[
+F_{0i}=-E_i,\qquad F_{ij}=\varepsilon_{ijk}B_k,\qquad F=\dd A,\quad A=A_\mu\dd x^\mu=-\phi\,\dd t+\mathbf A\cdot\dd\mathbf x .
+\]
+Bajo un cambio de sistema inercial, $F'_{\mu\nu}=(\Lambda^{-1})^\alpha_{\ \mu}(\Lambda^{-1})^\beta_{\ \nu}F_{\alpha\beta}$, es decir
+$F'=\Lambda^{-\top}F\Lambda^{-1}$. Un campo puramente eléctrico en un sistema tiene parte magnética en
+otro: para $\mathbf E=E\hat y$ y un boost $\beta\hat x$, $\mathbf E'=\gamma E\hat y$ y
+$\mathbf B'=-\gamma\beta E\hat z$.
+
+\begin{proposicion}\label{prop:invariantesF}
+Las contracciones $\frac12F_{\mu\nu}F^{\mu\nu}=|\mathbf B|^2-|\mathbf E|^2$ y
+$\frac18\varepsilon^{\mu\nu\rho\sigma}F_{\mu\nu}F_{\rho\sigma}\propto\mathbf E\cdot\mathbf B$ son invariantes Lorentz.
+\end{proposicion}
+
+\begin{clave}[Maxwell en dos líneas]
+Las cuatro ecuaciones de Maxwell son $\dd F=0$ (Gauss magnético y Faraday, automáticas si $F=\dd A$)
+y $\dd{\star F}=\star J$ (Gauss eléctrico y Ampère--Maxwell), con $\star$ la dualidad de Hodge de $\eta$.
+La libertad gauge $A\mapsto A+\dd\chi$ no cambia $F$ porque $\dd^2=0$.
+\end{clave}
+
+\begin{codigo}
+\py{geodif.physics}: \py{boost} (ec.~\eqref{eq:boost}), \py{field\_tensor}, \py{transform\_covariant2},
+\py{field\_invariants}. Tests: $\Lambda^\top\eta\Lambda=\eta$, invariancia del intervalo y de los dos
+invariantes de $F$, y el ejemplo del campo eléctrico puro.
+\end{codigo}
+
+\section{Relatividad general}\label{sec:einstein}
+
+En relatividad general el espacio-tiempo es una variedad lorentziana $(M,g)$; las partículas libres
+siguen geodésicas temporales y la gravedad es curvatura. Las \emph{ecuaciones de Einstein} son
+\[
+\Ric_{\mu\nu}-\tfrac12\Scal\,g_{\mu\nu}+\Lambda_c g_{\mu\nu}=8\pi T_{\mu\nu},
+\]
+y en el vacío (sin $\Lambda_c$) se reducen a $\Ric=0$. La solución esféricamente simétrica es la de
+Schwarzschild:
+\[
+\dd s^2=-\Big(1-\frac{2M}{r}\Big)\dd t^2+\Big(1-\frac{2M}{r}\Big)^{-1}\dd r^2+r^2(\dd\theta^2+\sin^2\theta\,\dd\phi^2).
+\]
+Es Ricci-plana pero no plana: su tensor de Riemann no se anula (fuerzas de marea). De sus geodésicas se
+obtienen la precesión del perihelio de Mercurio ($\approx43''$ por siglo) y la desviación de la luz.
+
+\begin{codigo}
+El test \py{test\_schwarzschild\_ricci\_plano} calcula numéricamente $\Ric$ de Schwarzschild con la
+maquinaria del cap.~\ref{cap:riemann} (¡la misma que para la esfera!) y comprueba $\Ric\approx0$ con
+$R\neq0$.
+\end{codigo}
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Demuestra que la composición de dos boosts en direcciones no paralelas no es un boost (rotación de
+  Thomas--Wigner).
+\item Efecto Doppler: transforma el covector de onda $k_\mu=(-\omega,\mathbf k)$ con un boost y deduce
+  $\omega'=\gamma(\omega-\boldsymbol\beta\cdot\mathbf k)$.
+\item Escribe $\dd F=0$ en componentes y recupera $\nabla\cdot\mathbf B=0$ y
+  $\nabla\times\mathbf E+\partial_t\mathbf B=0$.
+\end{enumerate}
+\end{ejercicios}

@@ -1,0 +1,115 @@
+\chapter{Variedades diferenciables}\label{cap:variedades}
+
+\section{Variedades y aplicaciones suaves}
+
+\begin{definicion}
+Una \emph{variedad suave} de dimensión $n$ es un espacio topológico $M$ Hausdorff y segundo numerable con
+un atlas maximal $\{(U_a,\varphi_a)\}$ de homeomorfismos $\varphi_a:U_a\to\varphi_a(U_a)\subset\R^n$
+cuyos cambios de carta $\varphi_b\circ\varphi_a^{-1}$ son $C^\infty$.
+\end{definicion}
+
+Ejemplos: abiertos de $\R^n$; esferas $S^n$; el toro; grupos de matrices ($GL(n)$, $SO(n)$); el cono
+abierto de matrices simétricas definidas positivas $\mathcal P_n$; los espacios de parámetros de familias
+estadísticas regulares; el espacio de estados $(F,\alpha)$ de un modelo SABR.
+
+\begin{teorema}[función implícita / valor regular]
+Si $F:\R^{N}\to\R^{k}$ es suave y $\dd F_x$ es sobreyectiva en todo $x\in F^{-1}(c)$, entonces
+$F^{-1}(c)$ es una subvariedad de dimensión $N-k$. Ejemplo: $S^{n-1}=F^{-1}(1)$ con $F(x)=|x|^2$.
+\end{teorema}
+
+\section{Espacio tangente}
+
+Hay tres definiciones equivalentes de $T_pM$:
+\begin{enumerate}
+\item \textbf{Clases de curvas}: $\gamma_1\sim\gamma_2$ si $\gamma_1(0)=\gamma_2(0)=p$ y
+  $(\varphi\circ\gamma_1)'(0)=(\varphi\circ\gamma_2)'(0)$ en una carta.
+\item \textbf{Derivaciones}: aplicaciones lineales $X:C^\infty(M)\to\R$ con $X(fg)=f(p)X(g)+g(p)X(f)$.
+\item \textbf{Física}: listas $(v^i)$ asociadas a cada carta que cambian según
+  $v'^j=\frac{\partial x'^j}{\partial x^i}v^i$.
+\end{enumerate}
+En coordenadas $x^i$, la base de $T_pM$ es $\partial_i=\partial/\partial x^i|_p$ y un vector es
+$X=X^i\partial_i$.
+
+\begin{proposicion}[regla de transformación bajo cambio de carta]\label{prop:cambiocarta}
+Si $x'=x'(x)$ es un cambio de coordenadas,
+\[
+\partial'_j=\frac{\partial x^i}{\partial x'^j}\partial_i,\qquad
+X'^j=\frac{\partial x'^j}{\partial x^i}X^i,\qquad
+\dd x'^j=\frac{\partial x'^j}{\partial x^i}\dd x^i,\qquad
+\alpha'_j=\frac{\partial x^i}{\partial x'^j}\alpha_i .
+\]
+Es la proposición~\ref{prop:covcontra} con $A^i_{\ j}=\partial x^i/\partial x'^j$ (la jacobiana del
+cambio inverso), punto a punto.
+\end{proposicion}
+
+\section{Fibrados tangente y cotangente; campos y formas}
+
+$TM=\bigsqcup_pT_pM$ y $T^*M=\bigsqcup_pT^*_pM$ son variedades de dimensión $2n$ (fibrados vectoriales).
+Un \emph{campo vectorial} es una sección suave $X:M\to TM$; una \emph{1-forma} es una sección de $T^*M$.
+La diferencial de $f$ es la 1-forma $\dd f=\partial_if\,\dd x^i$: está definida \emph{sin métrica}.
+
+\begin{definicion}
+La \emph{diferencial} (o \emph{push-forward}) de $F:M\to N$ es $\dd F_p:T_pM\to T_{F(p)}N$,
+$\dd F_p(X)(h)=X(h\circ F)$. El \emph{pull-back} de una forma es $(F^*\omega)_p(v)=\omega_{F(p)}(\dd F_pv)$.
+Los vectores se empujan hacia delante; los covectores se tiran hacia atrás.
+\end{definicion}
+
+\begin{clave}[Por qué esto importa]
+El pull-back está definido para \emph{cualquier} aplicación suave; el push-forward de un campo sólo si
+$F$ es un difeomorfismo. Las formas son por ello más «naturales» que los campos: se pueden integrar,
+restringir y transportar sin hipótesis adicionales. En mecánica, el lagrangiano vive en $TQ$ y el
+hamiltoniano en $T^*Q$ (cap.~\ref{cap:mecanica}).
+\end{clave}
+
+\section{Flujos y corchete de Lie}
+
+Todo campo $X$ genera localmente un \emph{flujo} $\phi_t$ con $\frac{\dd}{\dd t}\phi_t(p)=X(\phi_t(p))$
+(existencia y unicidad de EDO). El \emph{corchete de Lie} $[X,Y]f=X(Yf)-Y(Xf)$ es otro campo, de
+componentes $[X,Y]^k=X^i\partial_iY^k-Y^i\partial_iX^k$, y mide la no conmutación de los flujos:
+\[
+\phi^Y_{-\sqrt t}\circ\phi^X_{-\sqrt t}\circ\phi^Y_{\sqrt t}\circ\phi^X_{\sqrt t}(p)=p+t\,[X,Y](p)+o(t).
+\]
+
+\begin{observacion}[conexión con las EDE]
+Para una EDE de Stratonovich $\dd X=V_0(X)\dd t+V_k(X)\circ\dd W^k$, los corchetes $[V_k,V_l]$ generan
+el área de Lévy de la signatura y la condición de Hörmander (el álgebra de Lie generada por los $V_k$ y
+sus corchetes con $V_0$ llena $T_pM$) garantiza que $X_t$ tiene densidad suave: es el resultado
+fundador del cálculo de Malliavin.
+\end{observacion}
+
+\section{Formas diferenciales y teorema de Stokes}\label{sec:formas}
+
+$\Omega^k(M)$ son las secciones de $\Lambda^kT^*M$. La \emph{derivada exterior}
+$\dd:\Omega^k\to\Omega^{k+1}$ es la única antiderivación con $\dd f$ = diferencial, $\dd^2=0$, y en
+coordenadas
+$\dd(\omega_I\dd x^I)=\partial_j\omega_I\,\dd x^j\wedge\dd x^I$. Conmuta con pull-backs:
+$F^*\dd\omega=\dd F^*\omega$.
+
+\begin{teorema}[Stokes]
+Si $M$ es una variedad orientada compacta con borde, de dimensión $n$, y $\omega\in\Omega^{n-1}(M)$,
+\[
+\int_M\dd\omega=\int_{\partial M}\omega .
+\]
+\end{teorema}
+
+En $\R^3$ reúne el teorema fundamental del cálculo, Green, Stokes clásico y Gauss. La cohomología de de
+Rham $H^k=\ker\dd/\mathrm{im}\,\dd$ mide los «agujeros» de $M$: en $\R^2\setminus\{0\}$ la forma
+$\dd\theta=(x\dd y-y\dd x)/(x^2+y^2)$ es cerrada pero no exacta.
+
+\begin{ejemplo}[arbitraje y formas cerradas]
+En un mercado de divisas sin costes, sea $\log$ del tipo de cambio $\ell_{ij}=\log S_{ij}$. La ausencia
+de arbitraje triangular es $\ell_{ij}+\ell_{jk}+\ell_{ki}=0$: la «1-forma» discreta $\ell$ es exacta,
+$\ell_{ij}=\phi_j-\phi_i$, y $\phi_i$ es el logaritmo del valor de la divisa $i$ en un numerario
+común. Un arbitraje es circulación no nula alrededor de un ciclo: curvatura no nula de una conexión
+discreta (teoría «gauge» del arbitraje, Ilinski).
+\end{ejemplo}
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Halla la métrica inducida en $S^2$ por la inclusión en $\R^3$ en coordenadas esféricas (es
+  $\dd\theta^2+\sin^2\theta\,\dd\phi^2$). Compara con \py{geodif.riemann.metric\_from\_embedding}.
+\item Calcula $[x\partial_y-y\partial_x,\ \partial_x]$ y describe geométricamente los flujos.
+\item Prueba que $\dd\theta$ es cerrada en $\R^2\setminus\{0\}$ y que $\oint_{S^1}\dd\theta=2\pi$, luego no
+  es exacta.
+\end{enumerate}
+\end{ejercicios}

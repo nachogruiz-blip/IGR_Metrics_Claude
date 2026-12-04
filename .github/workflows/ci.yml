@@ -98,6 +98,17 @@ jobs:
       - run: pip install -r curso_trader/requirements.txt
       - run: pytest curso_trader/tests
 
+  apuntes_geometria:
+    name: Tests de los apuntes de geometría
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r apuntes_geometria/requirements.txt
+      - run: pytest apuntes_geometria/tests
+
   latex:
     name: Compilar LaTeX
     runs-on: ubuntu-latest
@@ -115,9 +126,11 @@ jobs:
         run: cd latex/guia && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
       - name: Curso de trader
         run: cd curso_trader/latex && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+      - name: Apuntes de geometría
+        run: cd apuntes_geometria/latex && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
       - name: Sin referencias rotas
         run: |
-          ! grep -E "LaTeX Warning: (Reference|Citation).*undefined" latex/main.log latex/guia/main.log curso_trader/latex/main.log
+          ! grep -E "LaTeX Warning: (Reference|Citation).*undefined" latex/main.log latex/guia/main.log curso_trader/latex/main.log apuntes_geometria/latex/main.log
       - uses: actions/upload-artifact@v4
         with:
           name: pdfs
@@ -125,3 +138,4 @@ jobs:
             latex/main.pdf
             latex/guia/main.pdf
             curso_trader/latex/main.pdf
+            apuntes_geometria/latex/main.pdf

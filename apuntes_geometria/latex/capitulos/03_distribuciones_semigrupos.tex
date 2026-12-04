@@ -1,0 +1,94 @@
+\chapter{Distribuciones, espacios de Sobolev y semigrupos}\label{cap:sobolev}
+
+\section{Distribuciones}
+
+Sea $\Omega\subset\R^n$ abierto y $\mathcal D(\Omega)=C_c^\infty(\Omega)$ con su topología de límite
+inductivo. El espacio de \emph{distribuciones} $\mathcal D'(\Omega)$ es su dual: una distribución es un
+\emph{covector} sobre las funciones test. Toda $f\in L^1_{loc}$ define $T_f(\varphi)=\int f\varphi$, y
+la delta $\delta_a(\varphi)=\varphi(a)$ es una distribución que no procede de ninguna función.
+
+\begin{definicion}
+La derivada distribucional es $(\partial^\alpha T)(\varphi)=(-1)^{|\alpha|}T(\partial^\alpha\varphi)$
+(integración por partes convertida en definición).
+\end{definicion}
+
+\begin{ejemplo}
+La función de Heaviside $H$ tiene $H'=\delta_0$. El pago de una call $(x-K)^+$ tiene segunda derivada
+distribucional $\delta_K$: por eso la segunda derivada del precio respecto al strike es la densidad
+riesgo-neutral (Breeden--Litzenberger), y por eso la gamma de una call en el vencimiento es una delta
+de Dirac.
+\end{ejemplo}
+
+El espacio de Schwartz $\mathcal S(\R^n)$ es invariante por la transformada de Fourier, que se extiende
+por dualidad a las \emph{distribuciones temperadas} $\mathcal S'$; Plancherel dice que es unitaria en
+$L^2$. La función característica de una variable aleatoria es la transformada de Fourier de su ley,
+y los métodos de valoración por Fourier (Carr--Madan, COS) son Plancherel aplicado a pago y densidad.
+
+\section{Espacios de Sobolev}
+
+\begin{definicion}
+$W^{k,p}(\Omega)=\{u\in L^p:\partial^\alpha u\in L^p,\ |\alpha|\le k\}$, con derivadas
+distribucionales; $H^k=W^{k,2}$ es Hilbert. $H^1_0(\Omega)$ es la clausura de $C_c^\infty$ en $H^1$.
+En $\R^n$, $H^s=\{u\in\mathcal S':(1+|\xi|^2)^{s/2}\hat u\in L^2\}$ para todo $s\in\R$.
+\end{definicion}
+
+\begin{teorema}[inmersiones de Sobolev y Rellich--Kondrachov]
+Si $\Omega$ es acotado y regular: $W^{k,p}\hookrightarrow C^{m}(\bar\Omega)$ si $k-n/p>m$, y
+$H^1_0(\Omega)\hookrightarrow L^2(\Omega)$ es compacta.
+\end{teorema}
+
+\begin{observacion}[Cameron--Martin es un Sobolev]
+El espacio $H^1_0$ en una dimensión con $h(0)=0$, $\norm h^2=\int_0^T\dot h^2$, es el
+\emph{espacio de Cameron--Martin} del browniano (§\ref{sec:cm}). Las trayectorias brownianas
+\emph{no} están en él (son sólo Hölder $<\frac12$): una medida gaussiana vive en un espacio mucho más
+grande que su espacio de Cameron--Martin.
+\end{observacion}
+
+\section{Problemas elípticos: formulación débil}
+
+Para $-\nabla\cdot(a\nabla u)+cu=f$ en $\Omega$, $u=0$ en $\partial\Omega$, con $a\ge a_0>0$, $c\ge0$,
+la formulación débil busca $u\in H^1_0$ con
+$\int a\nabla u\cdot\nabla v+cuv=\int fv$ para todo $v\in H^1_0$. Lax--Milgram
+(teor.~\ref{teo:laxmilgram}) y Poincaré dan existencia y unicidad. El método de elementos finitos es la
+proyección de Galerkin sobre un subespacio de dimensión finita (lema de Céa).
+
+\section{Semigrupos y generadores}\label{sec:semigrupos}
+
+\begin{definicion}
+Un \emph{semigrupo fuertemente continuo} ($C_0$) en un Banach $X$ es una familia $(P_t)_{t\ge0}\subset\mathcal L(X)$
+con $P_0=I$, $P_{t+s}=P_tP_s$ y $P_tx\to x$ si $t\downarrow0$. Su \emph{generador} es
+$Ax=\lim_{t\downarrow0}(P_tx-x)/t$ en el dominio donde el límite existe.
+\end{definicion}
+
+\begin{teorema}[Hille--Yosida]
+Un operador cerrado y densamente definido $A$ genera un semigrupo de contracciones si y sólo si
+$(0,\infty)\subset\rho(A)$ y $\norm{(\lambda-A)^{-1}}\le1/\lambda$ para $\lambda>0$.
+\end{teorema}
+
+\begin{ejemplo}[semigrupos de Markov]
+Si $X$ es un proceso de Markov, $P_tf(x)=\E_x[f(X_t)]$ es un semigrupo de contracciones en $C_0$ o en
+$L^\infty$. Para la difusión $\dd X=b(X)\dd t+\sigma(X)\dd W$ en $\R^n$,
+\[
+A f=b^i\partial_if+\tfrac12a^{ij}\partial_{ij}f,\qquad a=\sigma\sigma^\top .
+\]
+Observa la posición de los índices: $a^{ij}$ tiene índices \emph{arriba}; en el cap.~\ref{cap:estocastica}
+veremos que $a$ es una métrica \emph{inversa} y que su inversa $a_{ij}$ define la geometría natural del
+proceso. Para el browniano $A=\frac12\Delta$ y $P_t$ es la convolución con el núcleo del calor.
+\end{ejemplo}
+
+\begin{teorema}[Feynman--Kac]\label{teo:fk}
+Si $u$ es regular y acotada y resuelve $\partial_tu+Au-ru=0$ en $[0,T)\times\R^n$ con $u(T,\cdot)=\Phi$,
+entonces $u(t,x)=\E\big[e^{-\int_t^Tr(X_s)\dd s}\Phi(X_T)\mid X_t=x\big]$.
+\end{teorema}
+
+En finanzas, con $A$ el generador bajo la medida riesgo-neutral, $u$ es el precio del derivado de pago
+$\Phi$ y la EDP es la de Black--Scholes generalizada.
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Calcula la derivada distribucional de $|x|$ y de $\log|x|$ en $\R$.
+\item Comprueba que el semigrupo del calor en $L^2(\R)$ es, vía Fourier, la multiplicación por
+  $e^{-t\xi^2/2}$ y deduce que su generador es $\frac12\,\dd^2/\dd x^2$ con dominio $H^2$.
+\item Obtén la EDP de Black--Scholes a partir de Feynman--Kac con $\dd S=rS\dd t+\sigma S\dd W$.
+\end{enumerate}
+\end{ejercicios}

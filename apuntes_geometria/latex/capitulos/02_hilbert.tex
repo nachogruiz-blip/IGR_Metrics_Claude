@@ -1,0 +1,182 @@
+\chapter{Espacios de Hilbert y teoría espectral}\label{cap:hilbert}
+
+\section{Geometría de los espacios de Hilbert}
+
+Un \emph{espacio de Hilbert} $H$ es un Banach cuya norma procede de un producto escalar
+$\ip{\cdot}{\cdot}$ (lineal en la primera variable). Se cumplen Cauchy--Schwarz, la ley del
+paralelogramo (que caracteriza a los normados hilbertianos) y el teorema de Pitágoras.
+
+\begin{teorema}[proyección]\label{teo:proyeccion}
+Si $C\subset H$ es convexo, cerrado y no vacío, para cada $x\in H$ existe un único $P_Cx\in C$ con
+$\norm{x-P_Cx}=d(x,C)$, caracterizado por $\mathrm{Re}\ip{x-P_Cx}{y-P_Cx}\le0$ para todo $y\in C$.
+Si $C=M$ es un subespacio cerrado, $P_M$ es lineal, autoadjunto, idempotente y $H=M\oplus M^\perp$.
+\end{teorema}
+
+\begin{observacion}[esperanza condicionada]
+En $L^2(\Omega,\mathcal F,\Prob)$, la esperanza condicionada $\E[\,\cdot\mid\mathcal G]$ es la
+proyección ortogonal sobre el subespacio cerrado $L^2(\Omega,\mathcal G,\Prob)$. La regresión lineal es
+la proyección sobre el subespacio generado por los regresores, y el filtro de Kalman, una sucesión de
+proyecciones.
+\end{observacion}
+
+\begin{teorema}[representación de Riesz--Fréchet]\label{teo:riesz}
+La aplicación $\flat:H\to H^*$, $y\mapsto\ip{\cdot}{y}$, es una isometría biyectiva (antilineal si
+$\mathbb K=\C$). Todo $\alpha\in H^*$ es $\alpha=\ip{\cdot}{y_\alpha}$ para un único $y_\alpha$.
+\end{teorema}
+
+\begin{clave}[Riesz = subir índices]
+El teorema de Riesz es el análogo infinito-dimensional de usar la métrica para convertir covectores en
+vectores, $\alpha^i=g^{ij}\alpha_j$ (§\ref{sec:musical}). El \emph{gradiente} de un funcional
+$F:H\to\R$ diferenciable es el vector de Riesz de su diferencial: $\dd F_x(h)=\ip{\nabla F(x)}{h}$. Cambiar
+el producto escalar cambia el gradiente; la diferencial no cambia. Ésta es la idea del
+\emph{gradiente natural} (§\ref{sec:gradnatural}) y de la derivada de Malliavin, que es el gradiente en
+el espacio de Cameron--Martin (§\ref{sec:cm}).
+\end{clave}
+
+\begin{teorema}[Lax--Milgram]\label{teo:laxmilgram}
+Sea $a:H\times H\to\R$ bilineal, continua y coerciva ($a(u,u)\ge c\norm u^2$). Para todo $\ell\in H^*$
+existe un único $u\in H$ con $a(u,v)=\ell(v)$ para todo $v$, y $\norm u\le\norm\ell/c$.
+\end{teorema}
+
+\section{Bases ortonormales}
+
+\begin{teorema}
+Todo Hilbert tiene una base ortonormal $\{e_i\}_{i\in I}$; $H$ es separable si y sólo si alguna es
+numerable. Para cualquiera de ellas
+$x=\sum_i\ip{x}{e_i}e_i$ y $\norm x^2=\sum_i|\ip{x}{e_i}|^2$ (Parseval). Todo Hilbert separable de
+dimensión infinita es isométricamente isomorfo a $\ell^2$.
+\end{teorema}
+
+Ejemplos: $\{e^{2\pi i k t}\}$ en $L^2(\mathbb T)$; polinomios de Hermite normalizados
+$H_n/\sqrt{n!}$ en $L^2(\R,\gamma)$ con $\gamma$ la gaussiana estándar (base del caos de Wiener);
+funciones de Haar en $L^2[0,1]$ (construcción de Lévy--Ciesielski del browniano).
+
+\section{Operadores adjuntos, compactos y de Hilbert--Schmidt}
+
+El \emph{adjunto} $T^*\in\mathcal L(H)$ se define por $\ip{Tx}{y}=\ip{x}{T^*y}$. $T$ es autoadjunto si
+$T=T^*$, unitario si $T^*T=TT^*=I$, normal si conmuta con su adjunto.
+
+\begin{definicion}
+$T\in\mathcal L(X,Y)$ es \emph{compacto} si la imagen de la bola unidad es relativamente compacta. En un
+Hilbert equivale a ser límite en norma de operadores de rango finito.
+\end{definicion}
+
+\begin{definicion}
+$T\in\mathcal L(H)$ es de \emph{Hilbert--Schmidt} si $\norm T_{HS}^2=\sum_i\norm{Te_i}^2<\infty$ (no depende
+de la base), y \emph{de clase traza} si $\sum_i\ip{|T|e_i}{e_i}<\infty$; entonces
+$\tr T=\sum_i\ip{Te_i}{e_i}$ está bien definida.
+\end{definicion}
+
+\begin{proposicion}\label{prop:integral}
+Si $k\in L^2([0,T]^2)$, el operador integral $(Kf)(t)=\int_0^Tk(s,t)f(s)\,\dd s$ es de Hilbert--Schmidt
+con $\norm K_{HS}=\norm k_{L^2}$; en particular es compacto.
+\end{proposicion}
+
+\section{Teorema espectral}\label{sec:espectral}
+
+\begin{teorema}[espectral para compactos autoadjuntos]\label{teo:espectral}
+Sea $K\in\mathcal L(H)$ compacto y autoadjunto. Existen una sucesión de autovalores reales $\lambda_k$,
+con $|\lambda_k|\downarrow0$ si son infinitos, y una sucesión ortonormal de autovectores $e_k$ tales que
+\[
+Kx=\sum_k\lambda_k\ip{x}{e_k}e_k\qquad\text{para todo }x\in H.
+\]
+Cada autoespacio de autovalor no nulo tiene dimensión finita.
+\end{teorema}
+
+\begin{proof}[Esquema]
+$\norm K=\sup_{\norm x=1}|\ip{Kx}{x}|$ por ser autoadjunto; por compacidad el supremo se alcanza en
+algún $e_1$, que es autovector con $|\lambda_1|=\norm K$. Se repite en $\{e_1\}^\perp$, que es
+invariante. La compacidad fuerza $\lambda_k\to0$.
+\end{proof}
+
+\begin{teorema}[Mercer]\label{teo:mercer}
+Sea $k$ continuo, simétrico y semidefinido positivo en $[0,T]^2$ y $K$ su operador integral. Entonces
+$\lambda_k\ge0$, las $e_k$ son continuas y
+$k(s,t)=\sum_k\lambda_ke_k(s)e_k(t)$ uniformemente. En particular $K$ es de clase traza y
+$\tr K=\sum_k\lambda_k=\int_0^Tk(t,t)\,\dd t$.
+\end{teorema}
+
+\section{Desarrollo de Karhunen--Loève}\label{sec:kl}
+
+Sea $(X_t)_{t\in[0,T]}$ un proceso centrado de cuadrado integrable con covarianza continua
+$k(s,t)=\E[X_sX_t]$. Su \emph{operador de covarianza} es el operador integral de núcleo $k$; es
+compacto, autoadjunto, positivo y de clase traza.
+
+\begin{teorema}[Karhunen--Loève]\label{teo:kl}
+Con $(\lambda_k,e_k)$ como en Mercer,
+\[
+X_t=\sum_{k\ge1}\sqrt{\lambda_k}\,\xi_k\,e_k(t),\qquad
+\xi_k=\lambda_k^{-1/2}\int_0^TX_se_k(s)\,\dd s,
+\]
+con $\xi_k$ incorreladas de varianza 1, y convergencia en $L^2(\Omega)$ uniformemente en $t$. Si $X$ es
+gaussiano, las $\xi_k$ son i.i.d.\ $N(0,1)$ y la serie converge casi seguro.
+\end{teorema}
+
+\begin{proof}
+$\E\big[(X_t-\sum_{k\le n}\sqrt{\lambda_k}\xi_ke_k(t))^2\big]=k(t,t)-\sum_{k\le n}\lambda_ke_k(t)^2$,
+que tiende a cero uniformemente por Mercer. La incorrelación es
+$\E[\xi_j\xi_k]=(\lambda_j\lambda_k)^{-1/2}\ip{Ke_j}{e_k}=\delta_{jk}$.
+\end{proof}
+
+\begin{ejemplo}[browniano]\label{ej:klbrowniano}
+Para $k(s,t)=s\wedge t$, la ecuación $\int_0^T(s\wedge t)e(s)\,\dd s=\lambda e(t)$ derivada dos veces da
+$-e=\lambda e''$ con $e(0)=0$, $e'(T)=0$. Luego
+\[
+\lambda_k=\frac{T^2}{(k-\frac12)^2\pi^2},\qquad e_k(t)=\sqrt{\tfrac2T}\sin\Big(\big(k-\tfrac12\big)\frac{\pi t}{T}\Big).
+\]
+Comprobación de Mercer: $\sum_k\lambda_k=\frac{T^2}{\pi^2}\sum_k(k-\frac12)^{-2}=\frac{T^2}{\pi^2}\cdot\frac{\pi^2}{2}=\frac{T^2}{2}=\int_0^Tt\,\dd t$.
+\end{ejemplo}
+
+\begin{ejemplo}[puente browniano]\label{ej:klpuente}
+Para $k(s,t)=s\wedge t-st/T$ las condiciones de contorno son $e(0)=e(T)=0$ y
+$\lambda_k=T^2/(k^2\pi^2)$, $e_k=\sqrt{2/T}\sin(k\pi t/T)$.
+\end{ejemplo}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{f03_karhunen_loeve}
+\caption{Autofunciones del operador de covarianza del browniano y reconstrucción de una trayectoria con
+3, 15 y 400 términos (\texttt{scripts/generar\_figuras.py}, \texttt{f03}).}
+\end{figure}
+
+\begin{clave}[Estadística: análisis funcional de componentes principales]
+Karhunen--Loève es el PCA de un proceso: $\lambda_k$ es la varianza explicada por el $k$-ésimo modo. En
+finanzas, el PCA de la curva de tipos (nivel, pendiente, curvatura) es la versión discreta, y los modos
+del browniano integrado se parecen notablemente a esos tres factores.
+\end{clave}
+
+\begin{codigo}
+\py{geodif.functional}: \py{brownian\_kl\_eigen}, \py{brownian\_kl\_basis}, \py{bridge\_kl\_eigen},
+\py{covariance\_operator\_eigen} (Nyström: discretiza el operador integral y diagonaliza; los tests
+comparan con los ejemplos~\ref{ej:klbrowniano}--\ref{ej:klpuente} y con la traza de Mercer) y
+\py{kl\_brownian\_paths} (simulación vectorizada, test de covarianza $s\wedge t$).
+\end{codigo}
+
+\section{Operadores no acotados y mecánica cuántica}\label{sec:noacotados}
+
+En mecánica cuántica los observables son operadores autoadjuntos \emph{no acotados} en un Hilbert
+(posición $x$, momento $-i\hbar\,\dd/\dd x$ en $L^2(\R)$). Un operador $A$ con dominio denso $D(A)$ es
+autoadjunto si $A=A^*$ \emph{incluidos los dominios}; ser simétrico ($\ip{Ax}{y}=\ip{x}{Ay}$ en
+$D(A)$) no basta.
+
+\begin{teorema}[espectral, forma de medida proyectiva]
+Todo autoadjunto $A$ admite una única medida espectral $E$ sobre $\R$ con $A=\int\lambda\,\dd E(\lambda)$.
+Para $\psi$ unitario, $\mu_\psi(B)=\ip{E(B)\psi}{\psi}$ es la ley de probabilidad del resultado de medir
+$A$ en el estado $\psi$.
+\end{teorema}
+
+\begin{teorema}[Stone]
+Los grupos unitarios fuertemente continuos $U(t)$ son exactamente $U(t)=e^{-itA}$ con $A$ autoadjunto.
+En física, $A=H/\hbar$ es el hamiltoniano y $\psi_t=U(t)\psi_0$ resuelve la ecuación de Schrödinger.
+\end{teorema}
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Prueba que la proyección sobre $L^2(\mathcal G)$ coincide con $\E[\cdot\mid\mathcal G]$ y deduce la
+  ley de la varianza total como Pitágoras.
+\item Calcula el desarrollo de Karhunen--Loève del proceso de Ornstein--Uhlenbeck estacionario
+  ($k(s,t)=e^{-\theta|s-t|}/2\theta$): los autovalores son raíces de una ecuación trascendente. Compara
+  numéricamente con \py{covariance\_operator\_eigen}.
+\item Muestra que $-i\,\dd/\dd x$ en $L^2[0,1]$ con dominio $C_c^\infty(0,1)$ es simétrico pero no
+  autoadjunto, y describe sus extensiones autoadjuntas ($\psi(1)=e^{i\theta}\psi(0)$).
+\end{enumerate}
+\end{ejercicios}

@@ -1,0 +1,65 @@
+\chapter*{Introducción y guía de lectura}
+\addcontentsline{toc}{chapter}{Introducción y guía de lectura}
+
+Estos apuntes cubren, con el rigor de un cuarto curso de Matemáticas o de un máster, dos teorías que
+suelen enseñarse por separado ---el \emph{análisis funcional} y la \emph{geometría diferencial}--- y
+las conectan con sus aplicaciones en física, estadística, procesos estocásticos y finanzas
+cuantitativas. El hilo conductor es una pregunta muy simple:
+
+\begin{clave}[La pregunta que recorre todo el texto]
+¿Qué objetos matemáticos \emph{no dependen} de las coordenadas (o de la base, o de la parametrización,
+o del numerario) que elegimos para describirlos, y cómo se transforman sus componentes cuando cambiamos
+de descripción?
+\end{clave}
+
+En dimensión finita la respuesta es el cálculo tensorial: los \emph{vectores} (velocidades,
+posiciones de una cartera, desplazamientos) tienen componentes \emph{contravariantes}, que se
+transforman con la inversa del cambio de base; los \emph{covectores} (gradientes, momentos,
+rentabilidades esperadas, precios) tienen componentes \emph{covariantes}, que se transforman como la
+base. Una \emph{métrica} permite identificar unos con otros (subir y bajar índices). En dimensión
+infinita el papel de la base lo hacen los espacios de funciones, y la dualidad vector/covector se
+convierte en la dualidad entre un espacio de Banach $X$ y su dual $X^*$: el teorema de Hahn--Banach, el
+de representación de Riesz y la dualidad de Fenchel son las versiones infinito-dimensionales de
+«subir y bajar índices».
+
+\section*{Estructura}
+\begin{description}
+\item[Parte I (cap.~1--4).] Espacios de Banach y Hilbert, operadores, teorema espectral, distribuciones,
+  Sobolev y semigrupos. Cierra con el análisis funcional de la probabilidad: medidas gaussianas en
+  espacios de Banach, espacio de Cameron--Martin, desarrollo de Karhunen--Loève, teorema fundamental de
+  valoración como teorema de separación y medidas de riesgo convexas.
+\item[Parte II (cap.~5--8).] Álgebra multilineal (co/contravarianza explicada desde cero), variedades,
+  fibrados tangente y cotangente, formas diferenciales, conexiones, geodésicas y curvatura, grupos de
+  Lie.
+\item[Parte III (cap.~9--10).] Mecánica lagrangiana en $TQ$ y hamiltoniana en $T^*Q$ (por qué la
+  velocidad es un vector y el momento un covector), geometría simpléctica, relatividad especial y
+  general, electromagnetismo con formas diferenciales.
+\item[Parte IV (cap.~11--12).] Geometría de la información (métrica de Fisher, Cramér--Rao, gradiente
+  natural) y cálculo estocástico en variedades (Stratonovich, movimiento browniano en una variedad
+  riemanniana, la matriz de difusión como métrica inversa, fórmula de Varadhan).
+\item[Parte V (cap.~13).] Finanzas: carteras como vectores y rentabilidades como covectores, la variedad
+  de matrices de covarianza, volatilidad implícita a vencimiento corto como distancia geodésica
+  (fórmula BBF, SABR y el plano hiperbólico), cambio de numerario.
+\end{description}
+
+\section*{Prerrequisitos y notación}
+Se supone cálculo en varias variables, álgebra lineal, topología métrica, teoría de la medida e
+integral de Lebesgue y probabilidad básica; para los capítulos 4, 12 y 13, cálculo de Itô
+(véase la guía de cálculo de Malliavin del mismo repositorio, \texttt{latex/guia/}).
+
+\begin{itemize}
+\item \textbf{Convenio de Einstein}: un índice repetido arriba y abajo se suma,
+  $\alpha_i v^i = \sum_i \alpha_i v^i$. Índices arriba = contravariantes; abajo = covariantes.
+\item $X^*$ es el dual topológico de un espacio normado $X$; $\langle \alpha, x\rangle = \alpha(x)$.
+\item $M$ es una variedad suave de dimensión $n$; $T_pM$, $T_p^*M$ los espacios tangente y cotangente;
+  $\mathfrak{X}(M)$ los campos vectoriales, $\Omega^k(M)$ las $k$-formas.
+\item $g$ o $\ip{\cdot}{\cdot}$ es una métrica; $g^{ij}$ su inversa; $\Gamma^k_{ij}$ los símbolos de
+  Christoffel; $R^l_{\ ijk}$ el tensor de curvatura.
+\item En física se usa $c=1$ y la signatura $(-,+,+,+)$.
+\end{itemize}
+
+\section*{El paquete \texttt{geodif}}
+Cada resultado que admite una comprobación numérica tiene una función en el paquete Python
+\texttt{geodif} (carpeta \texttt{apuntes\_geometria/}) y un test que la contrasta con un valor cerrado o
+una identidad. Los recuadros verdes «En el código» indican qué función corresponde a cada sección.
+Las figuras se regeneran con \texttt{python scripts/generar\_figuras.py}.

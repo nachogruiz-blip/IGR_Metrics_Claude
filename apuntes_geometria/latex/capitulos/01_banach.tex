@@ -1,0 +1,153 @@
+\chapter{Espacios de Banach y operadores acotados}\label{cap:banach}
+
+\section{Espacios normados y de Banach}
+
+\begin{definicion}
+Un \emph{espacio normado} es un espacio vectorial $X$ sobre $\mathbb{K}\in\{\R,\C\}$ con una norma
+$\norm{\cdot}$. Si es completo para la métrica $d(x,y)=\norm{x-y}$ se llama \emph{espacio de Banach}.
+\end{definicion}
+
+\begin{ejemplo}\label{ej:banach}
+\begin{enumerate}
+\item $\ell^p$ ($1\le p\le\infty$), $L^p(\Omega,\mathcal F,\mu)$ (Riesz--Fischer).
+\item $C(K)$ con la norma del supremo, $K$ compacto; $C_0(\R^n)$; $C^k([a,b])$ con
+  $\norm{f}=\sum_{j\le k}\norm{f^{(j)}}_\infty$.
+\item El espacio de trayectorias continuas $C_0([0,T])=\{\omega\in C([0,T]):\omega(0)=0\}$ es el
+  \emph{espacio de Wiener} clásico (cap.~\ref{cap:probfun}).
+\item Contraejemplo: $C([0,1])$ con $\norm{f}_1=\int_0^1|f|$ no es completo.
+\end{enumerate}
+\end{ejemplo}
+
+\begin{proposicion}
+Un normado es de Banach si y sólo si toda serie absolutamente convergente converge.
+\end{proposicion}
+
+En dimensión finita todas las normas son equivalentes y la bola cerrada unidad es compacta. El
+\emph{teorema de Riesz} afirma lo recíproco: la bola unidad de $X$ es compacta si y sólo si $\dim X<\infty$.
+Esta pérdida de compacidad es la dificultad central del análisis funcional y motiva las topologías
+débiles (§\ref{sec:debil}).
+
+\section{Operadores lineales acotados}
+
+\begin{definicion}
+Un operador lineal $T:X\to Y$ entre normados es \emph{acotado} si
+$\norm{T}:=\sup_{\norm{x}\le1}\norm{Tx}<\infty$. Equivale a ser continuo. $\mathcal L(X,Y)$ con esa
+norma es de Banach si $Y$ lo es.
+\end{definicion}
+
+El caso $Y=\mathbb K$ da el \emph{dual topológico} $X^*=\mathcal L(X,\mathbb K)$, siempre de Banach.
+\[
+(\ell^p)^*\cong \ell^q,\qquad (L^p)^*\cong L^q\ (1\le p<\infty,\ \tfrac1p+\tfrac1q=1),\qquad
+C(K)^*\cong \mathcal M(K)\ \text{(Riesz--Markov)}.
+\]
+El último isomorfismo dice que \emph{las medidas son los covectores de las funciones continuas}:
+$\langle\mu,f\rangle=\int f\,\dd\mu$. En finanzas, una medida de valoración es exactamente esto: un
+funcional lineal positivo sobre los pagos.
+
+\section{Los cuatro grandes teoremas}
+
+\begin{teorema}[Hahn--Banach, forma analítica]\label{teo:hb}
+Sea $p:X\to\R$ sublineal, $Y\subset X$ subespacio y $f:Y\to\R$ lineal con $f\le p$ en $Y$. Existe
+$F:X\to\R$ lineal que extiende a $f$ con $F\le p$ en $X$. En particular todo funcional acotado de un
+subespacio se extiende al total con la misma norma, y $X^*$ separa puntos.
+\end{teorema}
+
+\begin{teorema}[Hahn--Banach, forma geométrica]\label{teo:hbgeo}
+Sean $A,B\subset X$ convexos, disjuntos, no vacíos, con $A$ abierto. Existe $\alpha\in X^*$ y
+$c\in\R$ con $\alpha(a)<c\le\alpha(b)$ para todo $a\in A,b\in B$. Si $A$ es compacto y $B$ cerrado la
+separación es estricta.
+\end{teorema}
+
+\begin{proof}[Idea]
+Para $x_0\in B-A$ se aplica la forma analítica al funcional de Minkowski
+$p(x)=\inf\{t>0:x\in t(A-B+x_0)\}$, que es sublineal porque el conjunto es convexo y abierto.
+\end{proof}
+
+\begin{teorema}[Baire]
+Un espacio métrico completo no es unión numerable de cerrados de interior vacío.
+\end{teorema}
+
+De Baire se deducen:
+
+\begin{teorema}[Banach--Steinhaus o acotación uniforme]
+Si $\{T_i\}\subset\mathcal L(X,Y)$, $X$ Banach, y $\sup_i\norm{T_ix}<\infty$ para cada $x$, entonces
+$\sup_i\norm{T_i}<\infty$.
+\end{teorema}
+
+\begin{teorema}[aplicación abierta e inversa acotada]
+Un operador acotado y sobreyectivo entre espacios de Banach es abierto. Si además es biyectivo, su
+inversa es acotada.
+\end{teorema}
+
+\begin{teorema}[grafo cerrado]
+Un operador lineal $T:X\to Y$ entre Banach es acotado si y sólo si su grafo es cerrado en $X\times Y$.
+\end{teorema}
+
+\begin{observacion}
+Banach--Steinhaus explica por qué existen funciones continuas cuya serie de Fourier diverge en un
+punto (las normas de los núcleos de Dirichlet en $C(\mathbb T)^*$ crecen como $\log n$) y por qué un
+esquema numérico consistente converge si y sólo si es estable (teorema de equivalencia de Lax).
+\end{observacion}
+
+\section{Topologías débiles y compacidad}\label{sec:debil}
+
+\begin{definicion}
+La \emph{topología débil} $\sigma(X,X^*)$ es la menos fina que hace continuos todos los $\alpha\in X^*$:
+$x_n\rightharpoonup x$ si y sólo si $\alpha(x_n)\to\alpha(x)$ para todo $\alpha$. En $X^*$, la topología
+\emph{débil-$*$} $\sigma(X^*,X)$ es la de la convergencia puntual sobre $X$.
+\end{definicion}
+
+\begin{teorema}[Banach--Alaoglu]
+La bola unidad cerrada de $X^*$ es compacta en la topología débil-$*$. Si $X$ es separable, es además
+secuencialmente compacta.
+\end{teorema}
+
+\begin{definicion}
+$X$ es \emph{reflexivo} si la inyección canónica $J:X\to X^{**}$, $J(x)(\alpha)=\alpha(x)$, es
+sobreyectiva. Son reflexivos los Hilbert y $L^p$ con $1<p<\infty$; no lo son $L^1$, $L^\infty$, $C(K)$.
+\end{definicion}
+
+\begin{clave}[Doble dual y covarianza]
+En dimensión finita $V\cong V^{**}$ de modo \emph{canónico} (sin elegir base), mientras que $V\cong V^*$
+sólo tras elegir una base o un producto escalar. Esta asimetría es exactamente la diferencia entre
+vectores y covectores del capítulo~\ref{cap:multilineal}: un vector \emph{es} un funcional lineal sobre
+covectores, pero un covector sólo se convierte en vector si se fija una métrica.
+\end{clave}
+
+\begin{teorema}[método directo del cálculo de variaciones]\label{teo:directo}
+Sea $X$ reflexivo y $J:X\to(-\infty,\infty]$ convexo, semicontinuo inferiormente (fuerte) y coercivo
+($J(x)\to\infty$ si $\norm x\to\infty$). Entonces $J$ alcanza su mínimo.
+\end{teorema}
+
+\begin{proof}
+Una sucesión minimizante está acotada por coercividad; por reflexividad tiene una subsucesión débilmente
+convergente; un convexo s.c.i. fuerte es s.c.i. débil (sus subniveles son convexos cerrados, luego
+débilmente cerrados por Hahn--Banach).
+\end{proof}
+
+\section{Dualidad convexa}\label{sec:fenchel}
+
+\begin{definicion}
+La \emph{conjugada de Fenchel} de $f:X\to(-\infty,\infty]$ es
+$f^*(\alpha)=\sup_{x\in X}\{\alpha(x)-f(x)\}$, definida en $X^*$.
+\end{definicion}
+
+\begin{teorema}[Fenchel--Moreau]\label{teo:fm}
+Si $f$ es propia, convexa y s.c.i., entonces $f^{**}=f$, es decir
+$f(x)=\sup_{\alpha\in X^*}\{\alpha(x)-f^*(\alpha)\}$.
+\end{teorema}
+
+Es Hahn--Banach geométrico aplicado al epígrafo: un convexo cerrado es la intersección de los
+semiespacios que lo contienen. En el cap.~\ref{cap:probfun} se usa para representar medidas de
+riesgo como supremos de esperanzas bajo escenarios (covectores) penalizados.
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Demuestra que $c_0^*\cong\ell^1$ y $(\ell^1)^*\cong\ell^\infty$, y deduce que $c_0$ no es reflexivo.
+\item Prueba que en $\ell^2$ la base canónica $e_n\rightharpoonup0$ pero $\norm{e_n}=1$. ¿Converge
+  débilmente en $\ell^1$?
+\item Calcula $f^*$ para $f(x)=\frac12\norm{x}^2$ en un Hilbert y para $f(x)=e^x$ en $\R$.
+\item (Lax) Usa Banach--Steinhaus para probar que un esquema de diferencias consistente y convergente
+  para toda condición inicial es necesariamente estable.
+\end{enumerate}
+\end{ejercicios}

@@ -1,0 +1,156 @@
+\chapter{Cálculo estocástico con geometría}\label{cap:estocastica}
+
+\section{Itô frente a Stratonovich}\label{sec:itostrat}
+
+Para una semimartingala continua $X$ en $\R^n$ con covariación $\dd\langle X^i,X^j\rangle_t=a^{ij}\dd t$,
+la fórmula de Itô es
+\[
+\dd f(X_t)=\partial_if(X_t)\,\dd X^i_t+\tfrac12\partial_{ij}f(X_t)\,a^{ij}\dd t,
+\]
+mientras que la integral de Stratonovich (punto medio) cumple la regla de la cadena clásica:
+$\dd f(X_t)=\partial_if(X_t)\circ\dd X^i_t$.
+
+\begin{ejemplo}\label{ej:wdw}
+$\int_0^TW\,\dd W=\frac12(W_T^2-T)$ (Itô, extremo izquierdo) y $\int_0^TW\circ\dd W=\frac12W_T^2$
+(Stratonovich, punto medio). Con sumas en el punto medio la identidad es exacta para cada partición:
+$\sum\frac12(W_{t_k}+W_{t_{k+1}})(W_{t_{k+1}}-W_{t_k})=\frac12W_T^2$ (suma telescópica).
+\end{ejemplo}
+
+\begin{proposicion}[conversión]\label{prop:conversion}
+La EDE de Stratonovich $\dd X=V_0(X)\dd t+V_k(X)\circ\dd W^k$ equivale a la de Itô con deriva
+$V_0^i+\frac12V_k^j\partial_jV_k^i$. En dimensión 1: $\dd X=b\,\dd t+\sigma\,\dd W$ (Itô) es
+$\dd X=(b-\frac12\sigma\sigma')\dd t+\sigma\circ\dd W$.
+\end{proposicion}
+
+\begin{clave}[Por qué Stratonovich es la integral geométrica]
+La regla de la cadena clásica hace que una EDE de Stratonovich $\dd X=V_k(X)\circ\dd W^k$ con campos
+$V_k$ \emph{tangentes} a una variedad $M$ se quede en $M$ y se transforme bajo cambios de carta exactamente
+como los campos $V_k$: es un objeto intrínseco. La fórmula de Itô contiene $\partial_{ij}f$, que no es
+tensorial (el hessiano necesita una conexión: $\nabla^2f=\partial_{ij}f-\Gamma^k_{ij}\partial_kf$), y la
+deriva de Itô no se transforma como un vector. Itô en variedades requiere fijar una conexión.
+\end{clave}
+
+\begin{codigo}
+\py{geodif.stochastic.ito\_vs\_stratonovich\_wdw} (el test comprueba la identidad telescópica exacta y la
+convergencia de Itô a $\frac12(W_T^2-T)$) y \py{stratonovich\_drift}.
+\end{codigo}
+
+\section{Movimiento browniano en una variedad riemanniana}\label{sec:bmvariedad}
+
+\begin{definicion}
+Un \emph{movimiento browniano} en $(M,g)$ es una difusión con generador $\frac12\Delta_g$.
+\end{definicion}
+
+En coordenadas locales, con $\sigma\sigma^\top=g^{-1}$ (la métrica inversa) y usando la
+proposición~\ref{prop:lb},
+\[
+\dd X^i=\sigma^i_{\ k}(X)\,\dd W^k-\tfrac12g^{jk}(X)\Gamma^i_{jk}(X)\,\dd t\qquad\text{(Itô)}.
+\]
+La construcción intrínseca de Eells--Elworthy--Malliavin desarrolla un browniano euclídeo en $M$ a
+través del fibrado de referencias ortonormales con la conexión de Levi-Civita («rodar sin deslizar»).
+Para una subvariedad $M\subset\R^N$ hay una construcción extrínseca muy simple: si $P(x)$ es la
+proyección ortogonal sobre $T_xM$,
+\[
+\dd X=P(X)\circ\dd W,\qquad W\text{ browniano en }\R^N .
+\]
+
+\begin{proposicion}[browniano en la esfera]\label{prop:esfera}
+En $S^{d-1}\subset\R^d$, $P(x)=I-xx^\top$ y la forma de Itô es $\dd X=P(X)\dd W-\frac{d-1}2X\,\dd t$.
+Como $f(x)=\ip x{x_0}$ restringida a la esfera cumple $\Delta_{S^{d-1}}f=-(d-1)f$,
+\[
+\E\ip{X_t}{x_0}=e^{-(d-1)t/2}\qquad\text{si }X_0=x_0 .
+\]
+\end{proposicion}
+
+\begin{proof}
+La corrección de Itô es $\frac12\sum_kV_k^j\partial_jV_k^i$ con $V_k=Pe_k$; un cálculo directo da
+$-\frac{d-1}2x$. Para $f$ lineal, $\frac12\Delta f$ es entonces la deriva aplicada a $f$, es decir
+$-\frac{d-1}2f$, y $u(t)=\E f(X_t)$ resuelve $u'=-\frac{d-1}2u$.
+\end{proof}
+
+\begin{algoritmo}[Euler proyectado]\label{alg:proyectado}
+$X_{k+1}=\dfrac{X_k+P(X_k)\Delta W_k}{\norm{X_k+P(X_k)\Delta W_k}}$. Como $\norm{X_k+P\Delta W_k}^2=1+\norm{P\Delta W_k}^2$ y $\E\norm{P\Delta W_k}^2=(d-1)\Delta t$, la normalización
+introduce, en media y a primer orden, la corrección $-\frac{d-1}2X\Delta t$ a primer orden, de modo que el
+esquema es consistente con la proposición~\ref{prop:esfera}. Vectorizado sobre trayectorias.
+\end{algoritmo}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\textwidth]{f04_browniano_esfera}
+\caption{Izquierda: una trayectoria browniana en $S^2$. Derecha: $\E\ip{X_t}{x_0}$ por Monte Carlo
+(barras: $\pm2$ errores estándar) frente a $e^{-(d-1)t/2}$ en $S^2$ y $S^4$. (\texttt{f04})}
+\end{figure}
+
+\section{La matriz de difusión es una métrica inversa}\label{sec:metricadifusion}
+
+Sea $\dd X=b(X)\dd t+\sigma(X)\dd W$ en $\R^n$ con $a=\sigma\sigma^\top$ no degenerada. Bajo un cambio de
+coordenadas $Y=\varphi(X)$, por Itô
+\[
+\dd\langle Y^i,Y^j\rangle=\frac{\partial Y^i}{\partial x^k}\frac{\partial Y^j}{\partial x^l}a^{kl}\dd t:
+\]
+\textbf{$a^{ij}$ se transforma como un tensor $(2,0)$}, es decir, como la inversa de una métrica. La deriva
+de Itô, en cambio, adquiere el término $\frac12\partial_{kl}\varphi^i\,a^{kl}$, que no es tensorial.
+
+\begin{definicion}\label{def:metricadifusion}
+La \emph{métrica de la difusión} es $g=a^{-1}$, $g_{ij}=(a^{-1})_{ij}$. Con ella el generador se escribe
+$\mathcal L=\frac12\Delta_g+\tilde b^i\partial_i$, con $\tilde b$ un campo vectorial genuino.
+\end{definicion}
+
+\begin{ejemplo}
+\begin{itemize}
+\item Browniano $\sigma W$ en $\R$: $g=\dd x^2/\sigma^2$, $d(x,y)=|x-y|/\sigma$.
+\item Movimiento browniano geométrico $\dd S=\mu S\dd t+\sigma S\dd W$: $g=\dd S^2/(\sigma^2S^2)$ y
+  $d(S_0,S_1)=|\log(S_1/S_0)|/\sigma$. La transformación de Lamperti $Y=\int\dd x/\sigma(x)$ es
+  simplemente la coordenada «longitud de arco» de esta métrica.
+\item Volatilidad estocástica $\dd F=\alpha\,\dd W^1$, $\dd\alpha=\nu\alpha\,\dd W^2$ (SABR con $\beta=\rho=0$):
+  $a=\mathrm{diag}(\alpha^2,\nu^2\alpha^2)$ y $g=(\dd F^2+\dd\alpha^2/\nu^2)/\alpha^2$, un plano hiperbólico
+  de curvatura $-\nu^2$ (§\ref{sec:sabr}).
+\end{itemize}
+\end{ejemplo}
+
+\section{Fórmula de Varadhan y grandes desviaciones}\label{sec:varadhan}
+
+\begin{teorema}[Varadhan]\label{teo:varadhan}
+Sea $p_t(x,y)$ la densidad de transición de una difusión elíptica regular con métrica $g=a^{-1}$ y $d$
+su distancia riemanniana. Entonces
+\[
+\lim_{t\to0}-2t\log p_t(x,y)=d(x,y)^2 .
+\]
+\end{teorema}
+
+Lejos del lugar de corte hay un desarrollo más fino (Minakshisundaram--Pleijel, Molchanov):
+\[
+p_t(x,y)\approx\frac{1}{(2\pi t)^{n/2}}\sqrt{\det g(y)}\;\sqrt{\mathcal D(x,y)}\;e^{-d(x,y)^2/2t}\big(a_0(x,y)+a_1(x,y)t+\dots\big),
+\]
+con $\mathcal D$ el determinante de Van Vleck--Morette, $a_0$ el transporte paralelo de la deriva a lo
+largo de la geodésica y $a_1$ ligado a la curvatura escalar. A nivel de trayectorias, el principio de
+grandes desviaciones de Freidlin--Wentzell para $\dd X^\varepsilon=b\,\dd t+\sqrt\varepsilon\,\sigma\,\dd W$
+tiene función de tasa
+\[
+I(\varphi)=\tfrac12\int_0^Tg_{ij}\big(\dot\varphi^i-b^i\big)\big(\dot\varphi^j-b^j\big)\dd t,
+\]
+que para el browniano ($b=0$, $g=I$) es $\frac12\norm\varphi_H^2$, la norma de Cameron--Martin
+(teorema de Schilder): los «caminos más probables» son las geodésicas de la métrica de la difusión.
+
+\begin{codigo}
+\py{diffusion\_metric} ($g=(\sigma\sigma^\top)^{-1}$) y \py{heat\_kernel\_1d\_logratio}, que comprueba
+Varadhan en el caso gaussiano. El cap.~\ref{cap:finanzas} explota el teorema~\ref{teo:varadhan} para la
+volatilidad implícita.
+\end{codigo}
+
+\begin{observacion}[conexión con el cálculo de Malliavin]
+La condición de Hörmander del cap.~\ref{cap:variedades} es la versión hipoelíptica de «$a$ no degenerada»;
+si falla, $g=a^{-1}$ no existe y la geometría pasa a ser subriemanniana (distancia de
+Carnot--Carathéodory). La fórmula de Bismut--Elworthy--Li para $\nabla P_tf$, usada en griegas, es la
+integración por partes de Malliavin escrita con la métrica de la difusión.
+\end{observacion}
+
+\begin{ejercicios}
+\begin{enumerate}
+\item Verifica la proposición~\ref{prop:conversion} para $\dd S=\sigma S\circ\dd W$ y resuélvela
+  explícitamente con la regla de la cadena clásica.
+\item Escribe la EDE del browniano en $\mathbb H$ ($g=(\dd x^2+\dd y^2)/y^2$) en coordenadas: es
+  $\dd x=y\,\dd W^1$, $\dd y=y\,\dd W^2$ (¡sin deriva en $y$!). Comprueba que $g^{jk}\Gamma^i_{jk}=0$.
+\item Comprueba la proposición~\ref{prop:esfera} para $d=2$ (browniano en la circunferencia:
+  $\E\cos\Theta_t=e^{-t/2}$).
+\end{enumerate}
+\end{ejercicios}
