@@ -4,7 +4,7 @@ Apuntes de nivel de **cuarto curso de Matemáticas / máster** sobre análisis f
 diferencial, con el hilo conductor de los **vectores contravariantes y covariantes**, y sus aplicaciones en
 **física**, **estadística**, **procesos estocásticos** y **finanzas**.
 
-- 📘 **PDF**: [`latex/main.pdf`](latex/main.pdf) (52 págs.)
+- 📘 **PDF**: [`latex/main.pdf`](latex/main.pdf) (58 págs., con soluciones de los 40 ejercicios en el apéndice B)
 - 🐍 **Paquete `geodif/`**: cada resultado con contenido numérico implementado y verificado por tests.
 - 📈 **Figuras**: `figuras/` (se regeneran con `python scripts/generar_figuras.py`).
 
@@ -23,7 +23,7 @@ diferencial, con el hilo conductor de los **vectores contravariantes y covariant
 ```bash
 cd apuntes_geometria
 pip install -r requirements.txt
-pytest tests                       # 33 tests, ~5 s, sin red
+pytest tests                       # 40 tests, ~5 s, sin red
 python scripts/generar_figuras.py
 cd latex && latexmk -pdf main.tex
 ```

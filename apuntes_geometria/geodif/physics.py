@@ -66,3 +66,23 @@ def explicit_euler(q, p, dVdq, dt: float, n: int, mass: float = 1.0):
     for _ in range(n):
         q, p = q + dt * p / mass, p - dt * dVdq(q)
     return q, p
+
+
+def leapfrog(q, p, dVdq, dt: float, n: int, mass: float = 1.0):
+    """Störmer–Verlet: medio paso en ``p``, paso en ``q``, medio paso en ``p``. Simpléctico, orden 2 (apuntes, sol. B.9.3)."""
+    q, p = np.array(q, float), np.array(p, float)
+    for _ in range(n):
+        p = p - 0.5 * dt * dVdq(q)
+        q = q + dt * p / mass
+        p = p - 0.5 * dt * dVdq(q)
+    return q, p
+
+
+def polar_boost_rotation(L):
+    """Descomposición polar ``Λ = B R`` de una transformación de Lorentz ortócrona: ``B`` boost (simétrica), ``R`` rotación.
+
+    Para el producto de dos boosts no paralelos, ``R ≠ I`` es la rotación de Thomas–Wigner (apuntes, sol. B.10.1).
+    """
+    u = L[:, 0]  # Λ e_0 = cuadrivelocidad del nuevo origen: fija el boost
+    B = boost(-u[1:] / u[0])
+    return B, np.linalg.solve(B, L)
