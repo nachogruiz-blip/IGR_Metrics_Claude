@@ -1,0 +1,318 @@
+\chapter{Soluciones de los ejercicios}\label{ap:soluciones}
+
+La sección B.$N$ contiene las soluciones del capítulo $N$; «B.$N$.$k$» designa el ejercicio $k$ de ese
+capítulo (así se citan en los docstrings de \texttt{geodif}). Las soluciones con contenido numérico
+tienen un test en \texttt{tests/test\_soluciones.py}.
+
+\section{Capítulo 1: espacios de Banach}
+
+\paragraph{B.1.1.} Dado $y\in\ell^1$, $\Phi_y(x)=\sum x_ny_n$ define $\Phi_y\in c_0^*$ con
+$\norm{\Phi_y}\le\norm y_1$; tomando $x=(\overline{\operatorname{sgn}y_1},\dots,\overline{\operatorname{sgn}y_N},0,\dots)\in c_0$ se obtiene
+$\norm{\Phi_y}\ge\sum_{n\le N}|y_n|$, luego $\norm{\Phi_y}=\norm y_1$. Recíprocamente, si $\Phi\in c_0^*$,
+$y_n=\Phi(e_n)$ cumple $\sum_{n\le N}|y_n|\le\norm\Phi$ por el mismo argumento, así que $y\in\ell^1$, y
+$\Phi=\Phi_y$ porque ambos coinciden en el subespacio denso de sucesiones finitas. El caso
+$(\ell^1)^*\cong\ell^\infty$ es idéntico con $y_n=\Phi(e_n)$, $|y_n|\le\norm\Phi$. Por tanto
+$c_0^{**}\cong\ell^\infty$, y la inyección canónica $J$ tiene imagen $c_0\subsetneq\ell^\infty$ (la
+sucesión constante $1$ no está): $c_0$ no es reflexivo.
+
+\paragraph{B.1.2.} Por Riesz, todo $\alpha\in(\ell^2)^*$ es $\ip{\cdot}{y}$ con $y\in\ell^2$, y
+$\alpha(e_n)=\overline{y_n}\to0$; así $e_n\rightharpoonup0$ aunque $\norm{e_n}=1$ (no hay convergencia
+fuerte). En $\ell^1$ no: el funcional $y=(1,1,\dots)\in\ell^\infty=(\ell^1)^*$ da $y(e_n)=1$ para todo $n$.
+De hecho, por el \emph{teorema de Schur}, en $\ell^1$ toda sucesión débilmente convergente converge en
+norma.
+
+\paragraph{B.1.3.} En un Hilbert, identificando $X^*\cong X$ por Riesz,
+$f^*(y)=\sup_x\{\ip yx-\frac12\norm x^2\}$; el supremo de esta cóncava se alcanza en $x=y$ y vale
+$\frac12\norm y^2$: $f$ es su propia conjugada (es la única con esa propiedad). Para $f(x)=e^x$:
+$f^*(y)=\sup_x\{xy-e^x\}$; si $y<0$ es $+\infty$ ($x\to-\infty$); si $y=0$ es $0$; si $y>0$ el máximo está
+en $x=\log y$ y vale $y\log y-y$. Es la entropía (salvo signo y constante): por eso aparece la entropía
+relativa al dualizar la medida de riesgo exponencial (§\ref{sec:riesgo}).
+
+\paragraph{B.1.4.} Sea $S_h$ el operador de un paso con malla $h$ y $u(t)=E(t)u_0$ la solución exacta.
+Convergencia para todo $u_0$ significa que $S_h^nu_0\to E(t)u_0$ cuando $h\to0$, $nh\to t$, uniformemente en
+$t\in[0,T]$. Si el esquema no fuera estable existirían $h_k\to0$ y $n_k$ con $n_kh_k\le T$ y
+$\norm{S_{h_k}^{n_k}}\to\infty$. Pero para cada $u_0$ la sucesión $S_{h_k}^{n_k}u_0$ converge (tras
+extraer $n_kh_k\to t$) y por tanto está acotada. Banach--Steinhaus aplicado a la familia
+$\{S_{h_k}^{n_k}\}$ da $\sup_k\norm{S_{h_k}^{n_k}}<\infty$, contradicción. (El recíproco, «consistente y estable
+$\Rightarrow$ convergente», completa el teorema de equivalencia de Lax.)
+
+\section{Capítulo 2: espacios de Hilbert}
+
+\paragraph{B.2.1.} $P=\E[\cdot\mid\mathcal G]$ es lineal, idempotente ($\E[\E[X|\mathcal G]|\mathcal G]=\E[X|\mathcal G]$),
+tiene imagen $L^2(\mathcal G)$ y es autoadjunto:
+$\E[X\,\E[Y|\mathcal G]]=\E\big[\E[X|\mathcal G]\E[Y|\mathcal G]\big]=\E[\E[X|\mathcal G]\,Y]$. Un proyector
+autoadjunto es la proyección ortogonal sobre su imagen. Entonces
+$X-\E X=(\E[X|\mathcal G]-\E X)+(X-\E[X|\mathcal G])$ es suma de dos vectores ortogonales (el primero está en
+$L^2(\mathcal G)$, el segundo en su ortogonal), y Pitágoras da
+$\Var X=\Var(\E[X|\mathcal G])+\E[\Var(X|\mathcal G)]$.
+
+\paragraph{B.2.2.} Con $k(s,t)=e^{-\theta|s-t|}/(2\theta)$, el núcleo es la función de Green de
+$\theta^2-\dd^2/\dd t^2$: $(\theta^2-\partial_t^2)k(\cdot,s)=\delta_s$. Aplicando este operador a
+$Kf=\lambda f$ resulta $f=\lambda(\theta^2f-f'')$, es decir $f''=-\omega^2f$ con
+$\lambda=1/(\theta^2+\omega^2)$. Derivando $Kf$ en los extremos se obtienen las condiciones de Robin
+$f'(0)=\theta f(0)$ y $f'(T)=-\theta f(T)$. Con $f=A\cos\omega t+B\sin\omega t$, la primera da $B\omega=\theta A$
+y la segunda, la ecuación trascendente
+\[
+(\omega^2-\theta^2)\sin\omega T-2\theta\omega\cos\omega T=0,
+\]
+con una raíz $\omega_k\in((k-1)\pi/T,k\pi/T]$ aproximadamente para cada $k$. Las autofunciones son
+$e_k\propto\omega_k\cos\omega_kt+\theta\sin\omega_kt$. \emph{Código:} \py{geodif.functional.ou\_kl\_eigen}
+resuelve la ecuación con \py{brentq}; el test la compara con \py{covariance\_operator\_eigen} (Nyström) a
+$2\cdot10^{-3}$ relativo.
+
+\paragraph{B.2.3.} Para $\varphi,\psi\in C_c^\infty(0,1)$, integrando por partes,
+$\ip{-i\varphi'}{\psi}=\int-i\varphi'\bar\psi=\int\varphi\,\overline{-i\psi'}$: el operador $A$ es simétrico.
+Su adjunto tiene dominio $H^1(0,1)$ \emph{sin} condiciones de contorno (los términos de borde no
+aparecen al probar contra funciones de soporte compacto), estrictamente mayor que el de la clausura
+$\bar A$ (que es $H^1_0$): $A$ no es autoadjunto. Los índices de deficiencia son $(1,1)$
+($\ker(A^*\mp i)$ está generado por $e^{\mp x}$), así que las extensiones autoadjuntas forman una familia
+$U(1)$: para $\psi,\varphi\in H^1$, $\ip{A^*\varphi}{\psi}-\ip{\varphi}{A^*\psi}=-i[\varphi\bar\psi]_0^1$, que se
+anula sobre un dominio maximal si y sólo si
+$D_\theta=\{\psi\in H^1:\psi(1)=e^{i\theta}\psi(0)\}$. Físicamente, $\theta$ es una fase de Bloch: el
+espectro de $A_\theta$ es $\{\theta+2\pi k\}$.
+
+\section{Capítulo 3: distribuciones y semigrupos}
+
+\paragraph{B.3.1.} $\ip{|x|'}{\varphi}=-\int|x|\varphi'=\int_{-\infty}^0(-1)\varphi+\int_0^\infty\varphi$
+(partes en cada semieje), luego $|x|'=\operatorname{sgn}x$ y $|x|''=2\delta_0$ (como $H'=\delta$). Para
+$\log|x|\in L^1_{loc}$:
+$-\int\log|x|\,\varphi'=\lim_{\varepsilon\to0}\big(-\int_{|x|>\varepsilon}\log|x|\varphi'\big)
+=\lim_{\varepsilon\to0}\Big(\int_{|x|>\varepsilon}\frac{\varphi}{x}+\log\varepsilon\,(\varphi(\varepsilon)-\varphi(-\varepsilon))\Big)$,
+y el último término es $O(\varepsilon\log\varepsilon)\to0$. Por tanto $(\log|x|)'=\operatorname{vp}\frac1x$, el
+valor principal de Cauchy.
+
+\paragraph{B.3.2.} $P_tf=f*\phi_t$ con $\phi_t$ la densidad $N(0,t)$; como $\hat\phi_t(\xi)=e^{-t\xi^2/2}$,
+$\widehat{P_tf}=e^{-t\xi^2/2}\hat f$. Por Plancherel, $P_t$ es una contracción de $L^2$, $P_{t+s}=P_tP_s$, y
+$\norm{P_tf-f}^2=\int|e^{-t\xi^2/2}-1|^2|\hat f|^2\to0$ (convergencia dominada). El cociente
+$(e^{-t\xi^2/2}-1)/t\to-\xi^2/2$ con la cota $|\cdot|\le\xi^2/2$, así que el límite existe en $L^2$ si y sólo
+si $\xi^2\hat f\in L^2$, es decir $f\in H^2$, y entonces $Af=\mathcal F^{-1}(-\frac{\xi^2}2\hat f)=\frac12f''$.
+
+\paragraph{B.3.3.} El generador de $\dd S=rS\dd t+\sigma S\dd W$ es $\mathcal Af=rSf'+\frac12\sigma^2S^2f''$
+($b=rS$, $a=\sigma^2S^2$). Con tipo constante $r$, Feynman--Kac (teor.~\ref{teo:fk}) da que
+$u(t,S)=\E[e^{-r(T-t)}\Phi(S_T)\mid S_t=S]$ resuelve
+\[
+\partial_tu+rS\,\partial_Su+\tfrac12\sigma^2S^2\,\partial_{SS}u-ru=0,\qquad u(T,S)=\Phi(S),
+\]
+la EDP de Black--Scholes. Nota: la deriva es $r$ porque la esperanza es riesgo-neutral; bajo la medida
+histórica la EDP de valoración sería la misma (la deriva real desaparece por cobertura).
+
+\section{Capítulo 4: probabilidad y finanzas}
+
+\paragraph{B.4.1.} La covarianza de $\sigma W$ es $\sigma^2(s\wedge t)$. Con la notación de la
+def.~\ref{def:cm}, $C_\mu\delta_t=\sigma^2(\cdot\wedge t)$ y
+$\ip{C_\mu\delta_s}{C_\mu\delta_t}_H=\sigma^2(s\wedge t)$. Para $h=\sigma^2(\cdot\wedge t)$ es
+$\dot h=\sigma^2\mathbf 1_{[0,t]}$ y $\sigma^{-2}\int\dot h^2=\sigma^2t$, que coincide; por linealidad y densidad,
+$\norm h_H^2=\sigma^{-2}\int\dot h^2$. Es la métrica $g=a^{-1}=\sigma^{-2}$ del
+§\ref{sec:metricadifusion} aplicada a la velocidad $\dot h$: la norma de Cameron--Martin es la
+\emph{energía} de la trayectoria en la métrica de la difusión, y por eso reaparece como función de tasa
+de Freidlin--Wentzell (§\ref{sec:varadhan}).
+
+\paragraph{B.4.2.} Sea $L=-X$ la pérdida y $\mathcal Q_\alpha=\{\Q:\dd\Q/\dd\Prob\le1/\alpha\}$, convexo y cerrado.
+$\rho(X)=\sup_{\Q\in\mathcal Q_\alpha}\E_\Q[L]$ es monótona, invariante por efectivo, convexa y homogénea:
+coherente. Por un argumento tipo Neyman--Pearson, el supremo se alcanza poniendo la densidad máxima
+$1/\alpha$ en el $\alpha$-cuantil superior de $L$, luego $\rho=\frac1\alpha\int_0^\alpha\mathrm{VaR}_u\,\dd u=\mathrm{CVaR}_\alpha$.
+Por dualidad de programación lineal,
+\[
+\sup_{0\le Z\le1/\alpha,\ \E Z=1}\E[ZL]=\min_{z\in\R}\Big\{z+\tfrac1\alpha\E[(L-z)^+]\Big\}
+\]
+(el multiplicador del vínculo $\E Z=1$ es $z$), que es la fórmula de Rockafellar--Uryasev; el mínimo se
+alcanza en $z=\mathrm{VaR}_\alpha$. \emph{Código:} \py{cvar\_dual} y \py{cvar\_rockafellar\_uryasev}
+coinciden a precisión de máquina sobre una muestra (incluso con $\alpha n$ no entero).
+
+\paragraph{B.4.3.} Ejemplo: bono sin interés y acción con $S_0=100$, $S_1\in\{80,100,120\}$. Una medida
+$q\in\Delta^2$ es martingala si $80q_1+100q_2+120q_3=100$ y $q_1+q_2+q_3=1$, es decir $q_1=q_3=a$,
+$q_2=1-2a$; equivalente a $\Prob$ si $q_i>0$: $a\in(0,\frac12)$. El conjunto es un segmento abierto
+(un politopo de dimensión $3-1-1=1$). Una call con $K=100$ paga $(0,0,20)$ y vale $20a$: el intervalo de
+precios de no arbitraje es $(0,10)$. Sus extremos son los costes de sub- y superreplicación (dualidad
+de programación lineal): superreplicar con $\frac12$ acción y $-40$ en efectivo da $(0,10,20)\ge(0,0,20)$
+y cuesta $10$; la subreplicación óptima es la cartera nula. El mercado es incompleto: hay tres estados y
+sólo dos activos.
+
+\section{Capítulo 5: álgebra multilineal}
+
+\paragraph{B.5.1.} Como tensor $(1,1)$, $\delta'^j_{\ l}=(A^{-1})^j_{\ i}\delta^i_{\ k}A^k_{\ l}=(A^{-1}A)^j_{\ l}=\delta^j_l$ en
+toda base: es la identidad de $V$, que no depende de nada. Como $(0,2)$, $\delta'_{kl}=A^i_{\ k}A^j_{\ l}\delta_{ij}=(A^\top A)_{kl}$,
+que vale $\delta_{kl}$ si y sólo si $A^\top A=I$: la forma bilineal con matriz identidad es un producto
+escalar concreto (el euclídeo de esa base), invariante sólo por su grupo ortogonal.
+
+\paragraph{B.5.2.} $T=v\otimes\alpha$, $T(u)=\alpha(u)v$: imagen $\langle v\rangle$, rango 1 si $v,\alpha\ne0$.
+Su traza es la contracción $T^i_{\ i}=v^i\alpha_i=\alpha(v)$. Todo endomorfismo es suma de tensores de este
+tipo, y la traza es la única forma lineal en $\mathrm{End}(V)$ con $\tr(v\otimes\alpha)=\alpha(v)$: así se define
+la traza sin bases.
+
+\paragraph{B.5.3.} Con $\Sigma=\begin{pmatrix}1&0\\0&1\end{pmatrix}$ y $D=\mathrm{diag}(1,10)$ (el segundo activo
+pasa a medirse en otra unidad), $D\Sigma D=\mathrm{diag}(1,100)$: los autovalores cambian (y con ellos el
+«primer componente principal»). La correlación $R=\Delta^{-1/2}\Sigma\Delta^{-1/2}$, $\Delta=\mathrm{diag}\Sigma$, cumple
+$R(D\Sigma D)=R(\Sigma)$ para $D$ diagonal positiva, luego sus autovalores no cambian. Pero $R$ \emph{no} es un
+tensor bajo cambios de base generales: sólo es invariante bajo el subgrupo de reescalados diagonales
+(un objeto de peso 0 para ese grupo). Para cambios de base arbitrarios (reempaquetar activos) los
+invariantes son los autovalores relativos, los de $\Sigma_1^{-1}\Sigma_2$.
+
+\section{Capítulo 6: variedades}
+
+\paragraph{B.6.1.} $f(\theta,\phi)=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$;
+$f_\theta=(\cos\theta\cos\phi,\cos\theta\sin\phi,-\sin\theta)$, $f_\phi=(-\sin\theta\sin\phi,\sin\theta\cos\phi,0)$;
+$|f_\theta|^2=1$, $f_\theta\cdot f_\phi=0$, $|f_\phi|^2=\sin^2\theta$. Luego $g=\dd\theta^2+\sin^2\theta\,\dd\phi^2$, lo
+que reproduce \py{metric\_from\_embedding} (test \py{test\_metrica\_inducida\_esfera}).
+
+\paragraph{B.6.2.} Con $X=x\partial_y-y\partial_x$ e $Y=\partial_x$,
+$[X,Y]f=X(f_x)-\partial_x(xf_y-yf_x)=xf_{xy}-yf_{xx}-f_y-xf_{xy}+yf_{xx}=-f_y$: $[X,Y]=-\partial_y$. El flujo de
+$X$ es la rotación de ángulo $t$ alrededor del origen; el de $Y$, la traslación horizontal. Rotar,
+trasladar, des-rotar y des-trasladar no devuelve al punto de partida: el defecto, a orden $t$, es una
+traslación en la dirección $-\partial_y$ (traslación conjugada por una rotación infinitesimal).
+
+\paragraph{B.6.3.} $\dd\theta=\frac{x\,\dd y-y\,\dd x}{x^2+y^2}$ y
+$\dd(\dd\theta)=\big(\partial_x\frac{x}{r^2}+\partial_y\frac{y}{r^2}\big)\dd x\wedge\dd y
+=\frac{(r^2-2x^2)+(r^2-2y^2)}{r^4}\dd x\wedge\dd y=0$. Con $x=\cos t$, $y=\sin t$,
+$\oint\dd\theta=\int_0^{2\pi}(\cos^2t+\sin^2t)\,\dd t=2\pi$. Si fuera $\dd\theta=\dd f$ con $f$ global, por
+Stokes (o el teorema fundamental) la integral sobre una curva cerrada sería $0$. Luego
+$H^1_{dR}(\R^2\setminus\{0\})\ne0$.
+
+\section{Capítulo 7: variedades riemannianas}
+
+\paragraph{B.7.1.} Para $g=y^{-2}(\dd x^2+\dd y^2)$, por~\eqref{eq:christoffel}:
+$\Gamma^x_{xy}=\Gamma^x_{yx}=-\frac1y$, $\Gamma^y_{xx}=\frac1y$, $\Gamma^y_{yy}=-\frac1y$, el resto nulos. Para una
+métrica conforme $e^{2u}(\dd x^2+\dd y^2)$ es $K=-e^{-2u}\Delta u$; con $u=-\log y$, $\Delta u=y^{-2}$ y $K=-1$.
+Las geodésicas cumplen $\ddot x-\frac2y\dot x\dot y=0$, es decir $\frac{\dd}{\dd t}(\dot x/y^2)=0$: $\dot x=cy^2$.
+Si $c=0$, $x$ es constante: rectas verticales. Si $c\ne0$, con velocidad unitaria
+$\dot x^2+\dot y^2=y^2$ se obtiene $\dot y^2=y^2(1-c^2y^2)$, y la curva
+$(x-x_0)^2+y^2=c^{-2}$ es compatible: derivando, $(x-x_0)\dot x+y\dot y=0$ y
+$\dot x^2+\dot y^2=c^2y^2(y^2+(x-x_0)^2)=y^2$. Son semicircunferencias de radio $1/|c|$ centradas en el eje
+$x$.
+
+\paragraph{B.7.2.} Por el teorema de la divergencia en $(M,g)$ sin borde,
+$\int_M\mathrm{div}(f\grad h)\,\mathrm{vol}_g=0$, y $\mathrm{div}(f\grad h)=g(\grad f,\grad h)+f\Delta_gh$. Luego
+$\int f\Delta_gh=-\int g(\grad f,\grad h)=\int h\Delta_gf$ (por simetría de la expresión central). Además
+$-\Delta_g\ge0$, y su espectro es discreto ($M$ compacta, Rellich).
+
+\paragraph{B.7.3.} $\frac{\partial L}{\partial\dot x^k}=g_{kj}\dot x^j$,
+$\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot x^k}=g_{kj}\ddot x^j+\partial_ig_{kj}\dot x^i\dot x^j$ y
+$\frac{\partial L}{\partial x^k}=\frac12\partial_kg_{ij}\dot x^i\dot x^j$. Simetrizando
+$\partial_ig_{kj}\dot x^i\dot x^j=\frac12(\partial_ig_{kj}+\partial_jg_{ki})\dot x^i\dot x^j$, Euler--Lagrange da
+$g_{kj}\ddot x^j+\frac12(\partial_ig_{jk}+\partial_jg_{ik}-\partial_kg_{ij})\dot x^i\dot x^j=0$, y multiplicando
+por $g^{lk}$ se obtiene~\eqref{eq:geodesica} con los Christoffel~\eqref{eq:christoffel}.
+
+\section{Capítulo 8: grupos de Lie}
+
+\paragraph{B.8.1.} Si $A^\top=-A$, $A$ y $A^\top$ conmutan y
+$e^{tA}{}^\top e^{tA}=e^{tA^\top}e^{tA}=e^{t(A^\top+A)}=I$; además $\det e^{tA}=e^{t\tr A}=1$. En $\mathfrak{so}(2)$,
+$A=\theta J$ con $J=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$, $J^2=-I$, y separando potencias pares e impares
+$e^{\theta J}=\cos\theta\,I+\sin\theta\,J$: la rotación de ángulo $\theta$.
+
+\paragraph{B.8.2.} Con $b'=cb+d$, $a'=ca$: $\dd b'=c\,\dd b$, $\dd a'=c\,\dd a$ y
+$(\dd b'^2+\dd a'^2)/a'^2=c^2(\dd b^2+\dd a^2)/(c^2a^2)$. Son exactamente las traslaciones a la izquierda del
+grupo afín, $(d,c)\cdot(b,a)=(cb+d,ca)$.
+
+\paragraph{B.8.3.} En $S^2$ la simetría $\partial_\phi$ da $c=\sin^2\theta\,\dot\phi$ constante (Clairaut).
+Si la geodésica (velocidad unitaria) sale tangente al paralelo $\theta_0$, $\dot\theta(0)=0$ y
+$\sin\theta_0\dot\phi(0)=1$, luego $c=\sin\theta_0$. La ecuación en $\theta$ es
+$\ddot\theta=\sin\theta\cos\theta\,\dot\phi^2$, que en $t=0$ vale $\cot\theta_0\ne0$ si $\theta_0\ne\pi/2$: $\theta$ no
+permanece constante. Más aún, por la conservación $\dot\theta^2+c^2/\sin^2\theta=1$, sobre la geodésica
+$\sin\theta\ge\sin\theta_0$: el paralelo $\theta_0$ es la latitud de retorno y la geodésica (un círculo máximo)
+se aleja de él hacia el ecuador.
+
+\section{Capítulo 9: mecánica}
+
+\paragraph{B.9.1.} Con $\theta$ medido desde la vertical descendente y longitud $l$,
+$L=\frac12ml^2(\dot\theta^2+\sin^2\theta\,\dot\phi^2)+mgl\cos\theta$. La métrica de masas es
+$ml^2(\dd\theta^2+\sin^2\theta\,\dd\phi^2)$ (la de la esfera escalada) y
+$p_\phi=\partial L/\partial\dot\phi=ml^2\sin^2\theta\,\dot\phi$. Como $\phi$ es cíclica, $p_\phi$ (la componente
+vertical del momento angular) se conserva por Noether, igual que la energía
+$E=\frac12ml^2\dot\theta^2+\frac{p_\phi^2}{2ml^2\sin^2\theta}-mgl\cos\theta$, que reduce el problema a una dimensión
+con potencial efectivo.
+
+\paragraph{B.9.2.} $\dd q'=\varphi'(q)\dd q$ y $\dd p'=\frac{\dd p}{\varphi'}-\frac{p\varphi''}{\varphi'^2}\dd q$, luego
+$\dd q'\wedge\dd p'=\dd q\wedge\dd p-\frac{p\varphi''}{\varphi'}\dd q\wedge\dd q=\dd q\wedge\dd p$. Si el momento se
+transformara como un vector ($p'=\varphi'p$) aparecería un factor $\varphi'^2$: la forma simpléctica
+canónica sólo existe porque $p$ es covariante. (Intrínsecamente: $\theta=p\,\dd q$ es la forma de Liouville,
+y los levantamientos cotangentes la preservan.)
+
+\paragraph{B.9.3.} Störmer--Verlet: $p_{n+1/2}=p_n-\frac h2V'(q_n)$, $q_{n+1}=q_n+hp_{n+1/2}/m$,
+$p_{n+1}=p_{n+1/2}-\frac h2V'(q_{n+1})$. Es composición de tres cizallas (cada una el flujo exacto de un
+hamiltoniano $V$ o $T$), luego simpléctica, y es simétrica ($\Phi_{-h}=\Phi_h^{-1}$), lo que fuerza orden par:
+error local $O(h^3)$ y global $O(h^2)$. \emph{Código:} \py{geodif.physics.leapfrog}; el test comprueba
+$\det=1$ del flujo discreto y que al dividir $h$ por 2 el error se divide por $\approx4$.
+
+\section{Capítulo 10: relatividad}
+
+\paragraph{B.10.1.} Por~\eqref{eq:boost} todo boost es una matriz simétrica. Un producto de simétricas
+$B_1B_2$ es simétrico si y sólo si $B_1B_2=B_2B_1$, y dos boosts en direcciones no paralelas no
+conmutan (basta comparar la entrada $(1,2)$ para $\boldsymbol\beta_1=\beta_1\hat x$, $\boldsymbol\beta_2=\beta_2\hat y$:
+$\gamma_1\gamma_2\beta_1\beta_2$ frente a $0$). Luego $B_1B_2$ no es un boost. Por la descomposición polar,
+$B_1B_2=BR$ con $B$ el boost a la velocidad compuesta y $R$ una rotación espacial: la rotación de
+Thomas--Wigner, responsable de la precesión de Thomas. \emph{Código:} \py{polar\_boost\_rotation}
+y el test \py{test\_thomas\_wigner\_y\_doppler}.
+
+\paragraph{B.10.2.} La fase $k_\mu x^\mu=-\omega t+\mathbf k\cdot\mathbf x$ es invariante, y $k$ es un covector:
+$k'_\mu=k_\nu(\Lambda^{-1})^\nu_{\ \mu}$, con $\Lambda^{-1}$ el boost de velocidad $-\boldsymbol\beta$. Su componente 0 es
+$k'_0=\gamma k_0+\gamma\beta_ik_i$, es decir $\omega'=\gamma(\omega-\boldsymbol\beta\cdot\mathbf k)$. Para la luz,
+$|\mathbf k|=\omega$ y, con $\boldsymbol\beta\parallel\mathbf k$, $\omega'=\omega\sqrt{(1-\beta)/(1+\beta)}$: el
+desplazamiento al rojo que mide un observador que se aleja de la fuente.
+
+\paragraph{B.10.3.} $\dd F=0$ equivale a $\partial_\lambda F_{\mu\nu}+\partial_\mu F_{\nu\lambda}+\partial_\nu F_{\lambda\mu}=0$.
+Con $(\lambda,\mu,\nu)=(1,2,3)$: $\partial_xB_x+\partial_yB_y+\partial_zB_z=0$. Con $(0,i,j)$:
+$\partial_tF_{ij}+\partial_iF_{j0}+\partial_jF_{0i}=\varepsilon_{ijk}\partial_tB_k+\partial_iE_j-\partial_jE_i=0$, que es la
+componente $k$ de $\partial_t\mathbf B+\nabla\times\mathbf E=0$.
+
+\section{Capítulo 11: geometría de la información}
+
+\paragraph{B.11.1.} $\log p_\lambda(x)=x\log\lambda-\lambda-\log x!$, $\partial_\lambda\log p=x/\lambda-1$ y
+$g(\lambda)=\E[(X/\lambda-1)^2]=\Var X/\lambda^2=1/\lambda$. En $\eta=\log\lambda$: $\partial_\eta\log p=x-\lambda$ y
+$g(\eta)=\Var X=\lambda$; la ley tensorial lo confirma: $g_\eta=(\dd\lambda/\dd\eta)^2g_\lambda=\lambda^2/\lambda=\lambda$. Con
+$u=2\sqrt\lambda$, $\dd\lambda/\dd u=\sqrt\lambda$ y $g_u=\lambda\cdot\frac1\lambda=1$: en dimensión 1 siempre existe una
+coordenada de longitud de arco, aquí la transformación estabilizadora de la varianza de Anscombe
+($2\sqrt X$ tiene varianza $\approx1$). Test: \py{test\_poisson\_fisher\_y\_sharpe}.
+
+\paragraph{B.11.2.} $\KL(p_\theta\|p_{\theta+\dd\theta})=-\E_\theta[\log p_{\theta+\dd\theta}-\log p_\theta]
+=-\E_\theta[s_i]\dd\theta^i-\frac12\E_\theta[\partial_{ij}\log p_\theta]\dd\theta^i\dd\theta^j+O(|\dd\theta|^3)$. El primer
+término es nulo ($\E s_i=\partial_i\int p=0$) y $-\E[\partial_{ij}\log p]=g_{ij}$ (derivando $\E s_i=0$).
+
+\paragraph{B.11.3.} $\partial_j\ell=\bar T_j-\partial_j\psi=\bar T_j-\eta_j$, luego el gradiente natural en $\theta$ es
+$g^{ij}(\bar T_j-\eta_j)$. En coordenadas $\eta$ la métrica es $g^{-1}$ (porque $\partial\eta/\partial\theta=g$) y
+$\partial\ell/\partial\eta_j=\frac{\partial\theta^i}{\partial\eta_j}(\bar T_i-\eta_i)=g^{ij}(\bar T_i-\eta_i)$; subir el índice con
+$(g^{-1})^{-1}=g$ da $\bar T-\eta$. Son el mismo vector tangente (sus componentes se relacionan por
+$\dd\eta=g\,\dd\theta$), así que los \emph{flujos} continuos coinciden. Pero un paso discreto
+$\theta\leftarrow\theta+\epsilon v^\theta$ avanza en línea recta en las coordenadas $\theta$ y el paso en $\eta$ en
+línea recta en $\eta$: dos curvas distintas tangentes en el punto inicial. La invariancia del gradiente
+natural es sólo de primer orden.
+
+\section{Capítulo 12: cálculo estocástico}
+
+\paragraph{B.12.1.} $V(S)=\sigma S$, $V'=\sigma$: la deriva de Itô es $\frac12VV'=\frac12\sigma^2S$, así que
+$\dd S=\sigma S\circ\dd W$ equivale a $\dd S=\frac12\sigma^2S\,\dd t+\sigma S\,\dd W$. Con la regla de la cadena
+clásica, $\dd\log S=\frac{1}{S}\circ\dd S=\sigma\circ\dd W$, luego $S_t=S_0e^{\sigma W_t}$. Comprobación con Itô:
+$\dd e^{\sigma W}=\sigma e^{\sigma W}\dd W+\frac12\sigma^2e^{\sigma W}\dd t$, y $\E S_t=S_0e^{\sigma^2t/2}$.
+
+\paragraph{B.12.2.} $g^{-1}=y^2I$, de modo que $\sigma=yI$ y $\sigma\sigma^\top=g^{-1}$. Con los Christoffel de
+B.7.1, $g^{jk}\Gamma^x_{jk}=y^2(\Gamma^x_{xx}+\Gamma^x_{yy})=0$ y $g^{jk}\Gamma^y_{jk}=y^2(\frac1y-\frac1y)=0$: no hay
+corrección y el browniano hiperbólico es $\dd x=y\,\dd W^1$, $\dd y=y\,\dd W^2$. En particular
+$y_t=y_0\exp(W^2_t-t/2)$ y $\log y_t$ tiene deriva $-t/2$: el proceso escapa hacia el borde $y=0$ (es
+transitorio, como corresponde a curvatura negativa). Es el modelo SABR $\beta=\rho=0$ con $\nu=1$.
+
+\paragraph{B.12.3.} En $S^1$, $X_t=(\cos\Theta_t,\sin\Theta_t)$ con $\Theta_t=\Theta_0+W_t$ (el browniano de la
+circunferencia es el de la recta enrollado). Con $x_0=(\cos\Theta_0,\sin\Theta_0)$,
+$\ip{X_t}{x_0}=\cos W_t$ y $\E\cos W_t=\mathrm{Re}\,\E e^{iW_t}=e^{-t/2}=e^{-(d-1)t/2}$ con $d=2$.
+
+\section{Capítulo 13: finanzas}
+
+\paragraph{B.13.1.} La razón de Sharpe de $w$ es $\mu(w)/\norm w_\Sigma$. Por Cauchy--Schwarz en la métrica
+$\Sigma$, $\mu_iw^i=\ip{\Sigma^{-1}\mu}{w}_\Sigma\le\norm{\Sigma^{-1}\mu}_\Sigma\norm w_\Sigma$, con igualdad si
+$w\propto\Sigma^{-1}\mu$ (la cartera tangente), y $\norm{\Sigma^{-1}\mu}_\Sigma^2=\mu^\top\Sigma^{-1}\mu$. Bajo reempaquetado,
+$\mu'^\top\Sigma'^{-1}\mu'=\mu^\top A(A^{-1}\Sigma^{-1}A^{-\top})A^\top\mu=\mu^\top\Sigma^{-1}\mu$. Hansen--Jagannathan: si $m$
+es un factor de descuento estocástico, para todo exceso de rentabilidad $\E[mR^e]=0$, de donde
+$|\E R^e|\le\frac{\sigma(m)}{\E m}\sigma(R^e)$; así $\sigma(m)/\E m\ge\sup_w\mathrm{Sharpe}=\sqrt{\mu^\top\Sigma^{-1}\mu}$, con
+igualdad para el $m$ afín en la cartera tangente. Test: \py{test\_poisson\_fisher\_y\_sharpe}.
+
+\paragraph{B.13.2.} En la variable $k=\log(K/S_0)$, $\sigma_{BS}(k)=k\big/\int_0^k\frac{\dd y}{s(y)}$ con
+$s(y)=\sigma(S_0e^y)$. Desarrollando $1/s(y)=\frac1{s_0}-\frac{s_0'}{s_0^2}y+O(y^2)$,
+$\int_0^k\frac{\dd y}{s}=\frac k{s_0}\big(1-\frac{s_0'}{2s_0}k\big)+O(k^3)$ y
+$\sigma_{BS}(k)=s_0+\frac12s_0'k+O(k^2)$: en el dinero la pendiente de la implícita es la mitad de la de la
+local. Para CEV, $s_0'=(\beta-1)\sigma_0$. Test \py{test\_regla\_mitad\_pendiente} (diferencias centradas
+sobre \py{bbf\_implied\_vol}, coincidencia a $10^{-6}$).
+
+\paragraph{B.13.3.} La traslación $z\mapsto z-k$ es una isometría que lleva la recta $\{x=k\}$ al eje
+imaginario; sea $p=(x_0,y_0)$ el punto trasladado. Por~\eqref{eq:dhip},
+$\cosh d(p,(0,y))=1+\frac{x_0^2+(y_0-y)^2}{2y_0y}=\frac{r^2+y^2}{2y_0y}$ con $r^2=x_0^2+y_0^2$, minimizado en
+$y=r$ (la geodésica perpendicular es el arco de circunferencia de radio $r$ centrada en el origen). El
+mínimo es $\cosh d=r/y_0$, luego $\sinh d=\sqrt{r^2-y_0^2}/y_0=|x_0|/y_0$. Es la fórmula usada en el
+teorema~\ref{teo:sabr}, y la que \py{sabr\_normal\_vol\_geodesic} reproduce por minimización numérica.

@@ -9,10 +9,13 @@ identificadores en inglés. `CLAUDE.md` es un enlace a este archivo.
 - **Hecho (v0.1, dic. 2026)**: PDF de 52 págs. (`latex/main.pdf`): introducción + 13 capítulos en 5 partes
   (análisis funcional; geometría diferencial; física; estadística y procesos estocásticos; finanzas) +
   formulario + bibliografía comentada. Paquete `geodif/` con 7 módulos; 6 figuras; 33 tests (~5 s, sin red).
+- **Hecho (v0.2, dic. 2026)**: apéndice B con las soluciones de los 40 ejercicios (`capitulos/B_soluciones.tex`,
+  citadas como «sol. B.N.k»); funciones nuevas `functional.ou_kl_eigen`, `cvar_rockafellar_uryasev`, `cvar_dual`,
+  `physics.leapfrog`, `polar_boost_rotation`; `tests/test_soluciones.py`. PDF de 58 págs.; 40 tests.
 - **Pendiente / ideas**: término de orden T de Hagan (núcleo del calor con curvatura) y SABR con ρ ≠ 0;
   métrica de Bures–Wasserstein y comparación con la afín-invariante; geodésicas de Schwarzschild
   (precesión del perihelio); HMC con integrador leapfrog; difusiones hipoelípticas y geometría
-  subriemanniana (Heisenberg); apéndice de soluciones de ejercicios.
+  subriemanniana (Heisenberg).
 
 ## Mapa
 
@@ -20,8 +23,8 @@ identificadores en inglés. `CLAUDE.md` es un enlace a este archivo.
 |---|---|---|
 | `geodif/tensors.py` | Componentes co/contravariantes, cambio de base, subir/bajar índices, ∧ | 5 |
 | `geodif/riemann.py` | Christoffel, Riemann/Ricci/escalar (diferencias finitas), geodésicas, transporte paralelo, Laplace–Beltrami; métricas de esfera, Poincaré, Schwarzschild | 6, 7, 10 |
-| `geodif/functional.py` | Operadores de covarianza (Nyström), Karhunen–Loève, Cameron–Martin–Girsanov, riesgo entrópico y su dual | 2, 4 |
-| `geodif/physics.py` | Boosts de Lorentz, tensor de Faraday e invariantes, Euler simpléctico vs explícito | 9, 10 |
+| `geodif/functional.py` | Operadores de covarianza (Nyström), Karhunen–Loève (browniano, puente, OU), Cameron–Martin–Girsanov, riesgo entrópico y su dual, CVaR (Rockafellar–Uryasev y dual) | 2, 4, B |
+| `geodif/physics.py` | Boosts de Lorentz, rotación de Thomas–Wigner, tensor de Faraday e invariantes, Euler simpléctico vs explícito, leapfrog | 9, 10, B |
 | `geodif/information.py` | Métrica de Fisher (cuadratura), Fisher–Rao de normales y de covarianzas, KL, gradiente natural | 11 |
 | `geodif/stochastic.py` | Itô vs Stratonovich, browniano en S^{d−1} (Euler proyectado), métrica de una difusión, Varadhan | 12 |
 | `geodif/finance.py` | Markowitz covariante y reempaquetado, variedad SPD (distancia, geodésica, Karcher), BBF, SABR β=ρ=0 por geodésica hiperbólica | 13 |
@@ -44,6 +47,7 @@ cd latex && latexmk -pdf main.tex              # → latex/main.pdf (comprometer
    docstring que cite «apuntes, teor./prop./ej./ec. N.M» o «§N.M» con la numeración **real** del PDF
    (compruébala en `latex/main.aux` tras compilar) + test contra valor cerrado o identidad (Monte Carlo:
    tolerancia `4·stderr`) + recuadro `codigo` en el capítulo que nombre la función.
+   Todo ejercicio nuevo lleva su solución en `capitulos/B_soluciones.tex` (y test si es numérica).
 2. Si insertas teoremas/ecuaciones antes de otros, revisa las citas de los docstrings: la numeración cambia.
 3. Sólo numpy/scipy/matplotlib. Vectorizar sobre trayectorias; nada de bucles por trayectoria (los bucles
    en el tiempo o sobre strikes son aceptables).

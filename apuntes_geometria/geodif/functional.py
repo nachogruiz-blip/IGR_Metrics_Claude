@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import numpy as np
+from scipy.optimize import brentq
 
 
 def brownian_kl_eigen(k, T: float = 1.0):
@@ -38,6 +39,18 @@ def covariance_operator_eigen(kernel, T: float = 1.0, n: int = 400):
     lam, vec = np.linalg.eigh(w * K)
     order = np.argsort(lam)[::-1]
     return lam[order], t, vec[:, order] / np.sqrt(w)
+
+
+def ou_kl_eigen(theta: float, T: float, n_eigen: int):
+    """Autovalores de Karhunen–Loève del OU estacionario, ``k(s,t) = e^{−θ|s−t|}/(2θ)`` en ``[0,T]``.
+
+    ``λ = 1/(θ² + ω²)`` con ``ω > 0`` raíz de ``(ω² − θ²) sin ωT − 2θω cos ωT = 0`` (apuntes, sol. B.2.2).
+    """
+    F = lambda w: (w**2 - theta**2) * np.sin(w * T) - 2 * theta * w * np.cos(w * T)
+    grid = np.linspace(1e-9, (n_eigen + 2) * np.pi / T, 200 * (n_eigen + 2))
+    vals = F(grid)
+    roots = [brentq(F, a, b) for a, b, fa, fb in zip(grid[:-1], grid[1:], vals[:-1], vals[1:]) if fa * fb < 0]
+    return 1 / (theta**2 + np.array(roots[:n_eigen]) ** 2)
 
 
 def kl_brownian_paths(t, n_terms: int, n_paths: int, T: float = 1.0, rng=None):
@@ -92,3 +105,24 @@ def entropic_optimal_measure(X, gamma: float, p=None):
     p = np.full(X.size, 1 / X.size) if p is None else np.asarray(p, float)
     w = p * np.exp(-gamma * X - (-gamma * X).max())
     return w / w.sum()
+
+
+def cvar_rockafellar_uryasev(X, alpha: float):
+    """``CVaR_α(X) = min_z { z + E[(−X − z)^+]/α }`` sobre la muestra (apuntes, sol. B.4.2).
+
+    La función es convexa y lineal a trozos en ``z``: el mínimo se alcanza en un punto de la muestra de ``−X``.
+    """
+    L = -np.asarray(X, float)
+    z = np.sort(L)
+    vals = z + np.mean(np.maximum(L[None, :] - z[:, None], 0.0), axis=1) / alpha
+    return float(vals.min())
+
+
+def cvar_dual(X, alpha: float):
+    """``CVaR_α(X) = sup { E_Q[−X] : dQ/dP ≤ 1/α }``: peso ``1/(αn)`` en las peores pérdidas (apuntes, sol. B.4.2)."""
+    L = np.sort(-np.asarray(X, float))[::-1]
+    n = L.size
+    w = np.clip(1 / (alpha * n) * np.ones(n), 0, None)
+    cum = np.cumsum(w)
+    w = np.where(cum <= 1, w, np.maximum(1 - (cum - w), 0))  # recorta para que sume 1
+    return float(np.sum(w * L))
