@@ -30,6 +30,18 @@ La condición de primer orden $\mu_j=\gamma\Sigma_{ji}w^i$ iguala dos covectores
 índice bajado. Que el resultado sea covariante es automático porque la ecuación lo es.
 \end{proof}
 
+\begin{explicacion}
+\textbf{Qué dice.} La cartera óptima de media--varianza se obtiene «convirtiendo» el vector de
+rentabilidades esperadas (un covector) en un vector de posiciones mediante la inversa de la covarianza.
+Si reempaquetas los activos en fondos o factores y vuelves a optimizar, obtienes \emph{la misma cartera}
+expresada en los nuevos activos: el resultado no depende de cómo describas el mercado.
+\textbf{Intuición.} $\Sigma^{-1}$ hace dos cosas: reduce el peso de los activos volátiles y descuenta lo que
+dos activos correlacionados tienen en común (si dos activos son casi iguales, sólo merece la pena la
+diferencia entre ellos).
+\textbf{Consecuencia práctica.} Cualquier regla que no use $\Sigma$ para pasar de $\mu$ a $w$ (por ejemplo,
+«invertir en proporción a $\mu$») depende de la elección de activos, y un reempaquetado la cambia.
+\end{explicacion}
+
 \begin{observacion}[lo que no es covariante]\label{obs:nocov}
 \begin{itemize}
 \item El paso de gradiente «euclídeo» $w\leftarrow w+\eta\mu$ suma un covector a un vector: su resultado
@@ -81,6 +93,18 @@ $\ip XY_\Sigma=\tr(\Sigma^{-1}X\Sigma^{-1}Y)$ para $X,Y$ simétricas (vectores t
 \end{enumerate}
 \end{proposicion}
 
+\begin{explicacion}
+\textbf{Qué dice.} Las matrices de covarianza forman un espacio curvo con una distancia natural que no
+cambia si cambias las unidades o reempaquetas los activos. En él, la distancia entre dos covarianzas
+sólo depende de los autovalores de $A^{-1}B$, que miden cuántas veces más varianza tiene $B$ que $A$ en cada
+dirección. Por eso duplicar y dividir por dos una varianza están a la misma distancia ($|\log2|$).
+\textbf{Por qué no la media aritmética.} Promediar $\mathrm{diag}(1,0.05)$ y $\mathrm{diag}(0.05,1)$ da
+$\mathrm{diag}(0.525,0.525)$, con más varianza generalizada que ninguna de las dos (figura de este capítulo).
+El punto medio geodésico, $\mathrm{diag}(\sqrt{0.05},\sqrt{0.05})$, conserva el determinante.
+\textbf{Curvatura no positiva.} Garantiza que las medias (de Karcher) son únicas y se calculan con un
+algoritmo convergente, algo que falla en espacios de curvatura positiva como la esfera.
+\end{explicacion}
+
 Por el §\ref{sec:fisherspd}, ésta es (por 2) la métrica de Fisher de las normales centradas: la
 geometría de las covarianzas \emph{es} la geometría de la información de los modelos gaussianos.
 
@@ -125,6 +149,17 @@ exponentes da la fórmula. La versión rigurosa usa la ecuación eikonal $\sigma
 satisface el límite de $-T\log C$ (Berestycki, Busca y Florent, 2002).
 \end{proof}
 
+\begin{explicacion}
+\textbf{Qué dice.} Para opciones que vencen muy pronto, la volatilidad implícita en el strike $K$ es la
+media armónica de la volatilidad local a lo largo del camino entre el precio actual y $K$ (en escala
+logarítmica). No depende de la volatilidad local fuera de ese tramo.
+\textbf{Por qué la media armónica.} Para llegar de $S_0$ a $K$ en poco tiempo hay que recorrer ese tramo,
+y el «tiempo» que cuesta cada trozo $\dd y$ es $\dd y/\sigma$. La volatilidad efectiva es la que recorrería
+la misma distancia total a velocidad constante: distancia entre tiempo, una media armónica.
+\textbf{Consecuencia.} Si la volatilidad local decrece con el precio, la implícita también decrece, pero
+más despacio (con la mitad de pendiente cerca del dinero, sol.~B.13.2).
+\end{explicacion}
+
 \begin{ejemplo}[CEV]\label{ej:cev}
 Para $\sigma(S)=\sigma_0(S/S_0)^{\beta-1}$,
 $d(S_0,K)=\frac{S_0^{\beta-1}(K^{1-\beta}-S_0^{1-\beta})}{(1-\beta)\sigma_0}$. Como $\sigma$ es decreciente para
@@ -158,6 +193,18 @@ En Bachelier, $\dd F=\sigma_N\dd W$, la distancia es $|K-F_0|/\sigma_N$; se igua
 Varadhan como en el teorema~\ref{teo:bbf}. La fórmula de la distancia punto--recta se obtiene llevando por
 una isometría la recta al eje imaginario y el punto al eje real positivo.
 \end{proof}
+
+\begin{explicacion}
+\textbf{Qué dice.} En SABR sin correlación, el estado $(F,\alpha)$ vive en un plano hiperbólico. Como la
+opción sólo depende del precio final, la cuenta relevante es la distancia del punto inicial a la recta
+$\{F=K\}$, que tiene fórmula cerrada; de ella sale la sonrisa de volatilidad de Hagan.
+\textbf{Intuición.} Para llegar a un strike lejano conviene «subir» primero la volatilidad (moverse hacia
+arriba en el semiplano), porque con más volatilidad los desplazamientos de $F$ son más baratos. Ese
+atajo hace que los strikes alejados sean más probables que con volatilidad fija: por eso la sonrisa
+sube en ambas alas, más cuanto mayor es $\nu$ (la curvatura).
+\textbf{Ejemplo.} En el dinero ($\zeta\to0$), $\zeta/\arcsinh\zeta\to1$ y $\sigma_N=\alpha_0$; para $\zeta$ grande,
+$\sigma_N\approx\alpha_0\zeta/\log(2\zeta)$ crece casi linealmente.
+\end{explicacion}
 
 Con correlación $\rho\neq0$ la métrica sigue siendo de curvatura constante tras una cizalla, y aparece
 la conocida función $x(\zeta)=\log\frac{\sqrt{1-2\rho\zeta+\zeta^2}+\zeta-\rho}{1-\rho}$; el término de

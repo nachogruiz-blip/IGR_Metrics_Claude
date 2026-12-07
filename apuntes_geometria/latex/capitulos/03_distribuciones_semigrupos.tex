@@ -37,6 +37,16 @@ Si $\Omega$ es acotado y regular: $W^{k,p}\hookrightarrow C^{m}(\bar\Omega)$ si 
 $H^1_0(\Omega)\hookrightarrow L^2(\Omega)$ es compacta.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Si una función tiene «suficientes derivadas integrables» comparadas con la dimensión
+($k>n/p$), entonces es continua (y tantas veces derivable como sobre). Y en un dominio acotado,
+controlar la energía $\int|\nabla u|^2$ impide oscilar demasiado: de una sucesión acotada en $H^1_0$ se
+extrae otra convergente en $L^2$.
+\textbf{Ejemplo.} En una dimensión, $H^1\subset C$: una función con derivada en $L^2$ es continua (de
+hecho $\frac12$-Hölder, por Cauchy--Schwarz: $|u(t)-u(s)|\le\norm{u'}_2|t-s|^{1/2}$). En dos dimensiones
+$H^1\not\subset C$: $\log\log(1/|x|)$ está en $H^1$ cerca de $0$ y no es acotada.
+\end{explicacion}
+
 \begin{observacion}[Cameron--Martin es un Sobolev]
 El espacio $H^1_0$ en una dimensión con $h(0)=0$, $\norm h^2=\int_0^T\dot h^2$, es el
 \emph{espacio de Cameron--Martin} del browniano (§\ref{sec:cm}). Las trayectorias brownianas
@@ -65,6 +75,17 @@ Un operador cerrado y densamente definido $A$ genera un semigrupo de contraccion
 $(0,\infty)\subset\rho(A)$ y $\norm{(\lambda-A)^{-1}}\le1/\lambda$ para $\lambda>0$.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Caracteriza qué operadores $A$ (típicamente diferenciales, no acotados) son generadores
+de una evolución «bien comportada» $P_t=e^{tA}$ que no aumenta la norma. La condición es que la
+ecuación resolvente $\lambda u-Au=f$ tenga solución única con $\norm u\le\norm f/\lambda$ para todo
+$\lambda>0$.
+\textbf{Intuición.} $e^{tA}$ no tiene sentido como serie si $A$ no es acotado, pero sí como límite de
+$(I-\frac tnA)^{-n}$ (Euler implícito), y la condición asegura que cada paso implícito es contractivo.
+\textbf{Para qué sirve.} Construir procesos de Markov a partir de su generador, y probar que la ecuación
+del calor o la de Kolmogorov están bien planteadas.
+\end{explicacion}
+
 \begin{ejemplo}[semigrupos de Markov]
 Si $X$ es un proceso de Markov, $P_tf(x)=\E_x[f(X_t)]$ es un semigrupo de contracciones en $C_0$ o en
 $L^\infty$. Para la difusión $\dd X=b(X)\dd t+\sigma(X)\dd W$ en $\R^n$,
@@ -80,6 +101,17 @@ proceso. Para el browniano $A=\frac12\Delta$ y $P_t$ es la convolución con el n
 Si $u$ es regular y acotada y resuelve $\partial_tu+Au-ru=0$ en $[0,T)\times\R^n$ con $u(T,\cdot)=\Phi$,
 entonces $u(t,x)=\E\big[e^{-\int_t^Tr(X_s)\dd s}\Phi(X_T)\mid X_t=x\big]$.
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} La solución de una EDP parabólica lineal con condición final es una esperanza sobre las
+trayectorias de la difusión asociada, descontada con la tasa $r$. Une dos mundos: ecuaciones en
+derivadas parciales y valor esperado de pagos futuros.
+\textbf{Intuición.} $u(t,x)$ es el «valor hoy» de recibir $\Phi(X_T)$ partiendo de $x$; la EDP dice que el
+valor esperado no cambia en media (martingala) una vez descontado, que es lo que expresa
+$\partial_tu+Au-ru=0$ vía la fórmula de Itô.
+\textbf{Para qué sirve.} Valorar derivados por Monte Carlo (lado probabilístico) o por diferencias finitas
+(lado EDP), según convenga.
+\end{explicacion}
 
 En finanzas, con $A$ el generador bajo la medida riesgo-neutral, $u$ es el precio del derivado de pago
 $\Phi$ y la EDP es la de Black--Scholes generalizada.

@@ -21,9 +21,26 @@ Salvo un factor constante, la métrica de Fisher es la única métrica riemannia
 probabilidades finitas que es invariante por las aplicaciones de Markov suficientes.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Si exigimos que la «distancia» entre distribuciones no cambie al procesar los datos
+sin perder información (estadísticos suficientes), sólo hay una métrica riemanniana posible: la de
+Fisher. No es una elección cómoda entre muchas; es la única coherente con la estadística.
+\textbf{Intuición.} Reetiquetar las categorías o agrupar resultados que el modelo trata igual no debería
+acercar ni alejar dos hipótesis. Esa invariancia basta para determinar la métrica.
+\end{explicacion}
+
 \begin{proposicion}[Fisher como curvatura de la divergencia]\label{prop:klfisher}
 $\KL(p_\theta\|p_{\theta+\dd\theta})=\frac12g_{ij}(\theta)\dd\theta^i\dd\theta^j+O(|\dd\theta|^3)$.
 \end{proposicion}
+
+\begin{explicacion}
+\textbf{Qué dice.} La divergencia de Kullback--Leibler no es simétrica ni es una distancia, pero entre
+distribuciones muy próximas se comporta como el cuadrado de una distancia, y esa distancia es la de
+Fisher. Fisher es el «hessiano» de $\KL$ en la diagonal.
+\textbf{Interpretación.} $g_{ij}\dd\theta^i\dd\theta^j$ mide lo fácil que es distinguir $\theta$ de
+$\theta+\dd\theta$ con datos: si es grande, pocos datos bastan para notar la diferencia. Una dirección de
+Fisher pequeña es una dirección mal identificada por los datos.
+\end{explicacion}
 
 \section{El ejemplo gaussiano: un plano hiperbólico}\label{sec:gaussfisher}
 
@@ -47,11 +64,20 @@ Por el ejemplo~\ref{ej:fishernormal}, $d_F=\sqrt2\,d_{\mathbb H}$ en las coorden
 \eqref{eq:dhip}.
 \end{proof}
 
+\begin{explicacion}
+\textbf{Qué dice.} La distancia intrínseca entre dos normales es una fórmula cerrada porque su variedad
+es (salvo escala) el plano hiperbólico. Mover la media cuesta poco si $\sigma$ es grande y mucho si
+$\sigma$ es pequeña: con una distribución muy concentrada, un pequeño desplazamiento se nota enseguida.
+\textbf{Consecuencia.} El camino más corto entre $N(-2,\sigma^2)$ y $N(2,\sigma^2)$ no mantiene $\sigma$ fija:
+pasa por distribuciones más anchas (figura~\ref{fig:fisher}), igual que una geodésica hiperbólica es
+un arco que sube hacia valores grandes de $y$.
+\end{explicacion}
+
 \begin{figure}[ht]\centering
 \includegraphics[width=\textwidth]{f02_hiperbolico_fisher}
 \caption{Izquierda: geodésicas del semiplano de Poincaré por un punto. Derecha: densidades a lo largo de
 la geodésica de Fisher--Rao entre $N(-2,0.6^2)$ y $N(2,0.6^2)$: el camino más corto \emph{ensancha} la
-distribución en el centro, porque mover la media es «más caro» cuando $\sigma$ es pequeña. (\texttt{f02})}
+distribución en el centro, porque mover la media es «más caro» cuando $\sigma$ es pequeña. (\texttt{f02})}\label{fig:fisher}
 \end{figure}
 
 \begin{codigo}
@@ -66,6 +92,16 @@ longitud de la proposición~\ref{prop:fisherrao}, y la proposición~\ref{prop:kl
 \begin{teorema}[Cramér--Rao]\label{teo:cr}
 Si $T$ es un estimador insesgado de $\theta$ con $n$ observaciones i.i.d., $\Cov_\theta(T)\succeq\frac1ng^{-1}(\theta)$.
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} Ningún estimador insesgado puede tener menos varianza que la inversa de la información
+de Fisher (dividida por el tamaño muestral). Cuanta más información aporta cada observación sobre
+$\theta$, más preciso puede ser el estimador, y nunca más.
+\textbf{Ejemplo.} Para la media de una normal, $g=1/\sigma^2$ y la cota es $\sigma^2/n$: la media muestral la
+alcanza, así que es óptima. Para $\sigma$, la cota es $\sigma^2/(2n)$.
+\textbf{Matiz.} La cota es asintóticamente alcanzable (el EMV es eficiente), pero un estimador sesgado
+puede tener menor error cuadrático (contracción de James--Stein).
+\end{explicacion}
 
 \begin{clave}[Los índices cuadran]
 $\Cov(T)^{ij}=\E[(T^i-\theta^i)(T^j-\theta^j)]$ es un tensor $(2,0)$: un estimador produce desplazamientos

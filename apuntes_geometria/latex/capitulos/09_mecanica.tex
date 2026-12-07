@@ -51,6 +51,17 @@ pero es \emph{antisimétrica}, de modo que $\dd H(X_H)=\omega(X_H,X_H)=0$ y la e
 El flujo hamiltoniano preserva $\omega$ y, por tanto, el volumen de fase $\omega^n/n!$.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Un conjunto de condiciones iniciales en el espacio de fases (posición y momento) se
+deforma con el tiempo, pero no cambia de volumen: el flujo hamiltoniano se comporta como un fluido
+incompresible.
+\textbf{Consecuencias.} No hay atractores en la mecánica hamiltoniana (un atractor contraería volúmenes);
+la medida $\dd q\,\dd p$ es invariante, lo que fundamenta la mecánica estadística (colectivo
+microcanónico); y es la propiedad que hace funcionar el Monte Carlo hamiltoniano (HMC).
+\textbf{Ejemplo.} En el oscilador armónico, un disco de condiciones iniciales gira rígidamente en el
+plano $(q,p)$. En un péndulo se estira en espiral, pero su área se conserva.
+\end{explicacion}
+
 El corchete de Poisson $\{f,h\}=\omega(X_f,X_h)=\partial_{q^i}f\,\partial_{p_i}h-\partial_{p_i}f\,\partial_{q^i}h$
 da $\dot f=\{f,H\}$; la cuantización canónica lo sustituye por $\frac1{i\hbar}[\hat f,\hat h]$ entre
 operadores autoadjuntos (§\ref{sec:noacotados}).

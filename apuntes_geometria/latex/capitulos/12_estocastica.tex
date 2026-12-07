@@ -22,6 +22,17 @@ $V_0^i+\frac12V_k^j\partial_jV_k^i$. En dimensión 1: $\dd X=b\,\dd t+\sigma\,\d
 $\dd X=(b-\frac12\sigma\sigma')\dd t+\sigma\circ\dd W$.
 \end{proposicion}
 
+\begin{explicacion}
+\textbf{Qué dice.} La misma dinámica se puede escribir con integrales de Itô o de Stratonovich; sólo
+cambia la deriva, en una cantidad $\frac12VV'$ que depende de cómo varía la volatilidad con el estado.
+Si la volatilidad es constante, ambas coinciden.
+\textbf{Por qué.} Stratonovich evalúa la volatilidad en el punto medio del paso; si $V$ crece con $X$ y el
+paso es hacia arriba, el punto medio tiene más volatilidad que el inicial. En media eso genera una deriva
+extra $\frac12V'V\,\dd t$, porque $(\dd W)^2=\dd t$.
+\textbf{Regla práctica.} Itô para modelizar (martingalas, valoración); Stratonovich para la geometría
+(cambios de variable, EDE en variedades) y como límite de ruidos suaves (teorema de Wong--Zakai).
+\end{explicacion}
+
 \begin{clave}[Por qué Stratonovich es la integral geométrica]
 La regla de la cadena clásica hace que una EDE de Stratonovich $\dd X=V_k(X)\circ\dd W^k$ con campos
 $V_k$ \emph{tangentes} a una variedad $M$ se quede en $M$ y se transforme bajo cambios de carta exactamente
@@ -67,6 +78,15 @@ La corrección de Itô es $\frac12\sum_kV_k^j\partial_jV_k^i$ con $V_k=Pe_k$; un
 $-\frac{d-1}2x$. Para $f$ lineal, $\frac12\Delta f$ es entonces la deriva aplicada a $f$, es decir
 $-\frac{d-1}2f$, y $u(t)=\E f(X_t)$ resuelve $u'=-\frac{d-1}2u$.
 \end{proof}
+
+\begin{explicacion}
+\textbf{Qué dice.} Un browniano en la esfera «olvida» su punto de partida a velocidad exponencial: la
+correlación entre la posición actual y la inicial decae como $e^{-(d-1)t/2}$. En dimensiones altas el
+olvido es más rápido, porque hay más direcciones en las que perderse.
+\textbf{De dónde sale la deriva $-\frac{d-1}2X$.} Un paso aleatorio tangente siempre te saca hacia fuera de
+la esfera (Pitágoras: $|x+v|^2=1+|v|^2$). Para seguir en ella hay que tirar hacia dentro en media: esa es
+la corrección de Itô, que aparece al normalizar en el algoritmo~\ref{alg:proyectado}.
+\end{explicacion}
 
 \begin{algoritmo}[Euler proyectado]\label{alg:proyectado}
 $X_{k+1}=\dfrac{X_k+P(X_k)\Delta W_k}{\norm{X_k+P(X_k)\Delta W_k}}$. Como $\norm{X_k+P\Delta W_k}^2=1+\norm{P\Delta W_k}^2$ y $\E\norm{P\Delta W_k}^2=(d-1)\Delta t$, la normalización
@@ -116,6 +136,18 @@ su distancia riemanniana. Entonces
 \lim_{t\to0}-2t\log p_t(x,y)=d(x,y)^2 .
 \]
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} En tiempos muy cortos, la probabilidad de que una difusión vaya de $x$ a $y$ es del orden
+de $e^{-d(x,y)^2/2t}$, donde $d$ es la distancia geodésica de la métrica $g=a^{-1}$. Toda la información
+de primer orden está en la geometría: la deriva no influye en ese límite.
+\textbf{Intuición.} Para llegar lejos en poco tiempo, el proceso debe seguir el camino «más barato», y el
+coste de un camino es su energía medida con la métrica de la difusión: moverse en direcciones de mucha
+volatilidad cuesta poco, en direcciones de poca, mucho.
+\textbf{Ejemplo.} Browniano $\sigma W$: $p_t(x,y)\propto e^{-(x-y)^2/(2\sigma^2t)}$ y $d=|x-y|/\sigma$; es exacto.
+\textbf{Para qué sirve.} Asintóticas de vencimiento corto de opciones (cap.~\ref{cap:finanzas}), eventos
+raros y estimación de probabilidades de cola.
+\end{explicacion}
 
 Lejos del lugar de corte hay un desarrollo más fino (Minakshisundaram--Pleijel, Molchanov):
 \[

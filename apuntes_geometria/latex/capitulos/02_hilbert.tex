@@ -12,6 +12,17 @@ $\norm{x-P_Cx}=d(x,C)$, caracterizado por $\mathrm{Re}\ip{x-P_Cx}{y-P_Cx}\le0$ p
 Si $C=M$ es un subespacio cerrado, $P_M$ es lineal, autoadjunto, idempotente y $H=M\oplus M^\perp$.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} En un espacio de Hilbert, desde cualquier punto hay un único «punto más cercano» en un
+convexo cerrado, y el segmento que los une forma un ángulo obtuso (o recto) con cualquier dirección que
+apunte hacia dentro del convexo. Si el convexo es un subespacio, el ángulo es recto: es la proyección
+ortogonal de la geometría elemental.
+\textbf{Hipótesis.} Completitud (si no, el ínfimo puede no alcanzarse) y la ley del paralelogramo (en
+$L^1$ o con la norma del supremo el punto más cercano puede no ser único).
+\textbf{Ejemplo.} Mínimos cuadrados: $\hat\beta$ hace que $y-X\hat\beta$ sea ortogonal a las columnas de $X$,
+es decir $X^\top(y-X\hat\beta)=0$, las ecuaciones normales.
+\end{explicacion}
+
 \begin{observacion}[esperanza condicionada]
 En $L^2(\Omega,\mathcal F,\Prob)$, la esperanza condicionada $\E[\,\cdot\mid\mathcal G]$ es la
 proyección ortogonal sobre el subespacio cerrado $L^2(\Omega,\mathcal G,\Prob)$. La regresión lineal es
@@ -23,6 +34,17 @@ proyecciones.
 La aplicación $\flat:H\to H^*$, $y\mapsto\ip{\cdot}{y}$, es una isometría biyectiva (antilineal si
 $\mathbb K=\C$). Todo $\alpha\in H^*$ es $\alpha=\ip{\cdot}{y_\alpha}$ para un único $y_\alpha$.
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} En un Hilbert todo covector es «producto escalar con un vector fijo»: medir con
+$\alpha$ es lo mismo que proyectar sobre la dirección $y_\alpha$. El producto escalar identifica $H$ con su
+dual sin ambigüedad.
+\textbf{Ejemplo.} En $L^2[0,1]$, el funcional $f\mapsto\int_0^{1/2}f$ es $\ip f{\mathbf 1_{[0,1/2]}}$. En
+cambio $f\mapsto f(0)$ (la delta) no es continuo en $L^2$, y Riesz no le asigna ningún vector: la delta
+sólo es un covector de espacios más pequeños, como $C[0,1]$ o $H^1$.
+\textbf{Cuidado.} La identificación depende del producto escalar elegido; con otro producto escalar el
+mismo covector corresponde a otro vector (ver el recuadro siguiente).
+\end{explicacion}
 
 \begin{clave}[Riesz = subir índices]
 El teorema de Riesz es el análogo infinito-dimensional de usar la métrica para convertir covectores en
@@ -38,6 +60,16 @@ Sea $a:H\times H\to\R$ bilineal, continua y coerciva ($a(u,u)\ge c\norm u^2$). P
 existe un único $u\in H$ con $a(u,v)=\ell(v)$ para todo $v$, y $\norm u\le\norm\ell/c$.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Una ecuación lineal escrita en forma débil, $a(u,v)=\ell(v)$ para todo $v$, tiene
+solución única y estable si la forma $a$ es continua y «al menos tan grande como un producto escalar»
+(coerciva). Es Riesz cuando $a$ no es simétrica.
+\textbf{Para qué sirve.} Existencia y unicidad para EDP elípticas (incluida la de Black--Scholes en forma
+estacionaria tras cambios de variable), y fundamento del método de elementos finitos.
+\textbf{Hipótesis.} Sin coercividad puede fallar: $a(u,v)=\int u'v'$ en $H^1$ (sin condición de contorno)
+no es coerciva porque las constantes tienen energía $0$, y la solución no es única.
+\end{explicacion}
+
 \section{Bases ortonormales}
 
 \begin{teorema}
@@ -46,6 +78,14 @@ numerable. Para cualquiera de ellas
 $x=\sum_i\ip{x}{e_i}e_i$ y $\norm x^2=\sum_i|\ip{x}{e_i}|^2$ (Parseval). Todo Hilbert separable de
 dimensión infinita es isométricamente isomorfo a $\ell^2$.
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} Cualquier vector de un Hilbert se escribe como serie de Fourier generalizada respecto a
+una base ortonormal, y su norma al cuadrado es la suma de los cuadrados de sus coeficientes. Todos los
+Hilbert separables de dimensión infinita son «el mismo» que $\ell^2$: sólo cambia el nombre de los ejes.
+\textbf{Cuidado.} «Base» aquí es base de Hilbert (combinaciones \emph{infinitas} convergentes), no base
+algebraica: $L^2$ no tiene una base de Hamel numerable.
+\end{explicacion}
 
 Ejemplos: $\{e^{2\pi i k t}\}$ en $L^2(\mathbb T)$; polinomios de Hermite normalizados
 $H_n/\sqrt{n!}$ en $L^2(\R,\gamma)$ con $\gamma$ la gaussiana estándar (base del caos de Wiener);
@@ -72,6 +112,15 @@ Si $k\in L^2([0,T]^2)$, el operador integral $(Kf)(t)=\int_0^Tk(s,t)f(s)\,\dd s$
 con $\norm K_{HS}=\norm k_{L^2}$; en particular es compacto.
 \end{proposicion}
 
+\begin{explicacion}
+\textbf{Qué dice.} Un operador integral con núcleo de cuadrado integrable es «casi de dimensión finita»:
+transforma la bola unidad en un conjunto que se puede cubrir por finitas bolas pequeñas. La norma de
+Hilbert--Schmidt es la norma $L^2$ del núcleo, igual que la norma de Frobenius de una matriz es la
+norma euclídea de sus entradas.
+\textbf{Para qué sirve.} Todos los operadores de covarianza de procesos con trayectorias razonables son
+de este tipo, y por tanto les aplica el teorema espectral siguiente.
+\end{explicacion}
+
 \section{Teorema espectral}\label{sec:espectral}
 
 \begin{teorema}[espectral para compactos autoadjuntos]\label{teo:espectral}
@@ -89,12 +138,31 @@ algún $e_1$, que es autovector con $|\lambda_1|=\norm K$. Se repite en $\{e_1\}
 invariante. La compacidad fuerza $\lambda_k\to0$.
 \end{proof}
 
+\begin{explicacion}
+\textbf{Qué dice.} Un operador compacto y simétrico se diagonaliza como una matriz simétrica: hay una base
+ortonormal de autovectores y el operador actúa multiplicando cada coordenada por su autovalor. La única
+diferencia con dimensión finita es que los autovalores son infinitos y tienden a cero.
+\textbf{Hipótesis.} La compacidad garantiza que hay autovectores (la multiplicación por $t$ en $L^2[0,1]$
+es autoadjunta pero no tiene ninguno) y la simetría que son ortogonales y reales.
+\textbf{Interpretación estadística.} Si el operador es una covarianza, los autovectores son las
+direcciones principales y los autovalores las varianzas a lo largo de ellas: es el PCA.
+\end{explicacion}
+
 \begin{teorema}[Mercer]\label{teo:mercer}
 Sea $k$ continuo, simétrico y semidefinido positivo en $[0,T]^2$ y $K$ su operador integral. Entonces
 $\lambda_k\ge0$, las $e_k$ son continuas y
 $k(s,t)=\sum_k\lambda_ke_k(s)e_k(t)$ uniformemente. En particular $K$ es de clase traza y
 $\tr K=\sum_k\lambda_k=\int_0^Tk(t,t)\,\dd t$.
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} Si además el núcleo es continuo y positivo, la descomposición espectral vale
+\emph{punto a punto}: el núcleo es $\sum_k\lambda_ke_k(s)e_k(t)$, con convergencia uniforme. La suma de los
+autovalores (la «varianza total») es la integral de la diagonal, como la traza de una matriz es la suma
+de sus elementos diagonales.
+\textbf{Ejemplo.} Para el browniano en $[0,1]$, $\sum\lambda_k=\int_0^1t\,\dd t=\frac12$: la varianza total
+de la trayectoria, $\E\int_0^1W_t^2\dd t$.
+\end{explicacion}
 
 \section{Desarrollo de Karhunen--Loève}\label{sec:kl}
 
@@ -117,6 +185,18 @@ $\E\big[(X_t-\sum_{k\le n}\sqrt{\lambda_k}\xi_ke_k(t))^2\big]=k(t,t)-\sum_{k\le 
 que tiende a cero uniformemente por Mercer. La incorrelación es
 $\E[\xi_j\xi_k]=(\lambda_j\lambda_k)^{-1/2}\ip{Ke_j}{e_k}=\delta_{jk}$.
 \end{proof}
+
+\begin{explicacion}
+\textbf{Qué dice.} Un proceso aleatorio se puede escribir como una serie de funciones \emph{fijas}
+(deterministas) multiplicadas por coeficientes aleatorios \emph{incorrelados}. Toda la aleatoriedad
+queda en la sucesión $(\xi_k)$ y toda la estructura temporal en las $e_k$. Es la mejor forma de aproximar
+el proceso con $n$ términos en media cuadrática.
+\textbf{Para qué sirve.} Simular (truncar la serie), comprimir (quedarse con los primeros modos), hacer
+estadística funcional y entender la geometría de una medida gaussiana: la serie traduce el proceso en
+una sucesión de gaussianas independientes, que es como se demuestra Cameron--Martin (teor.~\ref{teo:cm}).
+\textbf{Ejemplo.} Para el browniano, $\lambda_1\approx0.405$ explica el $81\%$ de la varianza total ($\frac12$):
+una trayectoria browniana es, en primera aproximación, un medio seno con amplitud aleatoria.
+\end{explicacion}
 
 \begin{ejemplo}[browniano]\label{ej:klbrowniano}
 Para $k(s,t)=s\wedge t$, la ecuación $\int_0^T(s\wedge t)e(s)\,\dd s=\lambda e(t)$ derivada dos veces da
@@ -164,10 +244,28 @@ Para $\psi$ unitario, $\mu_\psi(B)=\ip{E(B)\psi}{\psi}$ es la ley de probabilida
 $A$ en el estado $\psi$.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Un operador autoadjunto, aunque no sea acotado ni tenga autovectores, se puede
+«diagonalizar» con una familia de proyectores $E(B)$ indexada por conjuntos de números reales. En lugar
+de una suma $\sum\lambda_kP_k$ aparece una integral.
+\textbf{Interpretación física.} El espectro son los valores posibles de una medida, y
+$\ip{E(B)\psi}\psi$ la probabilidad de obtener un valor en $B$: la regla de Born. Así la mecánica cuántica
+es probabilidad construida a partir del análisis funcional.
+\end{explicacion}
+
 \begin{teorema}[Stone]
 Los grupos unitarios fuertemente continuos $U(t)$ son exactamente $U(t)=e^{-itA}$ con $A$ autoadjunto.
 En física, $A=H/\hbar$ es el hamiltoniano y $\psi_t=U(t)\psi_0$ resuelve la ecuación de Schrödinger.
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} Las evoluciones temporales que conservan la probabilidad (unitarias y continuas) son
+exactamente las exponenciales $e^{-itA}$ de un observable autoadjunto $A$, su generador. Es la versión
+de dimensión infinita de que $e^{-itA}$ es unitaria si $A$ es hermítica, y recíprocamente.
+\textbf{Para qué sirve.} Justifica la ecuación de Schrödinger $i\hbar\,\partial_t\psi=H\psi$: el hamiltoniano
+es el generador de la evolución. Su análogo para procesos de Markov (que disipan en vez de conservar)
+es Hille--Yosida (§\ref{sec:semigrupos}).
+\end{explicacion}
 
 \begin{ejercicios}
 \begin{enumerate}

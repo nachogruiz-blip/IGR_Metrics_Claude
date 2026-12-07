@@ -7,6 +7,8 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage[most]{tcolorbox}
@@ -35,6 +37,7 @@
 \newtcolorbox{clave}[1][Idea clave]{colback=azul!5,colframe=azul,fonttitle=\bfseries,title={#1},breakable}
 \newtcolorbox{aviso}[1][Cuidado]{colback=rojo!5,colframe=rojo,fonttitle=\bfseries,title={#1},breakable}
 \newtcolorbox{codigo}[1][En el código]{colback=verde!5,colframe=verde,fonttitle=\bfseries,title={#1},breakable}
+\newtcolorbox{explicacion}[1][En palabras]{colback=black!3,colframe=black!55,coltitle=white,fonttitle=\bfseries\small,title={#1},breakable,fontupper=\small}
 \newtcolorbox{ejercicios}{colback=fondo,colframe=black!40,fonttitle=\bfseries,title=Ejercicios,breakable}
 
 \newcommand{\R}{\mathbb{R}}
@@ -70,6 +73,7 @@
 \tableofcontents
 \mainmatter
 \input{capitulos/00_introduccion}
+\input{capitulos/00b_notacion}
 \part{Análisis funcional}
 \input{capitulos/01_banach}
 \input{capitulos/02_hilbert}

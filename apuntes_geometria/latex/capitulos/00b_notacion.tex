@@ -1,0 +1,252 @@
+\chapter*{Notación y nomenclatura}
+\addcontentsline{toc}{chapter}{Notación y nomenclatura}
+\markboth{NOTACIÓN Y NOMENCLATURA}{NOTACIÓN Y NOMENCLATURA}
+\label{cap:notacion}
+
+Esta sección reúne los símbolos de todo el texto. La última columna indica dónde se introducen
+(capítulo o sección). Al final hay una tabla de \emph{homonimias}: símbolos que, por tradición, significan
+cosas distintas en distintas áreas, y una lista de abreviaturas.
+
+\newcommand{\filanot}[3]{#1 & #2 & #3\\}
+\newenvironment{tablanot}{\small\begin{longtable}{@{}>{\raggedright}p{0.2\textwidth}p{0.62\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}@{}}
+\toprule Símbolo & Significado & Dónde\\\midrule\endhead\bottomrule\endfoot}{\end{longtable}}
+
+\section*{Cómo leer los índices}
+
+\begin{itemize}
+\item \textbf{Posición del índice.} Arriba ($v^i$): componente \emph{contravariante} (de un vector:
+  algo que se desplaza o se posee). Abajo ($\alpha_i$): componente \emph{covariante} (de un covector:
+  algo que mide o evalúa). Un índice en la posición equivocada es casi siempre un error de concepto.
+\item \textbf{Convenio de Einstein.} Un índice que aparece una vez arriba y una vez abajo en el mismo
+  término se suma: $\alpha_iv^i=\sum_{i=1}^n\alpha_iv^i$. Se llama índice \emph{mudo} (puede renombrarse).
+  Un índice que aparece una sola vez es \emph{libre}: la igualdad vale para cada valor suyo, y debe
+  estar en la misma posición en ambos lados de la ecuación.
+\item \textbf{Comprobación rápida.} En $w^i=\gamma^{-1}\Sigma^{ij}\mu_j$: $j$ es mudo (arriba en $\Sigma^{ij}$,
+  abajo en $\mu_j$) y $i$ es libre y está arriba en los dos lados. La expresión «$w^i=\mu_i$» está mal
+  formada: iguala un vector con un covector.
+\item \textbf{Matrices.} Para un tensor $(1,1)$ como $A^i_{\ j}$, el índice de arriba es la fila y el de abajo la
+  columna. Para tensores $(0,2)$ o $(2,0)$ ($g_{ij}$, $g^{ij}$) el primer índice es la fila.
+\item \textbf{Derivadas.} $\partial_i=\partial/\partial x^i$ lleva el índice abajo: derivar respecto de una
+  coordenada contravariante produce algo covariante (el gradiente $\partial_if$ es un covector).
+\end{itemize}
+
+\section*{Símbolos generales}
+\begin{tablanot}
+\filanot{$\N,\ \R,\ \C$}{Naturales, reales, complejos.}{}
+\filanot{$\mathbb K$}{Cuerpo de escalares, $\R$ o $\C$.}{§1.1}
+\filanot{$:=$}{Igual por definición.}{}
+\filanot{$\cong$}{Isomorfo (isométricamente, si se trata de normados).}{§1.2}
+\filanot{$\hookrightarrow$}{Inclusión continua (inmersión de un espacio en otro).}{§3.2}
+\filanot{$\delta^i_j,\ \delta_{ij}$}{Delta de Kronecker: $1$ si $i=j$, $0$ si no. $\delta^i_j$ es un tensor $(1,1)$ (la identidad); $\delta_{ij}$, el producto escalar euclídeo.}{§5.1}
+\filanot{$\varepsilon_{ijk}$}{Símbolo de Levi-Civita: $+1$ ($-1$) si $(i,j,k)$ es permutación par (impar) de $(1,2,3)$, $0$ si hay índices repetidos. Da el producto vectorial: $(\mathbf a\times\mathbf b)_i=\varepsilon_{ijk}a_jb_k$.}{§10.2}
+\filanot{$\mathbf 1_A$}{Función indicadora del conjunto $A$.}{}
+\filanot{$x^+$}{Parte positiva, $\max(x,0)$.}{}
+\filanot{$s\wedge t$}{Mínimo de $s$ y $t$ (no confundir con el producto exterior $\wedge$ de formas).}{§2.5}
+\filanot{$f*g$}{Convolución, $\int f(x-y)g(y)\,\dd y$.}{§3.4}
+\filanot{$O(h),\ o(h)$}{Del orden de $h$; despreciable frente a $h$ cuando $h\to0$.}{}
+\end{tablanot}
+
+\section*{Espacios de funciones y de sucesiones}
+\begin{tablanot}
+\filanot{$\ell^p$}{Sucesiones con $\sum|x_n|^p<\infty$ ($\sup|x_n|<\infty$ si $p=\infty$).}{§1.1}
+\filanot{$c_0$}{Sucesiones que tienden a $0$, con la norma del supremo.}{B.1.1}
+\filanot{$L^p(\Omega,\mathcal F,\mu)$}{Funciones (clases c.s.) con $\int|f|^p\dd\mu<\infty$. $L^\infty$: esencialmente acotadas.}{§1.1}
+\filanot{$L^1_{loc}$}{Funciones integrables en cada compacto.}{§3.1}
+\filanot{$C(K),\ C_0(\R^n)$}{Funciones continuas en el compacto $K$; continuas que se anulan en el infinito.}{§1.1}
+\filanot{$C^k,\ C^\infty$}{Funciones $k$ veces (infinitas veces) derivables con continuidad.}{§1.1}
+\filanot{$C_0([0,T])$}{Trayectorias continuas con $\omega(0)=0$: el espacio de Wiener.}{§1.1, cap.~4}
+\filanot{$C_c^\infty(\Omega)=\mathcal D(\Omega)$}{Funciones test: lisas y de soporte compacto en $\Omega$.}{§3.1}
+\filanot{$\mathcal D'(\Omega)$}{Distribuciones: covectores (funcionales lineales continuos) sobre $\mathcal D(\Omega)$.}{§3.1}
+\filanot{$\mathcal S,\ \mathcal S'$}{Espacio de Schwartz (lisas de decaimiento rápido) y distribuciones temperadas.}{§3.1}
+\filanot{$W^{k,p},\ H^k$}{Espacios de Sobolev: $L^p$ con derivadas débiles hasta orden $k$ en $L^p$; $H^k=W^{k,2}$.}{§3.2}
+\filanot{$H^1_0(\Omega)$}{Funciones de $H^1$ nulas en el borde (clausura de $C_c^\infty$).}{§3.2}
+\filanot{$H^s(\R^n)$}{Sobolev de orden real $s$, definido con la transformada de Fourier.}{§3.2}
+\filanot{$\mathcal M(K)$}{Medidas de Radon con signo en $K$; es el dual de $C(K)$.}{§1.2}
+\filanot{$H$ o $H_\mu$}{Espacio de Cameron--Martin de una medida gaussiana $\mu$ (para el browniano: $h(0)=0$, $\dot h\in L^2$).}{§4.2}
+\end{tablanot}
+
+\section*{Análisis funcional}
+\begin{tablanot}
+\filanot{$\norm{\cdot}$}{Norma. $\norm\cdot_p$: norma de $L^p$ o $\ell^p$; $\norm\cdot_\infty$: del supremo.}{§1.1}
+\filanot{$\ip xy$}{Producto escalar (lineal en la primera variable).}{§2.1}
+\filanot{$\langle\alpha,x\rangle=\alpha(x)$}{Evaluación de un covector $\alpha\in X^*$ en $x\in X$ (pareo de dualidad).}{Intro.}
+\filanot{$X^*,\ X^{**}$}{Dual y bidual topológicos. $J:X\to X^{**}$, inyección canónica $J(x)(\alpha)=\alpha(x)$.}{§1.2, §1.4}
+\filanot{$\mathcal L(X,Y),\ \mathcal L(X)$}{Operadores lineales acotados de $X$ en $Y$ (en $X$).}{§1.2}
+\filanot{$\norm T$}{Norma de operador, $\sup_{\norm x\le1}\norm{Tx}$.}{§1.2}
+\filanot{$x_n\rightharpoonup x$}{Convergencia débil: $\alpha(x_n)\to\alpha(x)$ para todo $\alpha\in X^*$.}{§1.4}
+\filanot{$\sigma(X,X^*),\ \sigma(X^*,X)$}{Topología débil y débil-$*$.}{§1.4}
+\filanot{$f^*$}{Conjugada de Fenchel, $f^*(\alpha)=\sup_x\{\alpha(x)-f(x)\}$.}{§1.5}
+\filanot{$P_C,\ P_M$}{Proyección (ortogonal) sobre el convexo $C$ o el subespacio $M$.}{§2.1}
+\filanot{$M^\perp$}{Ortogonal de $M$.}{§2.1}
+\filanot{$\flat,\ \sharp$}{Isomorfismos «musicales»: bajar el índice (vector $\to$ covector) y subirlo.}{§2.1, §5.4}
+\filanot{$T^*$}{Adjunto de $T$: $\ip{Tx}y=\ip x{T^*y}$.}{§2.3}
+\filanot{$\norm T_{HS}$}{Norma de Hilbert--Schmidt, $(\sum\norm{Te_i}^2)^{1/2}$.}{§2.3}
+\filanot{$\tr T$}{Traza, $\sum\ip{Te_i}{e_i}$ (o contracción $T^i_{\ i}$).}{§2.3, §5.3}
+\filanot{$(\lambda_k,e_k)$}{Autovalores y autofunciones (ortonormales) de un operador compacto autoadjunto.}{§2.4}
+\filanot{$k(s,t)$}{Núcleo de un operador integral; en particular, covarianza $\E[X_sX_t]$.}{§2.3, §2.5}
+\filanot{$\xi_k$}{Coeficientes aleatorios (incorrelados, varianza 1) del desarrollo de Karhunen--Loève.}{§2.5}
+\filanot{$D(A)$}{Dominio de un operador no acotado.}{§2.6}
+\filanot{$E(\cdot)$}{Medida espectral (proyectores) de un autoadjunto.}{§2.6}
+\filanot{$\rho(A),\ (\lambda-A)^{-1}$}{Conjunto resolvente y resolvente de $A$.}{§3.4}
+\filanot{$(P_t)_{t\ge0},\ A$}{Semigrupo y su generador, $Ax=\lim(P_tx-x)/t$.}{§3.4}
+\filanot{$\partial^\alpha$}{Derivada (débil) de multiíndice $\alpha=(\alpha_1,\dots,\alpha_n)$, $|\alpha|=\sum\alpha_i$.}{§3.1}
+\filanot{$\hat f=\mathcal Ff$}{Transformada de Fourier.}{§3.1}
+\filanot{$\delta_a$, $H$}{Delta de Dirac en $a$, $\delta_a(\varphi)=\varphi(a)$; función de Heaviside.}{§3.1}
+\filanot{$\operatorname{vp}\frac1x$}{Valor principal de Cauchy de $1/x$.}{B.3.1}
+\end{tablanot}
+
+\section*{Álgebra multilineal y geometría diferencial}
+\begin{tablanot}
+\filanot{$V,\ V^*$}{Espacio vectorial de dimensión $n$ y su dual.}{§5.1}
+\filanot{$(e_i),\ (\varepsilon^i)$}{Base de $V$ y base dual, $\varepsilon^i(e_j)=\delta^i_j$.}{§5.1}
+\filanot{$A^i_{\ j}$}{Matriz de cambio de base, $e'_j=A^i_{\ j}e_i$ (columnas = base nueva).}{§5.2}
+\filanot{$v^i,\ \alpha_i$}{Componentes de un vector y de un covector.}{§5.1}
+\filanot{$T^{i_1\dots i_r}_{\ j_1\dots j_s}$}{Componentes de un tensor de tipo $(r,s)$: $r$ veces contravariante, $s$ veces covariante.}{§5.3}
+\filanot{$\otimes$}{Producto tensorial.}{§5.3}
+\filanot{$\Lambda^kV^*,\ \wedge$}{$k$-formas (tensores alternados) y producto exterior.}{§5.5}
+\filanot{$M,\ (U,\varphi),\ x^i$}{Variedad, carta (abierto y homeomorfismo), coordenadas locales.}{§6.1}
+\filanot{$T_pM,\ T^*_pM$}{Espacios tangente y cotangente en $p$.}{§6.2}
+\filanot{$TM,\ T^*M$}{Fibrados tangente y cotangente.}{§6.3}
+\filanot{$\partial_i,\ \dd x^i$}{Base coordenada de $T_pM$ y su dual en $T^*_pM$.}{§6.2}
+\filanot{$\mathfrak X(M),\ \Omega^k(M)$}{Campos vectoriales y $k$-formas diferenciales.}{§6.3, §6.5}
+\filanot{$\dd F_p,\ F^*$}{Diferencial (push-forward de vectores) y pull-back de formas.}{§6.3}
+\filanot{$\phi_t$}{Flujo de un campo vectorial.}{§6.4}
+\filanot{$[X,Y]$}{Corchete de Lie de campos: $[X,Y]f=X(Yf)-Y(Xf)$.}{§6.4}
+\filanot{$\dd$}{Derivada exterior de formas ($\dd^2=0$).}{§6.5}
+\filanot{$\iota_X$}{Contracción (producto interior) de una forma con el campo $X$.}{§9.3}
+\filanot{$H^k_{dR}$}{Cohomología de de Rham: formas cerradas módulo exactas.}{§6.5}
+\filanot{$g,\ g_{ij},\ g^{ij}$}{Métrica, sus componentes y las de su inversa ($g^{ik}g_{kj}=\delta^i_j$).}{§5.4, §7.1}
+\filanot{$\dd s^2$}{Elemento de línea, $g_{ij}\dd x^i\dd x^j$.}{§7.1}
+\filanot{$\det g$, $\mathrm{vol}_g$}{Determinante de la métrica; forma de volumen $\sqrt{\det g}\,\dd x^1\wedge\dots\wedge\dd x^n$.}{§5.5}
+\filanot{$L(\gamma),\ d(p,q)$}{Longitud de una curva; distancia riemanniana.}{§7.1}
+\filanot{$\nabla$, $\nabla_XY$}{Conexión (derivada covariante).}{§7.2}
+\filanot{$\Gamma^k_{ij}$}{Símbolos de Christoffel ($\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k$). No son un tensor.}{§7.2}
+\filanot{$D_t$}{Derivada covariante a lo largo de una curva.}{§7.3}
+\filanot{$\exp_p$}{Aplicación exponencial: punto al que llega en tiempo 1 la geodésica con velocidad inicial dada.}{§7.3}
+\filanot{$R^l_{\ ijk}$}{Tensor de curvatura de Riemann; convenio $R(\partial_j,\partial_k)\partial_i=R^l_{\ ijk}\partial_l$.}{§7.4}
+\filanot{$\Ric_{ij},\ \Scal$}{Tensor de Ricci ($R^l_{\ ilj}$) y curvatura escalar ($g^{ij}\Ric_{ij}$).}{§7.4}
+\filanot{$K$}{Curvatura de Gauss (superficies) o seccional.}{§7.4}
+\filanot{$\chi(M)$}{Característica de Euler.}{§7.4}
+\filanot{$\grad f,\ \mathrm{div}\,X$}{Gradiente ($g^{ij}\partial_jf$) y divergencia respecto de la métrica.}{§5.4, §7.5}
+\filanot{$\Delta_g$}{Operador de Laplace--Beltrami.}{§7.5}
+\filanot{$S^n$}{Esfera unidad de $\R^{n+1}$; coordenadas $(\theta,\phi)$ en $S^2$ (colatitud, longitud).}{§7.1}
+\filanot{$\mathbb H$}{Semiplano de Poincaré $\{(x,y):y>0\}$ con $\dd s^2=(\dd x^2+\dd y^2)/y^2$.}{§7.1}
+\filanot{$\mathcal P_n$}{Cono de matrices simétricas definidas positivas $n\times n$.}{§8.2, §13.2}
+\filanot{$G,\ \mathfrak g$}{Grupo de Lie y su álgebra de Lie.}{§8.1}
+\filanot{$GL(n)$, $O(n)$, $SO(n)$}{Grupos lineal general, ortogonal y especial ortogonal.}{§8.1}
+\filanot{$\mathfrak{so}(n)$}{Matrices antisimétricas (álgebra de Lie de $SO(n)$).}{§8.1}
+\end{tablanot}
+
+\section*{Física}
+\begin{tablanot}
+\filanot{$Q,\ q^i,\ \dot q^i$}{Espacio de configuraciones, coordenadas generalizadas y velocidades (vectores).}{§9.1}
+\filanot{$p_i$}{Momentos conjugados, $p_i=\partial L/\partial\dot q^i$ (covectores).}{§9.2}
+\filanot{$L,\ H,\ V$}{Lagrangiano, hamiltoniano, energía potencial.}{§9.1--9.2}
+\filanot{$\theta=p_i\dd q^i,\ \omega$}{Forma de Liouville y forma simpléctica $\omega=\dd q^i\wedge\dd p_i$.}{§9.3}
+\filanot{$X_H,\ \{f,h\}$}{Campo hamiltoniano ($\iota_{X_H}\omega=\dd H$) y corchete de Poisson.}{§9.3}
+\filanot{$\hbar$}{Constante de Planck reducida.}{§2.6, §9.3}
+\filanot{$c$}{Velocidad de la luz (se toma $c=1$).}{§10.1}
+\filanot{$\eta=\eta_{\mu\nu}$}{Métrica de Minkowski $\mathrm{diag}(-1,1,1,1)$.}{§10.1}
+\filanot{$\mu,\nu,\ldots$}{Índices griegos de espacio-tiempo, $0,\dots,3$; los latinos $i,j,k$ son espaciales, $1,2,3$.}{§10.1}
+\filanot{$x^\mu,\ u^\mu,\ p^\mu$}{Posición, cuadrivelocidad y cuadrimomento.}{§10.1}
+\filanot{$k_\mu$}{Covector de onda $(-\omega,\mathbf k)$.}{§10.1, B.10.2}
+\filanot{$\Lambda^\mu_{\ \nu}$}{Transformación de Lorentz.}{§10.1}
+\filanot{$\boldsymbol\beta,\ \gamma$}{Velocidad relativa ($|\boldsymbol\beta|<1$) y factor de Lorentz $(1-\beta^2)^{-1/2}$.}{§10.1}
+\filanot{$\tau$}{Tiempo propio.}{§10.1}
+\filanot{$\mathbf E,\ \mathbf B$}{Campos eléctrico y magnético.}{§10.2}
+\filanot{$A_\mu,\ \phi,\ \mathbf A$}{Cuadripotencial, potencial escalar y vector.}{§10.2}
+\filanot{$F_{\mu\nu}$}{Tensor de Faraday (2-forma electromagnética).}{§10.2}
+\filanot{$\star,\ J$}{Dualidad de Hodge; cuadricorriente.}{§10.2}
+\filanot{$T_{\mu\nu},\ \Lambda_c,\ M$}{Tensor energía--momento, constante cosmológica, masa (Schwarzschild).}{§10.3}
+\end{tablanot}
+
+\section*{Probabilidad, estadística y procesos estocásticos}
+\begin{tablanot}
+\filanot{$(\Omega,\mathcal F,\Prob)$}{Espacio de probabilidad.}{}
+\filanot{$\E,\ \E_\Q,\ \Var,\ \Cov$}{Esperanza (bajo $\Prob$ o bajo $\Q$), varianza, covarianza.}{}
+\filanot{$\E[\cdot\mid\mathcal G]$}{Esperanza condicionada a la $\sigma$-álgebra $\mathcal G$.}{§2.1}
+\filanot{$N(\mu,\sigma^2)$}{Normal de media $\mu$ y varianza $\sigma^2$; $N(0,\Sigma)$, normal multivariante centrada.}{}
+\filanot{$\Q\ll\Prob,\ \Q\sim\Prob$}{$\Q$ absolutamente continua respecto de $\Prob$; equivalentes.}{§4.3--4.4}
+\filanot{$\dd\Q/\dd\Prob$}{Densidad de Radon--Nikodym.}{§4.2}
+\filanot{$\mu,\ C_\mu$}{Medida gaussiana en un Banach y su operador de covarianza.}{§4.1}
+\filanot{$W_t$}{Movimiento browniano estándar.}{}
+\filanot{$\dd W,\ \circ\,\dd W$}{Diferencial de Itô y de Stratonovich.}{§12.1}
+\filanot{$\langle X^i,X^j\rangle_t$}{Covariación cuadrática; $\dd\langle X^i,X^j\rangle=a^{ij}\dd t$.}{§12.1}
+\filanot{$b^i,\ \sigma^i_{\ k}$}{Deriva y coeficiente de difusión de una EDE.}{§3.4, §12.3}
+\filanot{$a^{ij}=\sigma^i_{\ k}\sigma^j_{\ k}$}{Matriz de difusión: tensor $(2,0)$, inversa de la métrica de la difusión.}{§12.3}
+\filanot{$V_0,\ V_k$}{Campos vectoriales de una EDE de Stratonovich.}{§12.1}
+\filanot{$\mathcal L$}{Generador de una difusión.}{§12.3}
+\filanot{$p_t(x,y)$}{Densidad de transición (núcleo del calor).}{§12.4}
+\filanot{$I(\varphi)$}{Función de tasa de grandes desviaciones.}{§12.4}
+\filanot{$P(x)$}{Proyección ortogonal sobre el espacio tangente $T_xM$ de una subvariedad.}{§12.2}
+\filanot{$p_\theta,\ \Theta$}{Familia de densidades y su espacio de parámetros.}{§11.1}
+\filanot{$s_i=\partial_i\log p_\theta$}{Score (puntuación): un covector.}{§11.1}
+\filanot{$g_{ij}(\theta)$}{Métrica (información) de Fisher.}{§11.1}
+\filanot{$\KL(p\|q),\ H(\Q\mid\Prob)$}{Divergencia de Kullback--Leibler; entropía relativa (es la misma).}{§4.4, §11.1}
+\filanot{$d_F$}{Distancia de Fisher--Rao.}{§11.2}
+\filanot{$\theta^i,\ \eta_i,\ \psi,\ T_i$}{Parámetros naturales y de expectación, log-partición y estadísticos suficientes de una familia exponencial.}{§11.4}
+\filanot{$\nabla^{(e)},\ \nabla^{(m)}$}{Conexiones exponencial y de mezcla.}{§11.4}
+\filanot{$\ell(\theta)$}{Log-verosimilitud (media).}{§11.6}
+\filanot{$\hat\theta$}{Estimador (de máxima verosimilitud, si no se dice otra cosa).}{§11.3}
+\end{tablanot}
+
+\section*{Finanzas}
+\begin{tablanot}
+\filanot{$S_t,\ F_t$}{Precio de un activo; precio a plazo (forward).}{§13.3--13.4}
+\filanot{$K,\ T,\ r$}{Strike, vencimiento, tipo de interés.}{§3.4, §13.3}
+\filanot{$\Phi$}{Pago (payoff) de un derivado.}{§3.4}
+\filanot{$C(K,T)$}{Precio de una call.}{§13.3}
+\filanot{$w^i$}{Posición (cartera) en el activo $i$: vector.}{§13.1}
+\filanot{$\mu_i$}{Rentabilidad esperada por unidad invertida: covector.}{§13.1}
+\filanot{$\Sigma_{ij},\ \Sigma^{ij}$}{Covarianza de rentabilidades (tensor $(0,2)$) y su inversa.}{§13.1}
+\filanot{$\gamma$}{Aversión al riesgo (en carteras y en la medida entrópica).}{§4.4, §13.1}
+\filanot{$\rho(X),\ \alpha(\Q)$}{Medida de riesgo y su penalización dual.}{§4.4}
+\filanot{$\mathrm{VaR}_\alpha,\ \mathrm{CVaR}_\alpha$}{Valor en riesgo y valor en riesgo condicional al nivel $\alpha$.}{§4.4, B.4.2}
+\filanot{$\mathcal K$}{Cono de pagos alcanzables con coste cero.}{§4.3}
+\filanot{$\Q$}{Medida de valoración (riesgo-neutral, martingala equivalente).}{§4.3}
+\filanot{$N_t,\ B_t$}{Numerario; cuenta bancaria.}{§13.1}
+\filanot{$\sigma(S)$}{Volatilidad local (en $\dd S/S=\sigma(S)\dd W$).}{§13.3}
+\filanot{$\sigma_{BS},\ \sigma_N$}{Volatilidad implícita de Black--Scholes (lognormal) y de Bachelier (normal).}{§13.3--13.4}
+\filanot{$\alpha_0,\ \nu,\ \beta,\ \rho$}{Parámetros SABR: volatilidad inicial, volatilidad de la volatilidad, exponente CEV, correlación.}{§13.4}
+\filanot{$\zeta$}{Moneyness reescalada de SABR, $\nu(K-F_0)/\alpha_0$.}{§13.4}
+\filanot{$m$}{Factor de descuento estocástico.}{B.13.1}
+\end{tablanot}
+
+\section*{Homonimias: un símbolo, varios significados}
+
+El contexto siempre deja claro el significado, pero conviene tenerlo presente:
+
+\begin{tablanot}
+\filanot{$\alpha$}{Covector (cap.~5); multiíndice de derivación (§3.1); nivel de confianza del CVaR (§4.4); penalización $\alpha(\Q)$ (§4.4); volatilidad SABR $\alpha_t$ (§13.4).}{}
+\filanot{$\gamma$}{Curva (cap.~7); factor de Lorentz (§10.1); aversión al riesgo (§4.4, §13.1); medida gaussiana estándar en $\R$ (§2.2).}{}
+\filanot{$\sigma$}{Volatilidad; coeficiente de difusión $\sigma^i_{\ k}$; topologías $\sigma(X,X^*)$; desviación típica.}{}
+\filanot{$\rho$}{Medida de riesgo; correlación SABR; conjunto resolvente $\rho(A)$; densidad.}{}
+\filanot{$\eta$}{Métrica de Minkowski; parámetros de expectación; tamaño de paso de un gradiente.}{}
+\filanot{$\theta$}{Parámetro estadístico; colatitud en $S^2$; velocidad de reversión del OU; forma de Liouville; fase de Bloch (B.2.3).}{}
+\filanot{$\omega$}{Forma simpléctica; frecuencia; trayectoria $\omega\in\Omega$.}{}
+\filanot{$H$}{Espacio de Hilbert; de Cameron--Martin; hamiltoniano; función de Heaviside; entropía relativa $H(\Q|\Prob)$. El semiplano de Poincaré es $\mathbb H$.}{}
+\filanot{$K$}{Compacto; operador integral; curvatura de Gauss; strike.}{}
+\filanot{$P$}{Proyección; semigrupo $P_t$; proyector tangente $P(x)$; matriz de congruencia. La probabilidad es $\Prob$ y el cono SPD, $\mathcal P_n$.}{}
+\filanot{$\Lambda$}{Transformación de Lorentz; formas exteriores $\Lambda^k$. La constante cosmológica es $\Lambda_c$.}{}
+\filanot{$\delta$}{Delta de Kronecker; delta de Dirac.}{}
+\filanot{$\wedge$}{Producto exterior de formas; mínimo $s\wedge t$.}{}
+\filanot{$*$}{Dual $X^*$; adjunto $T^*$; conjugada $f^*$; pull-back $F^*$; convolución $f*g$. La dualidad de Hodge es $\star$.}{}
+\end{tablanot}
+
+\section*{Abreviaturas}
+\begin{tablanot}
+\filanot{c.s.}{Casi seguramente (o casi siempre, respecto de una medida).}{}
+\filanot{s.c.i.}{Semicontinua inferiormente.}{§1.4}
+\filanot{i.i.d.}{Independientes e idénticamente distribuidas.}{}
+\filanot{EDO, EDP, EDE}{Ecuación diferencial ordinaria, en derivadas parciales, estocástica.}{}
+\filanot{EMV}{Estimador de máxima verosimilitud.}{§11.3}
+\filanot{PCA}{Análisis de componentes principales.}{§2.5}
+\filanot{SPD}{Simétrica definida positiva.}{§13.2}
+\filanot{KL}{Kullback--Leibler (divergencia) o Karhunen--Loève (desarrollo), según el contexto.}{§2.5, §11.1}
+\filanot{VaR, CVaR}{Value at Risk; Conditional VaR (o Expected Shortfall).}{§4.4}
+\filanot{BBF}{Berestycki--Busca--Florent.}{§13.3}
+\filanot{CEV}{Constant Elasticity of Variance, $\sigma(S)\propto S^{\beta-1}$.}{§13.3}
+\filanot{SABR}{Stochastic Alpha Beta Rho (modelo de volatilidad estocástica).}{§13.4}
+\filanot{OU}{Proceso de Ornstein--Uhlenbeck.}{B.2.2}
+\filanot{HMC}{Monte Carlo hamiltoniano.}{§9.4}
+\end{tablanot}

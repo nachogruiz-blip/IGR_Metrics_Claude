@@ -4,7 +4,7 @@ Apuntes de nivel de **cuarto curso de Matemáticas / máster** sobre análisis f
 diferencial, con el hilo conductor de los **vectores contravariantes y covariantes**, y sus aplicaciones en
 **física**, **estadística**, **procesos estocásticos** y **finanzas**.
 
-- 📘 **PDF**: [`latex/main.pdf`](latex/main.pdf) (58 págs., con soluciones de los 40 ejercicios en el apéndice B)
+- 📘 **PDF**: [`latex/main.pdf`](latex/main.pdf) (74 págs.): cada teorema con una explicación «En palabras», capítulo de notación y nomenclatura, y soluciones de los 40 ejercicios en el apéndice B
 - 🐍 **Paquete `geodif/`**: cada resultado con contenido numérico implementado y verificado por tests.
 - 📈 **Figuras**: `figuras/` (se regeneran con `python scripts/generar_figuras.py`).
 
