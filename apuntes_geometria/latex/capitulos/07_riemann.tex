@@ -47,6 +47,18 @@ Se escribe $\partial_ig_{jl}=\Gamma_{l,ij}+\Gamma_{j,il}$ (compatibilidad, con $
 se permutan cíclicamente los índices, se suman dos y se resta la tercera usando la simetría.
 \end{proof}
 
+\begin{explicacion}
+\textbf{Qué dice.} Hay muchas maneras de derivar campos vectoriales en una variedad, pero sólo una que
+(1) no «tuerce» (es simétrica) y (2) conserva longitudes y ángulos al transportar vectores. Esa conexión
+está completamente determinada por la métrica a través de los símbolos de Christoffel.
+\textbf{Intuición.} En coordenadas curvilíneas la base $\partial_i$ cambia de un punto a otro (en polares,
+$\partial_\theta$ crece con $r$). Los $\Gamma^k_{ij}$ miden cuánto cambia la base: la derivada «de verdad» de
+un campo es la derivada de sus componentes \emph{más} la derivada de la base.
+\textbf{Ejemplo.} En el plano en polares, $\Gamma^r_{\theta\theta}=-r$ y $\Gamma^\theta_{r\theta}=1/r$: aunque el plano no
+está curvado, los Christoffel no son nulos porque las coordenadas sí lo están. Que los $\Gamma$ sean cero
+depende de las coordenadas; que la curvatura lo sea, no.
+\end{explicacion}
+
 \begin{ejemplo}[esfera]\label{ej:christoffelesfera}
 Para $g=\mathrm{diag}(1,\sin^2\theta)$: $\Gamma^\theta_{\phi\phi}=-\sin\theta\cos\theta$,
 $\Gamma^\phi_{\theta\phi}=\Gamma^\phi_{\phi\theta}=\cot\theta$, y el resto nulos.
@@ -73,6 +85,15 @@ Para $M$ conexa son equivalentes: $(M,d)$ es completo; las geodésicas están de
 los cerrados acotados son compactos. Entonces dos puntos cualesquiera se unen por una geodésica
 minimizante.
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} En una variedad riemanniana conexa son equivalentes: que la distancia sea completa
+(sin «agujeros» al borde), que las geodésicas se puedan prolongar indefinidamente y que los cerrados
+acotados sean compactos. En ese caso siempre hay un camino más corto entre dos puntos, y es una geodésica.
+\textbf{Contraejemplo.} En $\R^2\setminus\{0\}$, entre $(-1,0)$ y $(1,0)$ no hay camino más corto (la recta
+pasa por el agujero): el espacio no es completo. El semiplano de Poincaré, en cambio, sí es completo
+aunque «parezca» tener borde: el eje $y=0$ está a distancia infinita.
+\end{explicacion}
 
 \begin{ejemplo}[holonomía en la esfera]\label{ej:holonomia}
 Transportando un vector a lo largo del paralelo $\theta=\theta_0$ de $S^2$ y volviendo al punto inicial,
@@ -113,6 +134,16 @@ $K(\sigma)=\ip{R(X,Y)Y}{X}/(|X|^2|Y|^2-\ip XY^2)$.
 Si $M$ es una superficie compacta orientable, $\int_MK\,\dd A=2\pi\chi(M)$.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Si sumas la curvatura sobre toda una superficie cerrada obtienes un número que sólo
+depende de su topología (del número de «agujeros» $\mathsf g$, vía $\chi=2-2\mathsf g$), no de cómo la
+deformes. Abollar una esfera aumenta la curvatura en unas zonas y la disminuye en otras, pero el total
+sigue siendo $4\pi$.
+\textbf{Ejemplos.} Esfera: $K=1$, área $4\pi$, $\chi=2$. Toro: hay tanta curvatura positiva (por fuera)
+como negativa (por dentro), total $0=2\pi\chi$. Consecuencia: el toro no admite métrica de curvatura
+positiva en todas partes.
+\end{explicacion}
+
 \begin{codigo}
 \py{riemann\_tensor}, \py{ricci\_tensor}, \py{scalar\_curvature}, \py{gaussian\_curvature} implementan
 \eqref{eq:riemann} con diferencias anidadas. Tests: $K=1/r^2$ en la esfera, $K=-c^2$ en el semiplano,
@@ -128,6 +159,16 @@ El laplaciano de $f$ en $(M,g)$, $\Delta_gf=\mathrm{div}\,\grad f$, se escribe
 =g^{ij}\big(\partial_{ij}f-\Gamma^k_{ij}\partial_kf\big).
 \]
 \end{proposicion}
+
+\begin{explicacion}
+\textbf{Qué dice.} El laplaciano de una variedad es «divergencia del gradiente», donde ambas operaciones
+usan la métrica: el gradiente sube el índice con $g^{ij}$ y la divergencia tiene en cuenta cómo cambia el
+elemento de volumen $\sqrt{\det g}$. En coordenadas cartesianas del plano se reduce a $\partial_{xx}+\partial_{yy}$.
+\textbf{Ejemplo.} En polares, $\Delta f=f_{rr}+\frac1rf_r+\frac1{r^2}f_{\theta\theta}$: el término
+$\frac1rf_r$ procede de $\sqrt{\det g}=r$ y el $\frac1{r^2}$ de $g^{\theta\theta}$.
+\textbf{Interpretación.} $\Delta f(p)$ compara el valor de $f$ en $p$ con su media en una pequeña esfera
+alrededor de $p$; por eso es el generador de la difusión: el calor fluye de donde hay más hacia la media.
+\end{explicacion}
 
 En $S^2$, $\Delta_{S^2}Y_\ell=-\ell(\ell+1)Y_\ell$ para los armónicos esféricos de grado $\ell$; por
 ejemplo $\Delta\cos\theta=-2\cos\theta$ (test de \py{laplace\_beltrami}). El laplaciano es el generador

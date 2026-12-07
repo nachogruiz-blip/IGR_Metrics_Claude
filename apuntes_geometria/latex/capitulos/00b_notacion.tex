@@ -1,0 +1,341 @@
+\chapter*{Notación y nomenclatura}
+\addcontentsline{toc}{chapter}{Notación y nomenclatura}
+\markboth{NOTACIÓN Y NOMENCLATURA}{NOTACIÓN Y NOMENCLATURA}
+\label{cap:notacion}
+
+Este capítulo está pensado para leerse por sí solo: cada símbolo se define con palabras y con su
+fórmula, sin recurrir a términos que no estén explicados aquí mismo (los términos básicos se definen en
+el vocabulario del principio). Cada entrada indica:
+\begin{itemize}
+\item \textbf{Símbolo} y, debajo en cursiva, \textbf{cómo se lee} en voz alta.
+\item \textbf{Tipo}: qué clase de objeto es. Los tipos usados son: \emph{número} (escalar), \emph{vector}
+  (índice arriba: algo que se desplaza o se posee), \emph{covector} (índice abajo: algo que mide o
+  evalúa vectores), \emph{tensor $(r,s)$} ($r$ índices arriba y $s$ abajo), \emph{operador} (aplicación
+  lineal entre espacios), \emph{función}, \emph{espacio}, \emph{conjunto}, \emph{medida} o
+  \emph{relación}.
+\item \textbf{Definición}, con un ejemplo mínimo cuando el concepto es abstracto.
+\item \textbf{Dónde} se introduce en el texto, para ampliar.
+\end{itemize}
+Al final hay una tabla de \emph{homonimias} (símbolos con varios significados según el área) y una
+lista de abreviaturas.
+
+\newcommand{\nota}[5]{$#1$\par{\footnotesize\itshape #2} & {\footnotesize #3} & #4 & {\footnotesize #5}\\[2pt]}
+\newcommand{\notat}[5]{#1\par{\footnotesize\itshape #2} & {\footnotesize #3} & #4 & {\footnotesize #5}\\[2pt]}
+\newenvironment{tablanot}{\small\begin{longtable}{@{}>{\raggedright}p{0.17\textwidth}>{\raggedright}p{0.11\textwidth}p{0.55\textwidth}>{\raggedright\arraybackslash}p{0.08\textwidth}@{}}
+\toprule Símbolo & Tipo & Definición & Dónde\\\midrule\endhead\bottomrule\endfoot}{\end{longtable}}
+\newenvironment{tablasimple}{\small\begin{longtable}{@{}>{\raggedright}p{0.17\textwidth}p{0.66\textwidth}>{\raggedright\arraybackslash}p{0.1\textwidth}@{}}
+\toprule Símbolo & Significados & \\\midrule\endhead\bottomrule\endfoot}{\end{longtable}}
+
+\section*{Cómo leer los índices}
+
+\begin{itemize}
+\item \textbf{Posición del índice.} Arriba ($v^i$, se lee «uve super i»): componente \emph{contravariante},
+  la de un vector. Abajo ($\alpha_i$, «alfa sub i»): componente \emph{covariante}, la de un covector. Un
+  índice en la posición equivocada es casi siempre un error de concepto, no de notación.
+\item \textbf{Convenio de Einstein.} Un índice que aparece una vez arriba y una vez abajo en el mismo
+  término se suma: $\alpha_iv^i=\sum_{i=1}^n\alpha_iv^i$. Se llama índice \emph{mudo} (puede renombrarse:
+  $\alpha_iv^i=\alpha_jv^j$). Un índice que aparece una sola vez es \emph{libre}: la igualdad vale para cada
+  valor suyo y debe estar en la misma posición en ambos lados.
+\item \textbf{Comprobación rápida.} En $w^i=\gamma^{-1}\Sigma^{ij}\mu_j$ el índice $j$ es mudo (arriba en
+  $\Sigma^{ij}$, abajo en $\mu_j$) e $i$ es libre y está arriba en los dos lados: la fórmula es coherente.
+  «$w^i=\mu_i$» está mal formada: iguala un vector con un covector, y su validez dependería de la base.
+\item \textbf{Matrices.} En un tensor $(1,1)$ como $A^i_{\ j}$, el índice de arriba numera la fila y el de abajo
+  la columna. En $g_{ij}$ o $g^{ij}$, el primero es la fila.
+\item \textbf{Derivadas.} $\partial_i=\partial/\partial x^i$ lleva el índice abajo: derivar respecto de una
+  coordenada (contravariante) produce algo covariante. Por eso el gradiente $\partial_if$ es un covector.
+\item \textbf{Índices griegos y latinos.} En relatividad, $\mu,\nu,\dots\in\{0,1,2,3\}$ recorren
+  espacio-tiempo (0 es el tiempo) e $i,j,k\in\{1,2,3\}$ sólo el espacio. En el resto del texto los índices
+  latinos van de $1$ a $n$.
+\end{itemize}
+
+\section*{Vocabulario básico}
+
+Términos que se usan en las definiciones de las tablas.
+
+\begin{description}[style=nextline,leftmargin=1.2em,font=\normalfont\bfseries]
+\item[Espacio vectorial, dimensión] Conjunto en el que se pueden sumar elementos y multiplicarlos por
+  números con las reglas habituales. Su dimensión es el número de elementos de una base (puede ser
+  infinita, como en los espacios de funciones).
+\item[Lineal] Una aplicación $T$ es lineal si $T(ax+by)=aTx+bTy$.
+\item[Norma, espacio normado] Una norma $\norm x$ es una «longitud» de vectores: $\norm x\ge0$ con igualdad
+  sólo si $x=0$, $\norm{ax}=|a|\norm x$ y $\norm{x+y}\le\norm x+\norm y$. Un espacio normado es un espacio
+  vectorial con una norma; la distancia entre $x$ e $y$ es $\norm{x-y}$.
+\item[Sucesión de Cauchy, completo] Una sucesión es de Cauchy si sus términos acaban estando
+  arbitrariamente cerca unos de otros. Un espacio es completo si toda sucesión de Cauchy converge a un
+  elemento del espacio (no tiene «agujeros»: $\mathbb Q$ no es completo, $\R$ sí).
+\item[Abierto, cerrado, denso, compacto] Un conjunto es abierto si alrededor de cada punto contiene una
+  bola; cerrado si contiene los límites de sus sucesiones convergentes; denso si cualquier punto del
+  espacio es límite de puntos suyos ($\mathbb Q$ en $\R$); compacto si toda sucesión suya tiene una
+  subsucesión convergente dentro de él (en $\R^n$: cerrado y acotado).
+\item[Continuo, acotado] Una aplicación lineal $T$ es continua si y sólo si es acotada: existe $C$ con
+  $\norm{Tx}\le C\norm x$ para todo $x$.
+\item[Funcional, covector] Aplicación lineal (continua) de un espacio vectorial en los números. Un
+  covector «mide» vectores; ejemplo: $f\mapsto\int_0^1f$.
+\item[Producto escalar] Regla $\ip xy$ que da ángulos y longitudes: bilineal (lineal en cada argumento),
+  simétrica y con $\ip xx>0$ si $x\ne0$. Induce la norma $\norm x=\sqrt{\ip xx}$.
+\item[Ortogonal, ortonormal] $x$ e $y$ son ortogonales si $\ip xy=0$. Una familia es ortonormal si sus
+  elementos son ortogonales dos a dos y de norma 1.
+\item[Simétrica, definida positiva] Una matriz (o forma bilineal) $B$ es simétrica si $B_{ij}=B_{ji}$ y
+  definida positiva si $v^iv^jB_{ij}>0$ para todo $v\ne0$. Las covarianzas y las métricas lo son.
+\item[Autovalor, autovector] $v\ne0$ es autovector de $T$ con autovalor $\lambda$ si $Tv=\lambda v$.
+\item[Convexo] Un conjunto es convexo si contiene el segmento entre dos cualesquiera de sus puntos. Una
+  función es convexa si su gráfica queda por debajo de cualquier cuerda.
+\item[Isomorfismo, isometría] Isomorfismo: biyección que respeta la estructura (aquí, lineal y continua
+  en ambos sentidos). Isometría: aplicación que conserva distancias.
+\item[Difeomorfismo, liso] Liso o suave: infinitamente derivable. Difeomorfismo: biyección lisa con
+  inversa lisa (un cambio de coordenadas admisible).
+\item[$\sigma$-álgebra, medida, probabilidad] Una $\sigma$-álgebra es la colección de conjuntos a los que se
+  asigna tamaño; una medida asigna ese tamaño de forma aditiva; una probabilidad es una medida de masa
+  total 1. Un suceso ocurre casi seguramente (c.s.) si su probabilidad es 1.
+\item[Proceso estocástico, martingala] Un proceso es una familia de variables aleatorias indexada por el
+  tiempo. Una martingala es un proceso cuyo valor esperado futuro, condicionado a lo observado, es el
+  valor actual (un juego justo).
+\item[Movimiento browniano] Proceso $W_t$ con $W_0=0$, trayectorias continuas e incrementos independientes
+  con $W_t-W_s\sim N(0,t-s)$.
+\end{description}
+
+\section*{Símbolos generales}
+\begin{tablanot}
+\nota{\N,\ \R,\ \C}{ene, erre, ce}{conjuntos}{Números naturales $\{1,2,\dots\}$, reales y complejos.}{}
+\nota{\mathbb K}{ka}{conjunto}{El cuerpo de escalares que se use: $\R$ o $\C$.}{§1.1}
+\nota{:=}{se define como}{relación}{Igualdad que \emph{define} el lado izquierdo: $f^*(\alpha):=\sup_x\{\dots\}$.}{}
+\nota{\cong}{es isomorfo a}{relación}{Hay una biyección lineal continua (con inversa continua) entre ambos espacios que los hace indistinguibles; si conserva la norma, isométricamente. Ej.: $(\ell^p)^*\cong\ell^q$.}{§1.2}
+\nota{\hookrightarrow}{se inyecta en}{relación}{Inclusión continua: todo elemento del primer espacio está en el segundo y la norma grande controla a la pequeña. Ej.: $H^1(0,1)\hookrightarrow C[0,1]$.}{§3.2}
+\nota{\delta^i_j}{delta i jota}{tensor $(1,1)$}{Delta de Kronecker: $1$ si $i=j$ y $0$ si no. Es la matriz identidad y tiene las mismas componentes en toda base.}{§5.1}
+\nota{\delta_{ij}}{delta sub i jota}{tensor $(0,2)$}{Mismos números que $\delta^i_j$, pero como forma bilineal: es el producto escalar euclídeo $\delta_{ij}u^iv^j=\sum u^iv^i$. Sólo se conserva bajo cambios de base ortogonales.}{§5.1, B.5.1}
+\nota{\varepsilon_{ijk}}{épsilon i jota ka}{número (símbolo)}{Símbolo de Levi-Civita: $+1$ si $(i,j,k)$ es una permutación par de $(1,2,3)$ (p.~ej. $(2,3,1)$), $-1$ si es impar ($(2,1,3)$), $0$ si hay índices repetidos. Da el producto vectorial: $(\mathbf a\times\mathbf b)_i=\varepsilon_{ijk}a_jb_k$.}{§10.2}
+\nota{\mathbf 1_A}{indicadora de A}{función}{Vale $1$ en los puntos de $A$ y $0$ fuera.}{}
+\nota{x^+}{parte positiva de x}{número}{$\max(x,0)$. Ej.: el pago de una call es $(S-K)^+$.}{}
+\nota{s\wedge t}{mínimo de s y t}{número}{$\min(s,t)$. Ej.: $\Cov(W_s,W_t)=s\wedge t$. No confundir con el producto exterior $\wedge$ de formas.}{§2.5}
+\nota{f*g}{convolución de f y g}{función}{$(f*g)(x)=\int f(x-y)g(y)\,\dd y$: promedio de $f$ ponderado por $g$ desplazada. Es la densidad de la suma de dos variables independientes con densidades $f$ y $g$.}{§3.4}
+\nota{O(h),\ o(h)}{o grande, o pequeña de h}{número}{$O(h)$: como mucho del orden de $h$ ($\le Ch$). $o(h)$: despreciable frente a $h$ ($o(h)/h\to0$) cuando $h\to0$.}{}
+\nota{\sup,\ \inf}{supremo, ínfimo}{número}{Menor cota superior (mayor cota inferior) de un conjunto de números; coincide con el máximo (mínimo) si éste se alcanza.}{}
+\end{tablanot}
+
+\section*{Espacios de funciones y de sucesiones}
+
+En todos ellos los elementos (funciones o sucesiones) son \emph{vectores}; sus duales contienen los covectores.
+
+\begin{tablanot}
+\nota{\ell^p}{ele pe}{espacio}{Sucesiones $(x_1,x_2,\dots)$ con $\norm x_p=(\sum|x_n|^p)^{1/p}<\infty$; para $p=\infty$, sucesiones acotadas con $\norm x_\infty=\sup|x_n|$. Ej.: $(1/n)\in\ell^2$ pero $\notin\ell^1$.}{§1.1}
+\nota{c_0}{ce cero}{espacio}{Sucesiones que tienden a $0$, con la norma del supremo. Es un subespacio cerrado de $\ell^\infty$.}{B.1.1}
+\nota{L^p(\Omega,\mathcal F,\mu)}{ele pe}{espacio}{Funciones con $\norm f_p=(\int|f|^p\dd\mu)^{1/p}<\infty$, identificando dos funciones que coinciden salvo en un conjunto de medida cero. $L^\infty$: funciones acotadas salvo en un conjunto de medida cero. $L^2$ es el espacio de variables aleatorias con varianza finita.}{§1.1}
+\nota{L^1_{loc}}{ele uno local}{espacio}{Funciones integrables en cada intervalo (o compacto) acotado, aunque no en todo el espacio. Ej.: $\log|x|$, la constante $1$.}{§3.1}
+\nota{C(K)}{ce de ka}{espacio}{Funciones continuas en el compacto $K$, con la norma del supremo $\norm f_\infty=\max_K|f|$.}{§1.1}
+\nota{C_0(\R^n)}{ce cero}{espacio}{Funciones continuas en $\R^n$ que tienden a $0$ en el infinito.}{§1.1}
+\nota{C^k,\ C^\infty}{ce ka, ce infinito}{espacio}{Funciones derivables $k$ veces (o infinitas veces) con derivadas continuas.}{§1.1}
+\nota{C_0([0,T])}{espacio de Wiener}{espacio}{Trayectorias continuas $\omega:[0,T]\to\R$ con $\omega(0)=0$. Es donde viven las trayectorias del movimiento browniano.}{§1.1}
+\nota{C_c^\infty(\Omega)=\mathcal D(\Omega)}{funciones test}{espacio}{Funciones infinitamente derivables que se anulan fuera de un compacto de $\Omega$. Ej.: $e^{-1/(1-x^2)}$ en $|x|<1$, $0$ fuera.}{§3.1}
+\nota{\mathcal D'(\Omega)}{distribuciones}{espacio (de covectores)}{Funcionales lineales continuos sobre las funciones test. Generalizan las funciones: $f$ define $\varphi\mapsto\int f\varphi$, pero también es distribución $\varphi\mapsto\varphi(0)$ (la delta), que no procede de ninguna función. Toda distribución es derivable.}{§3.1}
+\nota{\mathcal S,\ \mathcal S'}{ese de Schwartz, ese prima}{espacio}{$\mathcal S$: funciones infinitamente derivables que, con todas sus derivadas, decaen más rápido que cualquier potencia de $1/|x|$ (ej.: $e^{-x^2}$). $\mathcal S'$: sus funcionales lineales continuos (distribuciones temperadas). La transformada de Fourier lleva cada uno en sí mismo.}{§3.1}
+\nota{W^{k,p},\ H^k}{uve doble ka pe, hache ka}{espacio}{Espacios de Sobolev: funciones de $L^p$ cuyas derivadas hasta orden $k$ (en sentido de distribuciones) también están en $L^p$. $H^k=W^{k,2}$. Ej.: $|x|\in H^1(-1,1)$ pero $\notin H^2$.}{§3.2}
+\nota{H^1_0(\Omega)}{hache uno cero}{espacio}{Funciones de $H^1$ que valen $0$ en el borde de $\Omega$.}{§3.2}
+\nota{H^s(\R^n)}{hache ese}{espacio}{Sobolev de orden $s$ real: $u$ tal que $(1+|\xi|^2)^{s/2}\hat u(\xi)$ es de cuadrado integrable ($\hat u$, transformada de Fourier). Mide «cuántas derivadas» tiene $u$ en media cuadrática, también fraccionarias.}{§3.2}
+\nota{\mathcal M(K)}{eme de ka}{espacio}{Medidas finitas con signo en $K$. Cada una es un covector de $C(K)$: $\mu(f)=\int f\,\dd\mu$, y así son todos (teorema de Riesz--Markov).}{§1.2}
+\nota{H\ \text{o}\ H_\mu}{espacio de Cameron--Martin}{espacio}{Direcciones en las que se puede trasladar una medida gaussiana $\mu$ sin volverla incompatible con la original. Para el browniano: funciones $h$ con $h(0)=0$ y energía $\norm h_H^2=\int_0^T\dot h(s)^2\dd s$ finita.}{§4.2}
+\end{tablanot}
+
+\section*{Análisis funcional}
+\begin{tablanot}
+\nota{\norm{\cdot}}{norma}{función}{Longitud de un vector (ver vocabulario). $\norm\cdot_p$: la de $L^p$ o $\ell^p$; $\norm\cdot_\infty$: la del supremo.}{§1.1}
+\nota{\ip xy}{producto escalar de x e y}{número}{Producto escalar (ver vocabulario), lineal en la primera variable. En $L^2$: $\ip fg=\int f\bar g$; para variables aleatorias centradas, $\ip XY=\Cov(X,Y)$.}{§2.1}
+\nota{\langle\alpha,x\rangle=\alpha(x)}{alfa evaluado en x}{número}{Resultado de aplicar el covector $\alpha$ al vector $x$ (pareo de dualidad). En coordenadas, $\alpha_ix^i$.}{Intro.}
+\nota{X^*}{equis estrella, dual de X}{espacio (de covectores)}{Todos los funcionales lineales continuos sobre $X$, con la norma $\norm\alpha=\sup_{\norm x\le1}|\alpha(x)|$. Ej.: $(\R^n)^*$ son los vectores fila.}{§1.2}
+\nota{X^{**},\ J}{bidual; jota}{espacio; operador}{$X^{**}=(X^*)^*$. $J:X\to X^{**}$ manda $x$ al funcional «evaluar en $x$»: $J(x)(\alpha)=\alpha(x)$. Si $J$ es sobreyectiva, $X$ es \emph{reflexivo}.}{§1.4}
+\nota{\mathcal L(X,Y)}{ele de equis i griega}{espacio (de operadores)}{Aplicaciones lineales continuas de $X$ en $Y$. $\mathcal L(X)=\mathcal L(X,X)$.}{§1.2}
+\nota{\norm T}{norma de T}{número}{$\sup_{\norm x\le1}\norm{Tx}$: el máximo factor por el que $T$ alarga un vector.}{§1.2}
+\nota{x_n\to x}{equis ene tiende a equis}{relación}{Convergencia en norma: $\norm{x_n-x}\to0$.}{}
+\nota{x_n\rightharpoonup x}{converge débilmente}{relación}{Convergencia débil: $\alpha(x_n)\to\alpha(x)$ para todo covector $\alpha$, aunque $\norm{x_n-x}$ no tienda a $0$. Ej.: en $\ell^2$ los vectores de la base $e_n\rightharpoonup0$ y $\norm{e_n}=1$.}{§1.4}
+\notat{$\sigma(X,X^*)$,\\ $\sigma(X^*,X)$}{topología débil, débil estrella}{topología}{Las nociones de convergencia de las dos entradas anteriores: en $X$, probando contra todos los covectores; en $X^*$, evaluando en todos los vectores.}{§1.4}
+\nota{f^*}{conjugada de efe}{función (sobre $X^*$)}{Conjugada de Fenchel: $f^*(\alpha)=\sup_x\{\alpha(x)-f(x)\}$, la mayor ganancia de la recta de pendiente $\alpha$ sobre $f$. Ej.: si $f(x)=\frac12x^2$, $f^*(y)=\frac12y^2$.}{§1.5}
+\nota{P_C,\ P_M}{proyección sobre C}{operador}{Lleva cada punto al punto más cercano del convexo cerrado $C$; si $M$ es un subespacio, es la proyección ortogonal (lineal). Ej.: la regresión por mínimos cuadrados.}{§2.1}
+\nota{M^\perp}{eme perpendicular}{espacio}{Vectores ortogonales a todos los de $M$.}{§2.1}
+\nota{\flat,\ \sharp}{bemol, sostenido}{operador}{Isomorfismos «musicales» dados por un producto escalar o una métrica: $\flat$ baja el índice ($v\mapsto\ip v\cdot$, vector $\to$ covector) y $\sharp$ lo sube (covector $\to$ vector).}{§2.1, §5.4}
+\nota{T^*}{adjunto de T}{operador}{El único operador con $\ip{Tx}y=\ip x{T^*y}$. Para matrices reales, la traspuesta. $T$ es \emph{autoadjunto} si $T^*=T$.}{§2.3}
+\nota{\norm T_{HS}}{norma de Hilbert--Schmidt}{número}{$(\sum_i\norm{Te_i}^2)^{1/2}$ para una base ortonormal $(e_i)$. Para matrices, la norma de Frobenius $(\sum_{ij}T_{ij}^2)^{1/2}$.}{§2.3}
+\nota{\tr T}{traza de T}{número}{Suma de los elementos diagonales $\sum_i\ip{Te_i}{e_i}$; en índices, la contracción $T^i_{\ i}$. No depende de la base. Es la suma de los autovalores.}{§2.3, §5.3}
+\nota{\lambda_k,\ e_k}{lambda ka, e ka}{número; vector}{Autovalores (de mayor a menor) y autovectores ortonormales de un operador compacto autoadjunto, $Ke_k=\lambda_ke_k$. Para una covarianza: varianzas y direcciones principales.}{§2.4}
+\nota{k(s,t)}{núcleo}{función}{Función de dos variables que define el operador integral $(Kf)(t)=\int k(s,t)f(s)\,\dd s$ (análogo continuo de una matriz). Ej.: la covarianza $\E[X_sX_t]$ de un proceso.}{§2.3, §2.5}
+\nota{\xi_k}{xi ka}{variable aleatoria}{Coeficientes del desarrollo de Karhunen--Loève $X_t=\sum\sqrt{\lambda_k}\xi_ke_k(t)$: incorrelados y de varianza 1 (normales independientes si $X$ es gaussiano).}{§2.5}
+\nota{D(A)}{dominio de A}{espacio}{Subespacio donde está definido un operador no acotado. Ej.: la derivada en $L^2$ sólo actúa sobre funciones derivables, $D=H^1$.}{§2.6}
+\nota{E(B)}{medida espectral}{operador (proyector)}{Para un autoadjunto $A$ y un conjunto $B\subset\R$, proyección sobre la parte del espacio donde $A$ «toma valores en $B$». Para una matriz simétrica, la proyección sobre los autovectores con autovalor en $B$.}{§2.6}
+\nota{\rho(A),\ (\lambda-A)^{-1}}{conjunto resolvente, resolvente}{conjunto; operador}{$\rho(A)$: números $\lambda$ para los que $\lambda-A$ tiene inversa continua; esa inversa es la resolvente. Su complementario es el espectro. Ej.: para $A=\mathrm{diag}(1,2)$, $\rho(A)=\C\setminus\{1,2\}$.}{§3.4}
+\nota{(P_t)_{t\ge0}}{semigrupo pe te}{familia de operadores}{Evolución temporal: $P_0=I$, $P_{t+s}=P_tP_s$. Ej.: $P_tf(x)=\E[f(x+W_t)]$ (calor). Su \emph{generador} $A$ es la derivada en $t=0$, $Ax=\lim_{t\to0}(P_tx-x)/t$; formalmente $P_t=e^{tA}$.}{§3.4}
+\nota{\partial^\alpha}{derivada parcial de multiíndice alfa}{operador}{Con $\alpha=(\alpha_1,\dots,\alpha_n)$, deriva $\alpha_1$ veces en $x^1$, \dots, $\alpha_n$ veces en $x^n$. Orden $|\alpha|=\sum\alpha_i$. Ej.: $\partial^{(2,1)}=\partial^3/\partial x^2\partial y$.}{§3.1}
+\nota{\hat f=\mathcal Ff}{transformada de Fourier de efe}{función}{$\hat f(\xi)=\int f(x)e^{-ix\xi}\dd x$: descompone $f$ en frecuencias. Convierte derivar en multiplicar por $i\xi$. Para una densidad, es la función característica (con $\xi\to-\xi$).}{§3.1}
+\nota{\delta_a}{delta de Dirac en a}{distribución}{Covector $\varphi\mapsto\varphi(a)$: «masa unidad concentrada en $a$». Es la derivada de la función escalón.}{§3.1}
+\nota{H(x)}{función de Heaviside}{función}{Escalón: $0$ si $x<0$, $1$ si $x\ge0$. Su derivada (como distribución) es $\delta_0$.}{§3.1}
+\nota{\operatorname{vp}\frac1x}{valor principal de uno entre equis}{distribución}{$\varphi\mapsto\lim_{\varepsilon\to0}\int_{|x|>\varepsilon}\varphi(x)/x\,\dd x$: da sentido a integrar $1/x$ cancelando simétricamente la singularidad. Es la derivada de $\log|x|$.}{B.3.1}
+\end{tablanot}
+
+\section*{Álgebra multilineal y geometría diferencial}
+\begin{tablanot}
+\nota{V,\ V^*}{uve, uve estrella}{espacio}{Espacio vectorial de dimensión $n$ y su dual (los covectores sobre $V$).}{§5.1}
+\nota{e_i}{e sub i}{vector}{Vectores de una base de $V$: todo $v$ se escribe $v=v^ie_i$.}{§5.1}
+\nota{\varepsilon^i}{épsilon super i}{covector}{Base dual: el covector que devuelve la $i$-ésima componente, $\varepsilon^i(v)=v^i$; así $\varepsilon^i(e_j)=\delta^i_j$.}{§5.1}
+\nota{A^i_{\ j}}{a super i sub jota}{matriz de cambio}{Cambio de base $e'_j=A^i_{\ j}e_i$: la columna $j$ de $A$ es el nuevo vector $e'_j$ escrito en la base antigua. Ej.: $A=\frac1{100}$ al pasar de metros a centímetros.}{§5.2}
+\nota{v^i}{uve super i}{vector (componentes)}{Componentes contravariantes: se transforman con la inversa, $v'=A^{-1}v$. En el ejemplo, $2$\,m pasan a $200$\,cm.}{§5.1--5.2}
+\nota{\alpha_i}{alfa sub i}{covector (componentes)}{Componentes covariantes: se transforman como la base, $\alpha'=\alpha A$. Un gradiente de $3$\,K/m pasa a $0.03$\,K/cm.}{§5.1--5.2}
+\nota{T^{i_1\dots i_r}_{\ j_1\dots j_s}}{te super \dots sub \dots}{tensor $(r,s)$}{Objeto multilineal que se alimenta de $r$ covectores y $s$ vectores y da un número. Cada índice de arriba se transforma con $A^{-1}$ y cada uno de abajo con $A$. Un vector es $(1,0)$, un covector $(0,1)$, una métrica $(0,2)$, un endomorfismo $(1,1)$.}{§5.3}
+\nota{\otimes}{producto tensorial}{operación}{Forma un tensor a partir de otros multiplicando componentes: $(v\otimes\alpha)^i_{\ j}=v^i\alpha_j$.}{§5.3}
+\nota{\Lambda^kV^*}{lambda ka de uve estrella}{espacio}{$k$-formas: tensores $(0,k)$ que cambian de signo al intercambiar dos argumentos. Miden volúmenes orientados de $k$ vectores. Dimensión $\binom nk$.}{§5.5}
+\nota{\alpha\wedge\beta}{alfa cuña beta}{forma}{Producto exterior: $(\alpha\wedge\beta)(u,v)=\alpha(u)\beta(v)-\alpha(v)\beta(u)$. En $\R^2$, $\dd x\wedge\dd y(u,v)=u^1v^2-u^2v^1$ es el área orientada del paralelogramo.}{§5.5}
+\nota{M}{eme}{espacio (variedad)}{Variedad diferenciable: espacio que cerca de cada punto parece $\R^n$ y donde los cambios de coordenadas son difeomorfismos. Ej.: la esfera, el espacio de parámetros de un modelo.}{§6.1}
+\nota{(U,\varphi)}{carta}{par}{Un abierto $U\subset M$ y un sistema de coordenadas $\varphi:U\to\R^n$. Ej.: latitud y longitud en una zona de la Tierra.}{§6.1}
+\nota{x^i}{equis super i}{función (coordenada)}{Las coordenadas de una carta. Llevan índice arriba.}{§6.1}
+\nota{T_pM}{espacio tangente en pe}{espacio}{Vectores velocidad de las curvas que pasan por $p$. Ej.: en la esfera, el plano tangente en $p$.}{§6.2}
+\nota{T^*_pM}{espacio cotangente}{espacio}{Su dual: covectores en $p$. Contiene las diferenciales $\dd f_p$.}{§6.2}
+\nota{TM,\ T^*M}{fibrado tangente, cotangente}{espacio (variedad)}{Unión de todos los $T_pM$ (o $T^*_pM$); un punto de $TM$ es un par (posición, velocidad), de $T^*M$ (posición, momento).}{§6.3}
+\nota{\partial_i}{de sub i}{vector}{Vector tangente a la línea coordenada $x^i$; como operador, derivar en la dirección $x^i$. Base de $T_pM$.}{§6.2}
+\nota{\dd x^i}{de equis super i}{covector}{Diferencial de la coordenada $x^i$: mide la componente $i$ de un vector, $\dd x^i(\partial_j)=\delta^i_j$. Base de $T^*_pM$.}{§6.2}
+\nota{\dd f}{diferencial de efe}{covector (1-forma)}{$\dd f=\partial_if\,\dd x^i$: aplicada a un vector $v$ da la derivada direccional $v^i\partial_if$. No necesita métrica.}{§6.3}
+\nota{\mathfrak X(M)}{campos vectoriales}{espacio}{Asignaciones lisas $p\mapsto X_p\in T_pM$. Ej.: el campo de velocidades de un fluido.}{§6.3}
+\nota{\Omega^k(M)}{ka-formas}{espacio}{Asignaciones lisas de una $k$-forma a cada punto; se integran sobre subvariedades de dimensión $k$.}{§6.5}
+\nota{\dd F_p}{diferencial de F en pe}{operador}{Lineal $T_pM\to T_{F(p)}N$ que transporta velocidades (su matriz es la jacobiana). También se llama push-forward.}{§6.3}
+\nota{F^*}{pull-back por F}{operador}{Lleva formas de $N$ a formas de $M$: $(F^*\omega)(v)=\omega(\dd F\,v)$. Los covectores viajan «hacia atrás».}{§6.3}
+\nota{\phi_t}{flujo}{aplicación}{$\phi_t(p)$: punto al que se llega siguiendo el campo $X$ durante un tiempo $t$ desde $p$.}{§6.4}
+\nota{[X,Y]}{corchete de Lie}{vector (campo)}{$[X,Y]f=X(Yf)-Y(Xf)$; componentes $X^i\partial_iY^k-Y^i\partial_iX^k$. Mide cuánto falla la conmutación de los flujos de $X$ e $Y$. Ej.: $[x\partial_y-y\partial_x,\partial_x]=-\partial_y$.}{§6.4}
+\nota{\dd\ (\text{exterior})}{derivada exterior}{operador}{Lleva $k$-formas en $(k+1)$-formas; en funciones es la diferencial, y $\dd\dd=0$. Incluye gradiente, rotacional y divergencia del cálculo vectorial.}{§6.5}
+\nota{\iota_X\omega}{contracción de omega con X}{forma}{Fija el primer argumento de $\omega$ en $X$: $(\iota_X\omega)(Y)=\omega(X,Y)$.}{§9.3}
+\nota{H^k_{dR}(M)}{cohomología de de Rham}{espacio}{$k$-formas \emph{cerradas} ($\dd\omega=0$) que no son \emph{exactas} ($\omega\ne\dd\eta$), módulo las exactas. Cuenta agujeros: en el plano sin origen, $\dd\theta$ es cerrada y no exacta, y $H^1\cong\R$.}{§6.5}
+\nota{g,\ g_{ij}}{métrica, ge sub i jota}{tensor $(0,2)$}{Producto escalar en cada $T_pM$, que varía de punto a punto: $g(u,v)=g_{ij}u^iv^j$. Da longitudes y ángulos. Ej.: en la esfera, $g=\mathrm{diag}(1,\sin^2\theta)$.}{§5.4, §7.1}
+\nota{g^{ij}}{ge super i jota}{tensor $(2,0)$}{Matriz inversa de $g_{ij}$ ($g^{ik}g_{kj}=\delta^i_j$). Sube índices: $\alpha^i=g^{ij}\alpha_j$.}{§5.4}
+\nota{\dd s^2}{elemento de línea}{tensor $(0,2)$}{Otra forma de escribir la métrica, $g_{ij}\dd x^i\dd x^j$: longitud al cuadrado de un desplazamiento infinitesimal. Ej.: $\dd s^2=\dd r^2+r^2\dd\theta^2$ en polares.}{§7.1}
+\nota{\det g,\ \mathrm{vol}_g}{forma de volumen}{número; $n$-forma}{$\mathrm{vol}_g=\sqrt{\det g}\,\dd x^1\wedge\cdots\wedge\dd x^n$: elemento de volumen independiente de las coordenadas. En polares, $r\,\dd r\wedge\dd\theta$.}{§5.5}
+\nota{L(\gamma),\ d(p,q)}{longitud; distancia}{número}{$L(\gamma)=\int\sqrt{g(\dot\gamma,\dot\gamma)}\,\dd t$. $d(p,q)$: la menor longitud de las curvas que unen $p$ y $q$.}{§7.1}
+\nota{\nabla_XY}{nabla X de Y}{vector (campo)}{Derivada covariante: cómo cambia el campo $Y$ al moverse en la dirección $X$, teniendo en cuenta que la base cambia de punto a punto. En $\R^n$ cartesiano es la derivada direccional ordinaria.}{§7.2}
+\nota{\Gamma^k_{ij}}{gamma ka i jota (Christoffel)}{número (no es tensor)}{Cuánto cambia la base: $\nabla_{\partial_i}\partial_j=\Gamma^k_{ij}\partial_k$. Para la métrica, $\Gamma^k_{ij}=\frac12g^{kl}(\partial_ig_{jl}+\partial_jg_{il}-\partial_lg_{ij})$. Pueden ser no nulos en un espacio plano con coordenadas curvas (polares: $\Gamma^r_{\theta\theta}=-r$).}{§7.2}
+\nota{D_t}{derivada covariante a lo largo de la curva}{operador}{Variación de un campo $V(t)$ definido sobre una curva: $\dot V^k+\Gamma^k_{ij}\dot\gamma^iV^j$. Si es cero, $V$ se \emph{transporta paralelamente}.}{§7.3}
+\nota{\text{geodésica}}{}{curva}{Curva cuya velocidad se transporta paralelamente ($D_t\dot\gamma=0$): localmente, el camino más corto. Ej.: los círculos máximos de la esfera.}{§7.3}
+\nota{\exp_p(v)}{exponencial en pe de uve}{punto de $M$}{Punto al que se llega en tiempo 1 por la geodésica que sale de $p$ con velocidad $v$. En $\R^n$, $p+v$.}{§7.3}
+\nota{R^l_{\ ijk}}{erre super ele sub i jota ka}{tensor $(1,3)$}{Curvatura de Riemann: cuánto gira un vector al transportarlo por un pequeño lazo en el plano de $\partial_j,\partial_k$. Es nula si y sólo si el espacio es localmente plano.}{§7.4}
+\nota{\Ric_{ij}}{tensor de Ricci}{tensor $(0,2)$}{Contracción $R^l_{\ ilj}$: curvatura media en las direcciones que contienen a $\partial_i$; mide cómo se deforman los volúmenes.}{§7.4}
+\nota{\Scal}{curvatura escalar}{número (función)}{$g^{ij}\Ric_{ij}$; en una superficie es $2K$.}{§7.4}
+\nota{K}{curvatura de Gauss}{número (función)}{Curvatura de una superficie: $1/r^2$ en una esfera de radio $r$, $0$ en el plano, $-1$ en el semiplano de Poincaré. Con $K>0$ los triángulos suman más de $180^\circ$.}{§7.4}
+\nota{\chi(M)}{ji de eme, característica de Euler}{número}{Vértices $-$ aristas $+$ caras de cualquier triangulación: $2$ en la esfera, $0$ en el toro.}{§7.4}
+\nota{\grad f}{gradiente}{vector}{$(\dd f)^\sharp$, componentes $g^{ij}\partial_jf$: dirección de máximo crecimiento \emph{medida con la métrica}. Depende de $g$; $\dd f$ no.}{§5.4}
+\nota{\mathrm{div}\,X}{divergencia}{número (función)}{Tasa de expansión de volumen del flujo de $X$: $\frac1{\sqrt{\det g}}\partial_i(\sqrt{\det g}\,X^i)$.}{§7.5}
+\nota{\Delta_g}{laplaciano (de Laplace--Beltrami)}{operador}{$\mathrm{div}\,\grad$. En $\R^n$, $\sum\partial_{ii}$. Compara el valor de $f$ en un punto con su media alrededor; es el doble del generador del movimiento browniano.}{§7.5}
+\nota{S^n}{ese ene, esfera}{variedad}{Esfera unidad $\{x\in\R^{n+1}:|x|=1\}$. En $S^2$ se usan $(\theta,\phi)$: colatitud (ángulo desde el polo norte) y longitud.}{§7.1}
+\nota{\mathbb H}{semiplano de Poincaré}{variedad}{$\{(x,y):y>0\}$ con $\dd s^2=(\dd x^2+\dd y^2)/y^2$: geometría hiperbólica, curvatura $-1$. Distancias muy grandes cerca de $y=0$.}{§7.1}
+\nota{\mathcal P_n}{pe ene}{variedad}{Matrices $n\times n$ simétricas definidas positivas: las posibles matrices de covarianza.}{§8.2, §13.2}
+\nota{G,\ \mathfrak g}{grupo de Lie, álgebra de Lie}{variedad; espacio}{Grupo que es a la vez variedad (ej.: rotaciones). $\mathfrak g$: sus «velocidades» en la identidad, con el conmutador $[A,B]=AB-BA$; $\exp$ lleva de $\mathfrak g$ a $G$.}{§8.1}
+\notat{$GL(n)$, $O(n)$,\\ $SO(n)$}{ge ele, o, ese o de ene}{grupo}{Matrices invertibles; ortogonales ($A^\top A=I$); ortogonales con $\det=1$ (rotaciones).}{§8.1}
+\nota{\mathfrak{so}(n)}{ese o de ene (gótica)}{espacio}{Matrices antisimétricas ($A^\top=-A$): velocidades angulares. $e^{A}$ es una rotación.}{§8.1}
+\end{tablanot}
+
+\section*{Física}
+\begin{tablanot}
+\nota{Q}{espacio de configuraciones}{variedad}{Conjunto de posiciones posibles de un sistema. Péndulo plano: una circunferencia; sólido rígido: $SO(3)$.}{§9.1}
+\nota{q^i,\ \dot q^i}{cu super i, cu punto}{número; vector}{Coordenadas generalizadas (ángulos, longitudes) y sus derivadas temporales (velocidades, vectores tangentes).}{§9.1}
+\nota{p_i}{pe sub i, momento}{covector}{$p_i=\partial L/\partial\dot q^i$; con $L=\frac12g_{ij}\dot q^i\dot q^j-V$, $p_i=g_{ij}\dot q^j$: la velocidad con el índice bajado por la métrica de masas. Ej.: $p=m\dot x$.}{§9.2}
+\nota{L,\ H,\ V}{lagrangiano, hamiltoniano, potencial}{función}{$L$: energía cinética menos potencial, en función de posiciones y velocidades. $H=p_i\dot q^i-L$: la energía total en función de posiciones y momentos. $V$: energía potencial.}{§9.1--9.2}
+\nota{\theta=p_i\dd q^i}{forma de Liouville}{1-forma}{Forma canónica del espacio de fases $T^*Q$.}{§9.3}
+\nota{\omega=\dd q^i\wedge\dd p_i}{forma simpléctica}{2-forma}{Área orientada en el plano posición--momento. El flujo hamiltoniano la conserva.}{§9.3}
+\nota{X_H}{campo hamiltoniano}{vector (campo)}{Campo con $\iota_{X_H}\omega=\dd H$; da las ecuaciones de Hamilton $\dot q=\partial H/\partial p$, $\dot p=-\partial H/\partial q$.}{§9.3}
+\nota{\{f,h\}}{corchete de Poisson}{función}{$\partial_qf\,\partial_ph-\partial_pf\,\partial_qh$. La evolución de cualquier magnitud es $\dot f=\{f,H\}$.}{§9.3}
+\nota{\hbar}{hache barra}{número}{Constante de Planck reducida.}{§2.6, §9.3}
+\nota{c}{velocidad de la luz}{número}{Se toma $c=1$ (tiempo y longitud en las mismas unidades).}{§10.1}
+\nota{\eta_{\mu\nu}}{eta mu nu}{tensor $(0,2)$}{Métrica de Minkowski $\mathrm{diag}(-1,1,1,1)$: $\dd s^2=-\dd t^2+\dd x^2+\dd y^2+\dd z^2$. No es definida positiva: el intervalo de un rayo de luz es $0$.}{§10.1}
+\nota{x^\mu,\ u^\mu,\ p^\mu}{equis, u, pe super mu}{vector}{Posición en el espacio-tiempo $(t,\mathbf x)$, cuadrivelocidad $\dd x^\mu/\dd\tau$ y cuadrimomento $(E,\mathbf p)$.}{§10.1}
+\nota{x_\mu}{equis sub mu}{covector}{$\eta_{\mu\nu}x^\nu=(-t,\mathbf x)$: bajar el índice con $\eta$ cambia el signo de la componente temporal.}{§10.1}
+\nota{k_\mu}{ka sub mu}{covector}{Covector de onda $(-\omega,\mathbf k)$ de una onda $e^{ik_\mu x^\mu}$ ($\omega$ frecuencia, $\mathbf k$ vector de onda).}{§10.1, B.10.2}
+\nota{\Lambda^\mu_{\ \nu}}{lambda mu nu}{matriz de cambio}{Transformación de Lorentz entre dos observadores inerciales, $x'^\mu=\Lambda^\mu_{\ \nu}x^\nu$; conserva el intervalo: $\Lambda^\top\eta\Lambda=\eta$.}{§10.1}
+\nota{\boldsymbol\beta,\ \gamma}{beta, gamma de Lorentz}{vector; número}{Velocidad relativa entre observadores en unidades de $c$, $|\boldsymbol\beta|<1$; $\gamma=(1-\beta^2)^{-1/2}\ge1$, factor de dilatación temporal.}{§10.1}
+\nota{\tau}{tau, tiempo propio}{número}{Tiempo que marca un reloj que viaja con la partícula: $\dd\tau^2=-\dd s^2$.}{§10.1}
+\nota{\mathbf E,\ \mathbf B}{campo eléctrico, magnético}{vector de $\R^3$}{No son cuadrivectores: son seis componentes de $F_{\mu\nu}$.}{§10.2}
+\nota{A_\mu}{cuadripotencial}{covector}{$(-\phi,\mathbf A)$, con $\phi$ el potencial eléctrico y $\mathbf A$ el potencial vector; $F=\dd A$.}{§10.2}
+\nota{F_{\mu\nu}}{tensor de Faraday}{tensor $(0,2)$ antisimétrico}{$F_{0i}=-E_i$, $F_{ij}=\varepsilon_{ijk}B_k$: el campo electromagnético completo como 2-forma.}{§10.2}
+\nota{\star,\ J}{estrella de Hodge; cuadricorriente}{operador; vector}{$\star$ lleva $k$-formas en $(4-k)$-formas usando la métrica. $J=(\text{densidad de carga},\text{densidad de corriente})$.}{§10.2}
+\nota{T_{\mu\nu},\ \Lambda_c,\ M}{energía--momento, constante cosmológica, masa}{tensor $(0,2)$; números}{Fuente de la gravedad en las ecuaciones de Einstein; energía del vacío; masa que crea el campo de Schwarzschild.}{§10.3}
+\end{tablanot}
+
+\section*{Probabilidad, estadística y procesos estocásticos}
+\begin{tablanot}
+\nota{(\Omega,\mathcal F,\Prob)}{espacio de probabilidad}{terna}{Resultados posibles, sucesos (una $\sigma$-álgebra) y probabilidad.}{}
+\nota{\E,\ \E_\Q}{esperanza (bajo Q)}{número}{Media $\int X\,\dd\Prob$; $\E_\Q$ usa la probabilidad $\Q$.}{}
+\nota{\Var,\ \Cov}{varianza, covarianza}{número}{$\Var X=\E[(X-\E X)^2]$, $\Cov(X,Y)=\E[(X-\E X)(Y-\E Y)]$.}{}
+\nota{\E[X\mid\mathcal G]}{esperanza condicionada}{variable aleatoria}{Mejor predicción de $X$ usando sólo la información $\mathcal G$ (proyección ortogonal en $L^2$).}{§2.1}
+\notat{$N(\mu,\sigma^2)$,\\ $N(0,\Sigma)$}{normal}{ley}{Normal de media $\mu$ y varianza $\sigma^2$; normal multivariante centrada de covarianza $\Sigma$.}{}
+\nota{\Q\ll\Prob,\ \Q\sim\Prob}{absolutamente continua; equivalentes}{relación}{$\Q\ll\Prob$: todo suceso imposible para $\Prob$ lo es para $\Q$. Equivalentes: ambas relaciones a la vez (coinciden en lo que es imposible).}{§4.3--4.4}
+\nota{\dd\Q/\dd\Prob}{densidad de Radon--Nikodym}{variable aleatoria}{Factor $Z\ge0$ con $\E_\Q[X]=\E[ZX]$: cuánto reponderar cada escenario.}{§4.2}
+\nota{\mu,\ C_\mu}{medida gaussiana, covarianza}{medida; operador}{Ley gaussiana en un espacio de dimensión infinita (ej.: la ley del browniano) y su covarianza, que lleva covectores a vectores.}{§4.1}
+\nota{W_t}{browniano}{proceso}{Movimiento browniano estándar (ver vocabulario).}{}
+\nota{\dd W,\ \circ\,\dd W}{de uve doble, Stratonovich}{diferencial}{Integral de Itô (evalúa en el extremo izquierdo de cada paso) y de Stratonovich (en el punto medio). Ej.: $\int W\,\dd W=\frac12(W_T^2-T)$, $\int W\circ\dd W=\frac12W_T^2$.}{§12.1}
+\nota{\langle X^i,X^j\rangle_t}{covariación cuadrática}{proceso}{Límite de $\sum\Delta X^i\Delta X^j$: la varianza acumulada; $\langle W\rangle_t=t$. Se escribe $\dd\langle X^i,X^j\rangle=a^{ij}\dd t$.}{§12.1}
+\nota{b^i,\ \sigma^i_{\ k}}{deriva, coeficiente de difusión}{vector; matriz}{En $\dd X^i=b^i\dd t+\sigma^i_{\ k}\dd W^k$: tendencia media y respuesta a cada ruido $W^k$.}{§3.4, §12.3}
+\nota{a^{ij}}{a super i jota, matriz de difusión}{tensor $(2,0)$}{$\sigma^i_{\ k}\sigma^j_{\ k}$: covarianza instantánea. Se transforma como una métrica \emph{inversa}; su inversa $a_{ij}$ es la métrica de la difusión.}{§12.3}
+\nota{V_0,\ V_k}{campos de la EDE}{vector (campo)}{En $\dd X=V_0\dd t+V_k\circ\dd W^k$: deriva y direcciones de ruido como campos vectoriales.}{§12.1}
+\nota{\mathcal L}{generador de la difusión}{operador}{$\mathcal Lf=b^i\partial_if+\frac12a^{ij}\partial_{ij}f$: tasa de cambio esperada, $\E f(X_t)\approx f(x)+t\mathcal Lf(x)$.}{§3.4, §12.3}
+\nota{p_t(x,y)}{densidad de transición}{función}{Densidad de $X_t$ en $y$ si $X_0=x$ (núcleo del calor para el browniano).}{§12.4}
+\nota{I(\varphi)}{función de tasa}{número}{Coste de que el proceso siga aproximadamente la trayectoria $\varphi$: probabilidad $\approx e^{-I(\varphi)/\varepsilon}$ con ruido de tamaño $\sqrt\varepsilon$.}{§12.4}
+\nota{P(x)}{proyector tangente}{matriz}{Proyección ortogonal de $\R^N$ sobre el plano tangente $T_xM$; en la esfera, $I-xx^\top$.}{§12.2}
+\nota{p_\theta,\ \Theta}{modelo, espacio de parámetros}{función; variedad}{Familia de densidades indexada por $\theta\in\Theta$. Ej.: $N(\mu,\sigma^2)$ con $\theta=(\mu,\sigma)$.}{§11.1}
+\nota{s_i=\partial_i\log p_\theta}{score}{covector (aleatorio)}{Sensibilidad de la log-verosimilitud a cada parámetro; tiene media cero.}{§11.1}
+\nota{g_{ij}(\theta)}{información de Fisher}{tensor $(0,2)$}{$\E[s_is_j]$: cuánto informan los datos sobre $\theta$; métrica de la variedad estadística. Normal: $\mathrm{diag}(1/\sigma^2,2/\sigma^2)$.}{§11.1}
+\nota{\KL(p\|q)}{divergencia de Kullback--Leibler}{número}{$\int p\log(p/q)\ge0$: pérdida de información al usar $q$ en vez de $p$; no es simétrica. Coincide con la entropía relativa $H(\Q\mid\Prob)$.}{§4.4, §11.1}
+\nota{d_F}{distancia de Fisher--Rao}{número}{Distancia geodésica de la métrica de Fisher entre dos distribuciones.}{§11.2}
+\nota{\theta^i,\ \eta_i,\ \psi,\ T_i}{familia exponencial}{vector; covector; función; variable}{$p_\theta=e^{\theta^iT_i-\psi(\theta)}h$: parámetros naturales $\theta$, estadísticos suficientes $T_i$, log-partición $\psi$ y parámetros de expectación $\eta_i=\E T_i=\partial_i\psi$.}{§11.4}
+\nota{\nabla^{(e)},\ \nabla^{(m)}}{conexiones e y m}{conexión}{Dos formas de trazar «líneas rectas» entre distribuciones: rectas en $\theta$ (mezclas logarítmicas, familias exponenciales) o en $\eta$ (mezclas $(1-t)p+tq$).}{§11.4}
+\nota{\ell(\theta),\ \hat\theta}{log-verosimilitud, estimador}{función; vector}{$\ell=\frac1n\sum\log p_\theta(x_k)$; $\hat\theta$ estima $\theta$ (por defecto, el maximizador de $\ell$).}{§11.3, §11.6}
+\end{tablanot}
+
+\section*{Finanzas}
+\begin{tablanot}
+\nota{S_t,\ F_t}{precio, forward}{número}{Precio de contado de un activo; precio a plazo.}{§13.3--13.4}
+\nota{K,\ T,\ r}{strike, vencimiento, tipo}{número}{Precio de ejercicio de una opción, fecha de vencimiento, tipo de interés libre de riesgo.}{§3.4, §13.3}
+\nota{\Phi,\ C(K,T)}{pago, precio de la call}{función; número}{Pago del derivado al vencimiento; precio de la opción de compra $\Phi=(S_T-K)^+$.}{§3.4, §13.3}
+\nota{w^i}{uve doble super i}{vector}{Cantidad invertida en el activo $i$ (cartera).}{§13.1}
+\nota{\mu_i}{mu sub i}{covector}{Rentabilidad esperada por unidad invertida: $\mu_iw^i$ es la rentabilidad esperada de la cartera.}{§13.1}
+\nota{\Sigma_{ij},\ \Sigma^{ij}}{sigma sub, super i jota}{tensor $(0,2)$; $(2,0)$}{Covarianza de las rentabilidades ($\Sigma_{ij}w^iw^j$ es la varianza de la cartera) y su inversa.}{§13.1}
+\nota{\gamma}{aversión al riesgo}{número}{Cuánto penaliza el inversor la varianza (o el riesgo).}{§4.4, §13.1}
+\nota{\rho(X),\ \alpha(\Q)}{medida de riesgo, penalización}{número}{Capital necesario para que la posición $X$ sea aceptable; coste asignado al escenario $\Q$ en su representación dual.}{§4.4}
+\nota{\mathrm{VaR}_\alpha,\ \mathrm{CVaR}_\alpha}{valor en riesgo (condicional)}{número}{Pérdida que sólo se supera con probabilidad $\alpha$; media de las pérdidas en ese peor $\alpha$ de los casos.}{§4.4, B.4.2}
+\nota{\mathcal K}{cono de pagos}{conjunto}{Pagos que se pueden conseguir operando con coste inicial cero.}{§4.3}
+\nota{\Q}{medida riesgo-neutral}{medida}{Probabilidad equivalente a la real bajo la que los precios descontados son martingalas: el precio es el valor esperado descontado.}{§4.3}
+\nota{N_t,\ B_t}{numerario, cuenta bancaria}{proceso}{Activo en cuyas unidades se miden los precios; $B_t=e^{rt}$.}{§13.1}
+\nota{\sigma(S)}{volatilidad local}{función}{Volatilidad que depende del precio: $\dd S/S=\sigma(S)\dd W$.}{§13.3}
+\nota{\sigma_{BS},\ \sigma_N}{implícita de Black--Scholes, de Bachelier}{número}{Volatilidad constante que, puesta en el modelo lognormal (o normal), reproduce el precio observado de la opción.}{§13.3--13.4}
+\nota{\alpha_0,\ \nu,\ \beta,\ \rho}{parámetros SABR}{número}{Volatilidad inicial, volatilidad de la volatilidad, exponente CEV y correlación entre precio y volatilidad.}{§13.4}
+\nota{\zeta}{zeta}{número}{$\nu(K-F_0)/\alpha_0$: distancia al dinero medida en unidades de la volatilidad.}{§13.4}
+\nota{m}{factor de descuento estocástico}{variable aleatoria}{Variable con precio $=\E[m\cdot\text{pago}]$ para todo activo.}{B.13.1}
+\end{tablanot}
+
+\section*{Homonimias: un símbolo, varios significados}
+
+El contexto siempre deja claro el significado, pero conviene tenerlo presente:
+
+\begin{tablasimple}
+$\alpha$ & Covector (cap.~5); multiíndice de derivación (§3.1); nivel del CVaR (§4.4); penalización $\alpha(\Q)$ (§4.4); volatilidad SABR $\alpha_t$ (§13.4). & \\
+$\gamma$ & Curva (cap.~7); factor de Lorentz (§10.1); aversión al riesgo (§4.4, §13.1); gaussiana estándar en $\R$ (§2.2). & \\
+$\sigma$ & Volatilidad; coeficiente de difusión $\sigma^i_{\ k}$; desviación típica; topologías $\sigma(X,X^*)$. & \\
+$\rho$ & Medida de riesgo; correlación SABR; conjunto resolvente $\rho(A)$; densidad. & \\
+$\eta$ & Métrica de Minkowski; parámetros de expectación; tamaño de paso de un gradiente. & \\
+$\theta$ & Parámetro estadístico; colatitud en $S^2$; velocidad de reversión del OU; forma de Liouville; fase (B.2.3). & \\
+$\omega$ & Forma simpléctica; frecuencia; resultado $\omega\in\Omega$ o trayectoria. & \\
+$H$ & Espacio de Hilbert; de Cameron--Martin; hamiltoniano; función de Heaviside; entropía relativa $H(\Q|\Prob)$. El semiplano es $\mathbb H$. & \\
+$K$ & Compacto; operador integral; curvatura de Gauss; strike. & \\
+$P$ & Proyección; semigrupo $P_t$; proyector tangente $P(x)$; matriz de congruencia. La probabilidad es $\Prob$ y el cono SPD, $\mathcal P_n$. & \\
+$\Lambda$ & Transformación de Lorentz; formas $\Lambda^k$. La constante cosmológica es $\Lambda_c$. & \\
+$\delta$ & Delta de Kronecker; delta de Dirac. & \\
+$\wedge$ & Producto exterior; mínimo $s\wedge t$. & \\
+$*$ & Dual $X^*$; adjunto $T^*$; conjugada $f^*$; pull-back $F^*$; convolución $f*g$. La dualidad de Hodge es $\star$. & \\
+\end{tablasimple}
+
+\section*{Abreviaturas}
+\begin{tablasimple}
+c.s. & Casi seguramente: con probabilidad 1 (o salvo un conjunto de medida cero). & \\
+s.c.i. & Semicontinua inferiormente: $f(x)\le\liminf f(x_n)$ si $x_n\to x$ (la función sólo puede «saltar hacia abajo» en el límite). & §1.4\\
+i.i.d. & Independientes e idénticamente distribuidas. & \\
+EDO, EDP, EDE & Ecuación diferencial ordinaria, en derivadas parciales, estocástica. & \\
+EMV & Estimador de máxima verosimilitud. & §11.3\\
+PCA & Análisis de componentes principales. & §2.5\\
+SPD & Simétrica definida positiva. & §13.2\\
+KL & Kullback--Leibler (divergencia) o Karhunen--Loève (desarrollo), según el contexto. & §2.5, §11.1\\
+VaR, CVaR & Value at Risk; Conditional VaR (o Expected Shortfall). & §4.4\\
+BBF & Berestycki--Busca--Florent. & §13.3\\
+CEV & Constant Elasticity of Variance: $\sigma(S)\propto S^{\beta-1}$. & §13.3\\
+SABR & Stochastic Alpha Beta Rho (modelo de volatilidad estocástica). & §13.4\\
+OU & Proceso de Ornstein--Uhlenbeck (reversión a la media). & B.2.2\\
+HMC & Monte Carlo hamiltoniano. & §9.4\\
+\end{tablasimple}

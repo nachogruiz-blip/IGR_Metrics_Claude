@@ -22,6 +22,15 @@ $\norm{\cdot}$. Si es completo para la métrica $d(x,y)=\norm{x-y}$ se llama \em
 Un normado es de Banach si y sólo si toda serie absolutamente convergente converge.
 \end{proposicion}
 
+\begin{explicacion}
+\textbf{Qué dice.} Para saber si un espacio normado es completo basta mirar las series: si
+$\sum\norm{x_n}<\infty$ implica que $\sum x_n$ converge, no hay «agujeros». Es la versión vectorial del
+criterio que se usa en $\R$ para probar que una serie absolutamente convergente converge.
+\textbf{Para qué sirve.} Es la forma práctica de comprobar la completitud: así se prueba, por ejemplo, que
+$L^p$ es de Banach (teorema de Riesz--Fischer), sumando una subsucesión de Cauchy con
+$\norm{f_{n_{k+1}}-f_{n_k}}\le2^{-k}$.
+\end{explicacion}
+
 En dimensión finita todas las normas son equivalentes y la bola cerrada unidad es compacta. El
 \emph{teorema de Riesz} afirma lo recíproco: la bola unidad de $X$ es compacta si y sólo si $\dim X<\infty$.
 Esta pérdida de compacidad es la dificultad central del análisis funcional y motiva las topologías
@@ -52,6 +61,20 @@ $F:X\to\R$ lineal que extiende a $f$ con $F\le p$ en $X$. En particular todo fun
 subespacio se extiende al total con la misma norma, y $X^*$ separa puntos.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Si sabes «medir» linealmente los vectores de un subespacio $Y$ sin pasarte de una cota
+$p$, puedes extender esa medida a todo el espacio respetando la misma cota. Con $p=\norm f\,\norm{\cdot}$:
+todo funcional continuo en $Y$ se extiende sin aumentar su norma.
+\textbf{Por qué importa.} En dimensión infinita no hay bases cómodas, y podría ocurrir que $X^*$ fuera
+muy pequeño. Hahn--Banach garantiza que hay «suficientes covectores»: dados $x\neq0$ existe $\alpha\in X^*$
+con $\alpha(x)=\norm x$ y $\norm\alpha=1$. Sin este teorema no tendrían sentido ni la topología débil,
+ni la dualidad, ni la idea de «precio» como funcional lineal (§\ref{sec:ftap}).
+\textbf{Ejemplo.} En $\R^2$, el funcional $f(t,0)=t$ en el eje $x$ admite infinitas extensiones
+$f(t,s)=t+cs$; la condición $f\le\norm\cdot_2$ fuerza $c=0$ (extensión única), pero con
+$\norm\cdot_1$ vale cualquier $|c|\le1$, porque $t+cs\le|t|+|s|$. La extensión existe siempre, pero puede no
+ser única: es única cuando la bola dual es estrictamente convexa, como en un Hilbert.
+\end{explicacion}
+
 \begin{teorema}[Hahn--Banach, forma geométrica]\label{teo:hbgeo}
 Sean $A,B\subset X$ convexos, disjuntos, no vacíos, con $A$ abierto. Existe $\alpha\in X^*$ y
 $c\in\R$ con $\alpha(a)<c\le\alpha(b)$ para todo $a\in A,b\in B$. Si $A$ es compacto y $B$ cerrado la
@@ -63,9 +86,30 @@ Para $x_0\in B-A$ se aplica la forma analítica al funcional de Minkowski
 $p(x)=\inf\{t>0:x\in t(A-B+x_0)\}$, que es sublineal porque el conjunto es convexo y abierto.
 \end{proof}
 
+\begin{explicacion}
+\textbf{Qué dice.} Dos conjuntos convexos que no se tocan se pueden separar por un hiperplano: hay un
+covector $\alpha$ y un nivel $c$ tales que uno queda en $\{\alpha<c\}$ y el otro en $\{\alpha\ge c\}$.
+Geométricamente: entre dos «manchas» convexas disjuntas siempre cabe una «pared» plana.
+\textbf{El papel de las hipótesis.} Sin convexidad es falso (una media luna rodeando un punto). Sin que
+uno sea abierto (o compacto) la separación puede no ser estricta: el semiplano abierto $\{y>0\}$ y el eje
+$\{y=0\}$ sólo se separan con desigualdad no estricta.
+\textbf{Para qué sirve.} Es el motor de toda la dualidad: Fenchel--Moreau (teor.~\ref{teo:fm}), el
+teorema fundamental de valoración (teor.~\ref{teo:ftap}), las condiciones de Karush--Kuhn--Tucker y el
+lema de Farkas son separaciones de convexos.
+\end{explicacion}
+
 \begin{teorema}[Baire]
 Un espacio métrico completo no es unión numerable de cerrados de interior vacío.
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} Un espacio completo es «gordo»: no se puede obtener como unión numerable de conjuntos
+«flacos» (cerrados sin interior). Si $X=\bigcup_nF_n$ con $F_n$ cerrados, alguno contiene una bola.
+\textbf{Por qué importa.} Es la herramienta que convierte una información \emph{puntual} (para cada $x$
+pasa algo) en una información \emph{uniforme} (pasa en toda una bola): de ahí salen Banach--Steinhaus,
+la aplicación abierta y el grafo cerrado. También explica que las funciones continuas «típicas» no son
+derivables en ningún punto, igual que las trayectorias brownianas.
+\end{explicacion}
 
 De Baire se deducen:
 
@@ -74,14 +118,39 @@ Si $\{T_i\}\subset\mathcal L(X,Y)$, $X$ Banach, y $\sup_i\norm{T_ix}<\infty$ par
 $\sup_i\norm{T_i}<\infty$.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Si una familia de operadores está acotada en cada vector por separado, está acotada
+uniformemente en norma. «Acotación puntual implica acotación uniforme», algo falso para funciones
+arbitrarias pero cierto para operadores lineales en un espacio completo.
+\textbf{Idea de la prueba.} $F_n=\{x:\sup_i\norm{T_ix}\le n\}$ son cerrados y cubren $X$; por Baire uno
+contiene una bola, y por linealidad la cota en esa bola se traslada a la bola unidad.
+\textbf{Consecuencia.} Si $T_nx\to Tx$ para todo $x$, el límite $T$ es automáticamente continuo.
+\end{explicacion}
+
 \begin{teorema}[aplicación abierta e inversa acotada]
 Un operador acotado y sobreyectivo entre espacios de Banach es abierto. Si además es biyectivo, su
 inversa es acotada.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Si un operador continuo entre espacios de Banach es sobreyectivo, la imagen de un
+abierto es abierta; si además es biyectivo, su inversa es continua «gratis». En términos de ecuaciones:
+si $Tx=y$ tiene solución única para todo $y$, la solución depende de forma continua de los datos
+($\norm x\le C\norm y$): el problema está \emph{bien planteado} en el sentido de Hadamard.
+\textbf{Hipótesis clave.} La completitud de ambos espacios; sin ella hay biyecciones continuas con
+inversa discontinua (la identidad de $(C[0,1],\norm\cdot_\infty)$ en $(C[0,1],\norm\cdot_1)$).
+\end{explicacion}
+
 \begin{teorema}[grafo cerrado]
 Un operador lineal $T:X\to Y$ entre Banach es acotado si y sólo si su grafo es cerrado en $X\times Y$.
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} Para probar que un operador lineal entre Banach es continuo basta comprobar algo más
+débil: si $x_n\to x$ \emph{y} $Tx_n\to y$, entonces $y=Tx$. No hace falta probar que $Tx_n$ converge.
+\textbf{Ejemplo.} La derivada $f\mapsto f'$ de $C^1[0,1]$ (con norma del supremo) en $C[0,1]$ tiene grafo
+cerrado pero no es continua: el dominio no es completo con esa norma. Con la norma $C^1$ sí lo es.
+\end{explicacion}
 
 \begin{observacion}
 Banach--Steinhaus explica por qué existen funciones continuas cuya serie de Fourier diverge en un
@@ -101,6 +170,16 @@ $x_n\rightharpoonup x$ si y sólo si $\alpha(x_n)\to\alpha(x)$ para todo $\alpha
 La bola unidad cerrada de $X^*$ es compacta en la topología débil-$*$. Si $X$ es separable, es además
 secuencialmente compacta.
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} En dimensión infinita la bola unidad nunca es compacta en norma (teorema de Riesz),
+pero la del \emph{dual} sí lo es si debilitamos la topología a la convergencia puntual sobre $X$. Toda
+sucesión acotada de covectores (en un $X$ separable) tiene una subsucesión que converge «evaluada en
+cada vector».
+\textbf{Para qué sirve.} Para recuperar compacidad y así poder extraer límites: existencia de mínimos
+(teor.~\ref{teo:directo}), soluciones débiles de EDP, medidas límite en probabilidad (las medidas son
+covectores de $C(K)$, y Alaoglu da el teorema de Prokhorov en compactos).
+\end{explicacion}
 
 \begin{definicion}
 $X$ es \emph{reflexivo} si la inyección canónica $J:X\to X^{**}$, $J(x)(\alpha)=\alpha(x)$, es
@@ -125,6 +204,16 @@ convergente; un convexo s.c.i. fuerte es s.c.i. débil (sus subniveles son conve
 débilmente cerrados por Hahn--Banach).
 \end{proof}
 
+\begin{explicacion}
+\textbf{Qué dice.} Es el teorema de Weierstrass («una función continua en un compacto alcanza su mínimo»)
+adaptado a dimensión infinita: la compacidad la proporciona la reflexividad (en topología débil), la
+coercividad impide que las sucesiones minimizantes se escapen al infinito, y la convexidad hace que la
+semicontinuidad fuerte implique la débil.
+\textbf{Ejemplo.} La energía de Dirichlet $J(u)=\int\frac12|\nabla u|^2-fu$ en $H^1_0$ tiene mínimo: es la
+solución débil de $-\Delta u=f$. Una cartera óptima con utilidad cóncava en un espacio de pagos reflexivo
+existe por el mismo argumento.
+\end{explicacion}
+
 \section{Dualidad convexa}\label{sec:fenchel}
 
 \begin{definicion}
@@ -136,6 +225,18 @@ $f^*(\alpha)=\sup_{x\in X}\{\alpha(x)-f(x)\}$, definida en $X^*$.
 Si $f$ es propia, convexa y s.c.i., entonces $f^{**}=f$, es decir
 $f(x)=\sup_{\alpha\in X^*}\{\alpha(x)-f^*(\alpha)\}$.
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} Una función convexa (y cerrada) se puede reconstruir como el supremo de todas las
+funciones afines que quedan por debajo de ella: $f(x)=\sup_\alpha\{\alpha(x)-f^*(\alpha)\}$. Cada covector
+$\alpha$ es una «pendiente» y $f^*(\alpha)$ dice cuánto hay que bajar la recta de pendiente $\alpha$ para que
+toque el grafo de $f$ por debajo.
+\textbf{Intuición.} Conocer $f$ es lo mismo que conocer $f^*$: describes una figura convexa por sus
+rectas tangentes en vez de por sus puntos. La transformada de Legendre de la mecánica
+(cap.~\ref{cap:mecanica}) y de la termodinámica es exactamente esto.
+\textbf{Hipótesis.} Sin convexidad sólo se recupera la envolvente convexa ($f^{**}\le f$); sin
+semicontinuidad, su clausura.
+\end{explicacion}
 
 Es Hahn--Banach geométrico aplicado al epígrafo: un convexo cerrado es la intersección de los
 semiespacios que lo contienen. En el cap.~\ref{cap:probfun} se usa para representar medidas de

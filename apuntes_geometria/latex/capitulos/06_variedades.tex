@@ -17,6 +17,16 @@ Si $F:\R^{N}\to\R^{k}$ es suave y $\dd F_x$ es sobreyectiva en todo $x\in F^{-1}
 $F^{-1}(c)$ es una subvariedad de dimensión $N-k$. Ejemplo: $S^{n-1}=F^{-1}(1)$ con $F(x)=|x|^2$.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Si describes un conjunto por $k$ ecuaciones $F(x)=c$ en $\R^N$ y las ecuaciones son
+«independientes» en cada punto (su jacobiano tiene rango máximo $k$), el conjunto es una variedad lisa de
+dimensión $N-k$: cada ecuación independiente quita una dimensión.
+\textbf{Cuando falla.} El cono $x^2+y^2-z^2=0$ tiene $\dd F=0$ en el origen, y allí no es una variedad (dos
+hojas se tocan en un vértice).
+\textbf{Ejemplos.} La esfera, $SO(n)=\{A^\top A=I\}$ (dimensión $n(n-1)/2$), el simplex de pesos de una
+cartera $\{\sum w^i=1\}$, o la superficie de volatilidad que satisface una condición de calibración.
+\end{explicacion}
+
 \section{Espacio tangente}
 
 Hay tres definiciones equivalentes de $T_pM$:
@@ -41,6 +51,16 @@ X'^j=\frac{\partial x'^j}{\partial x^i}X^i,\qquad
 Es la proposición~\ref{prop:covcontra} con $A^i_{\ j}=\partial x^i/\partial x'^j$ (la jacobiana del
 cambio inverso), punto a punto.
 \end{proposicion}
+
+\begin{explicacion}
+\textbf{Qué dice.} En una variedad la «matriz de cambio de base» varía de punto a punto: es la jacobiana
+del cambio de coordenadas. Por lo demás, las reglas son las del cap.~\ref{cap:multilineal}: las
+componentes de un vector se transforman con $\partial x'/\partial x$ y las de una forma con
+$\partial x/\partial x'$.
+\textbf{Truco para no equivocarse.} Los índices deben cuadrar «como fracciones»:
+$X'^j=\frac{\partial x'^j}{\partial x^i}X^i$ tiene el índice libre $j$ arriba en ambos lados y el índice
+sumado $i$ arriba y abajo. Si un índice no cuadra, la fórmula está mal.
+\end{explicacion}
 
 \section{Fibrados tangente y cotangente; campos y formas}
 
@@ -91,6 +111,18 @@ Si $M$ es una variedad orientada compacta con borde, de dimensión $n$, y $\omeg
 \int_M\dd\omega=\int_{\partial M}\omega .
 \]
 \end{teorema}
+
+\begin{explicacion}
+\textbf{Qué dice.} Integrar una «derivada» en una región es lo mismo que integrar la función original en
+el borde. Con una sola fórmula reúne el teorema fundamental del cálculo ($\int_a^bf'=f(b)-f(a)$), el de
+Green, el de Stokes clásico y el de la divergencia de Gauss.
+\textbf{Intuición.} Divide la región en cubitos; en cada uno, $\int\dd\omega$ es el flujo de $\omega$ por sus
+caras. Las caras interiores se cancelan dos a dos (con orientaciones opuestas) y sólo sobrevive el borde
+exterior.
+\textbf{Consecuencia.} Si $\omega=\dd\eta$ es exacta, su integral sobre una curva cerrada es cero
+(trabajo de una fuerza conservativa). Que haya formas cerradas no exactas mide los «agujeros» de la
+variedad.
+\end{explicacion}
 
 En $\R^3$ reúne el teorema fundamental del cálculo, Green, Stokes clásico y Gauss. La cohomología de de
 Rham $H^k=\ker\dd/\mathrm{im}\,\dd$ mide los «agujeros» de $M$: en $\R^2\setminus\{0\}$ la forma

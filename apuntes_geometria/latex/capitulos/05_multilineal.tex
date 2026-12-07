@@ -44,6 +44,18 @@ $\alpha'_j=\alpha(e'_j)=\alpha(A^i_{\ j}e_i)=A^i_{\ j}\alpha_i$. La base dual se
 $\varepsilon'^j(e'_k)=\delta^j_k$.
 \end{proof}
 
+\begin{explicacion}
+\textbf{Qué dice.} Cuando cambias de base con la matriz $A$, las \emph{componentes de un vector} cambian
+con la inversa $A^{-1}$ y las \emph{de un covector} con la propia $A$. Las dos reglas son opuestas
+justo para que la cantidad física $\alpha_iv^i$ (un número, sin base) no cambie.
+\textbf{Una regla mnemotécnica.} Si la base «se encoge» (pasas de metros a centímetros), los vectores
+necesitan componentes más grandes para seguir siendo la misma flecha (contra-varían), y los covectores,
+que miden «cuánto cambia algo por unidad de longitud», dan números más pequeños (co-varían).
+\textbf{Cómo usarla.} Ante cualquier magnitud, pregúntate: ¿es algo que se \emph{desplaza} o se
+\emph{posee} (vector: velocidad, posición, unidades de activo), o algo que \emph{mide} o \emph{evalúa}
+(covector: gradiente, precio, rentabilidad por unidad)? El índice arriba o abajo se deduce de ahí.
+\end{explicacion}
+
 Los nombres vienen de comparar con la base: los covectores \emph{co-varían} con ella (misma matriz $A$),
 los vectores \emph{contra-varían} (matriz inversa). La contracción es invariante:
 \begin{equation}\label{eq:contraccion}
@@ -146,6 +158,14 @@ $\Lambda^nV^*$ tiene dimensión 1 y $\varepsilon'^1\wedge\dots\wedge\varepsilon'
 La \emph{forma de volumen} de una métrica, $\mathrm{vol}_g=\sqrt{\det g}\,\varepsilon^1\wedge\dots\wedge\varepsilon^n$,
 no depende de la base (orientada), porque $\sqrt{\det g'}=|\det A|\sqrt{\det g}$.
 \end{proposicion}
+
+\begin{explicacion}
+\textbf{Qué dice.} Hay, salvo un factor, una única forma de medir volúmenes orientados de $n$ vectores en
+dimensión $n$: el determinante. Al cambiar de base se multiplica por $\det A^{-1}$; la métrica corrige
+este factor con $\sqrt{\det g}$, y el resultado ya no depende de la base.
+\textbf{Ejemplo.} En polares, $\dd x\wedge\dd y=r\,\dd r\wedge\dd\theta$: el factor $r$ es $\sqrt{\det g}$ para
+$g=\mathrm{diag}(1,r^2)$. Es el jacobiano del cambio de variables en las integrales dobles.
+\end{explicacion}
 
 Las magnitudes que se transforman con una potencia de $\det A$ se llaman \emph{densidades tensoriales};
 la densidad de probabilidad de un vector aleatorio es una de ellas (fórmula del cambio de variable), lo

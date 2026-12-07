@@ -16,6 +16,14 @@ vectores, como una métrica inversa $g^{ij}$.
 Si $\mu$ es gaussiana en $B$, existe $\varepsilon>0$ con $\int e^{\varepsilon\norm x^2}\mu(\dd x)<\infty$.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} La norma de un vector gaussiano en dimensión infinita tiene colas tan finas como las de
+una normal unidimensional: $\Prob(\norm X>r)\le Ce^{-\varepsilon r^2}$. En particular tiene momentos de todos
+los órdenes.
+\textbf{Ejemplo.} $\sup_{t\le1}|W_t|$ tiene colas gaussianas (lo confirma el principio de reflexión), a pesar
+de que el supremo de un proceso es un objeto muy no lineal.
+\end{explicacion}
+
 \section{El espacio de Cameron--Martin}\label{sec:cm}
 
 \begin{definicion}\label{def:cm}
@@ -46,6 +54,22 @@ $h_k/\sqrt{\lambda_k}$ con $h_k=\ip h{e_k}_{L^2}$. Un producto infinito de gauss
 equivalente al original si y sólo si $\sum_kh_k^2/\lambda_k<\infty$ (Kakutani), y esa suma es
 $\norm h_H^2$.
 \end{proof}
+
+\begin{explicacion}
+\textbf{Qué dice.} Si a todas las trayectorias brownianas les sumas la misma función determinista $h$,
+obtienes una ley «compatible» con la original (mismos sucesos de probabilidad cero) sólo si $h$ tiene
+energía finita, $\int\dot h^2<\infty$. Y en ese caso sabes exactamente cómo reponderar: la densidad es una
+exponencial de la integral estocástica de $\dot h$.
+\textbf{Intuición.} En dimensión 1, desplazar $N(0,1)$ en $a$ da una densidad relativa $e^{ax-a^2/2}$. En
+dimensión infinita haces lo mismo con cada coordenada de Karhunen--Loève; el producto infinito sólo
+converge si los desplazamientos son pequeños comparados con las desviaciones típicas, lo que es la
+condición $h\in H$.
+\textbf{Por qué una trayectoria browniana no sirve como $h$.} Tiene energía infinita: trasladar por ella
+cambiaría la variación cuadrática, que se puede medir sin error. Por eso dos procesos con distinta
+volatilidad tienen leyes singulares, mientras que cambiar la deriva sí es un cambio de medida.
+\textbf{Para qué sirve.} Pasar de la medida histórica a la riesgo-neutral, muestreo por importancia en
+Monte Carlo y, vía el gradiente en $H$, todo el cálculo de Malliavin.
+\end{explicacion}
 
 \begin{clave}[Girsanov como cambio de coordenadas]
 Cambiar la deriva de un proceso (de la medida histórica $\Prob$ a la riesgo-neutral $\Q$) es trasladar
@@ -78,6 +102,17 @@ que puede tomarse $\ge0$ porque $\mathcal K$ contiene $-L^\infty_+$. Un argument
 pega los $z_f$ en un $z>0$ c.s.; $\dd\Q=z\,\dd\Prob/\E[z]$.
 \end{proof}
 
+\begin{explicacion}
+\textbf{Qué dice.} Si no se puede ganar dinero sin riesgo (ni siquiera de forma aproximada), entonces
+existe una probabilidad $\Q$, equivalente a la real, bajo la cual todo precio descontado es su valor
+esperado. Recíprocamente, si existe $\Q$ no hay arbitraje (esta dirección es fácil).
+\textbf{Intuición geométrica.} Los pagos alcanzables con coste cero forman un cono convexo; los pagos
+«gratis» (no negativos y no nulos) forman otro. No arbitraje = los conos sólo se tocan en $0$, y
+Hahn--Banach da un hiperplano que los separa. El covector normal a ese hiperplano, normalizado, es $\Q$.
+\textbf{Ejemplo.} Ver el modelo de un periodo de la solución B.4.3: con tres estados y dos activos hay un
+segmento entero de medidas $\Q$.
+\end{explicacion}
+
 \begin{clave}
 Una medida de valoración es un \emph{covector} estrictamente positivo que anula las ganancias de
 trading: el precio es una forma lineal sobre pagos. La no unicidad de $\Q$ (mercados incompletos) es la
@@ -101,6 +136,17 @@ Si $\rho$ es convexa y tiene la propiedad de Fatou, entonces
 Si es coherente, $\alpha$ toma sólo los valores $0$ e $\infty$: $\rho(X)=\sup_{\Q\in\mathcal Q}\E_\Q[-X]$.
 \end{teorema}
 
+\begin{explicacion}
+\textbf{Qué dice.} Toda medida de riesgo convexa razonable es un «peor caso penalizado»: se imaginan
+escenarios probabilísticos $\Q$ alternativos, se calcula la pérdida esperada en cada uno, se resta una
+penalización $\alpha(\Q)$ por lo inverosímil que sea el escenario, y se toma el peor. Si la medida es
+coherente, los escenarios están permitidos o prohibidos, sin término medio.
+\textbf{Intuición.} Es Fenchel--Moreau en el espacio de pagos: $\rho$ convexa $=$ supremo de funciones
+lineales (esperanzas bajo $\Q$) menos constantes ($\alpha$).
+\textbf{Para qué sirve.} Interpretar una medida de riesgo (qué escenarios teme) y calcularla por
+optimización sobre $\Q$, como en las pruebas de estrés regulatorias.
+\end{explicacion}
+
 Es Fenchel--Moreau (teor.~\ref{teo:fm}) en la dualidad $(L^\infty,L^1)$: los escenarios $\Q$ son
 covectores y $\alpha$ es la conjugada. Ejemplos: el CVaR (coherente, con
 $\mathcal Q=\{\Q:\dd\Q/\dd\Prob\le1/\alpha\}$) y la medida entrópica.
@@ -116,6 +162,15 @@ $X\sim N(m,s^2)$, $\rho_\gamma(X)=-m+\gamma s^2/2$: media--varianza.
 Para $\Q\ll\Prob$ con densidad $q$, $\E_\Q[-X]-\frac1\gamma H(\Q|\Prob)-\rho_\gamma(X)=-\frac1\gamma H(\Q|\Q^*)\le0$,
 con igualdad sólo si $\Q=\Q^*$.
 \end{proof}
+
+\begin{explicacion}
+\textbf{Qué dice.} La medida de riesgo exponencial considera todos los escenarios $\Q$ pero penaliza cada
+uno por su entropía relativa respecto a $\Prob$ (cuánta «información» hace falta para creérselo),
+dividida por la aversión al riesgo $\gamma$. El escenario más temido sobrepondera los resultados malos con
+peso $e^{-\gamma X}$.
+\textbf{Casos límite.} $\gamma\to0$: $\rho\to-\E X$ (neutral al riesgo). $\gamma\to\infty$: $\rho\to-\operatorname{ess\,inf}X$
+(el peor caso absoluto). Con $X$ normal se recupera media--varianza.
+\end{explicacion}
 
 \begin{codigo}
 \py{geodif.functional.entropic\_risk}, \py{entropic\_dual}, \py{entropic\_optimal\_measure}: el test
