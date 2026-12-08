@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper,openany]{book}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,patterns,decorations.pathmorphing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.16}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=2pt,topsep=4pt}
+\decimalpoint
+
+\definecolor{azul}{HTML}{1f4e79}
+\definecolor{rojo}{HTML}{c0504d}
+\definecolor{verde}{HTML}{4f9a5b}
+\definecolor{ambar}{HTML}{b7791f}
+\definecolor{fondo}{HTML}{f4f6f9}
+
+% Recuadros
+\newtcolorbox{clave}[1][Idea clave]{colback=azul!5,colframe=azul,fonttitle=\bfseries,title={#1},breakable}
+\newtcolorbox{peligro}[1][Peligro]{colback=rojo!5,colframe=rojo,fonttitle=\bfseries,title={#1},breakable}
+\newtcolorbox{truco}[1][Truco]{colback=verde!5,colframe=verde,fonttitle=\bfseries,title={#1},breakable}
+\newtcolorbox{legal}[1][Qué dice la ley]{colback=ambar!6,colframe=ambar,fonttitle=\bfseries,title={#1},breakable}
+\newtcolorbox{pasos}[1]{colback=fondo,colframe=black!45,fonttitle=\bfseries,title={Paso a paso: #1},breakable}
+\newtcolorbox{codigo}{colback=white,colframe=black!25,fonttitle=\bfseries\small,title=Calculadora,
+  fontupper=\small,breakable}
+\newcommand{\py}[1]{\texttt{#1}}
+\newcommand{\herr}[1]{\textsf{#1}}   % herramienta o material
+\newcommand{\eur}{\,€}
+
+\title{\Huge\bfseries Guía práctica de la casa\\[8pt]
+\Large Lo que conviene saber para vivir en ella, cuidarla y arreglarla:\\
+seguros, alquiler, comunidad y emergencias;\\
+electricidad, fontanería, gas y climatización;\\
+taladrar, albañilería, pintura, suelos, rodapiés y muebles\\[14pt]
+\normalsize con calculadoras en Python (\texttt{casa})}
+\author{IGR Metrics}
+\date{Edición 1.0 · diciembre de 2026}
+
+\begin{document}
+\sloppy\emergencystretch=3em
+\frontmatter
+\maketitle
+\begin{tcolorbox}[colback=white,colframe=black!50,title=Aviso]
+Esta guía es divulgativa. No sustituye el consejo de un abogado, un perito, un técnico competente
+(arquitecto, aparejador, ingeniero) ni el de un instalador habilitado. La normativa citada es la
+española a diciembre de 2026 y cambia: compruébala en el BOE y en la de tu comunidad autónoma y
+ayuntamiento antes de actuar. Los trabajos en instalaciones de gas y las ampliaciones o
+modificaciones de la instalación eléctrica están reservados por ley a empresas habilitadas; aquí se
+explican para que entiendas tu casa, sepas qué pedir y puedas hacer el mantenimiento menor con
+seguridad.
+\end{tcolorbox}
+\tableofcontents
+\mainmatter
+\input{capitulos/01_introduccion}
+\part{La casa ante la ley}
+\input{capitulos/02_documentos}
+\input{capitulos/03_seguros}
+\input{capitulos/04_alquiler}
+\input{capitulos/05_comunidad}
+\input{capitulos/06_emergencias}
+\part{Instalaciones}
+\input{capitulos/07_electricidad}
+\input{capitulos/08_fontaneria}
+\input{capitulos/09_gas}
+\input{capitulos/10_climatizacion}
+\input{capitulos/11_humedades}
+\part{Bricolaje y reformas}
+\input{capitulos/12_herramientas}
+\input{capitulos/13_taladrar}
+\input{capitulos/14_albanileria}
+\input{capitulos/15_pintura}
+\input{capitulos/16_suelos}
+\input{capitulos/17_rodapies}
+\input{capitulos/18_muebles}
+\input{capitulos/19_carpinteria}
+\appendix
+\input{capitulos/A_mantenimiento}
+\input{capitulos/B_formulas}
+\input{capitulos/C_glosario}
+\backmatter
+\input{capitulos/bibliografia}
+\end{document}

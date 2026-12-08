@@ -1,0 +1,219 @@
+\chapter{Electricidad básica}\label{cap:electricidad}
+
+\begin{peligro}[Antes de tocar un cable]
+La corriente de 230\,V de casa puede matar. Regla de oro: \textbf{corta, comprueba, trabaja}.
+Baja el automático del circuito (o el general), \emph{comprueba con un comprobador de tensión} que no
+hay corriente entre los cables, y sólo entonces trabaja. Un buscapolos de destornillador no es
+fiable para asegurar la ausencia de tensión. Nunca trabajes con las manos o los pies mojados.
+\end{peligro}
+
+\begin{legal}[Qué puedes hacer tú]
+El Reglamento Electrotécnico para Baja Tensión (REBT, RD~842/2002) exige que las instalaciones
+nuevas, las ampliaciones y las modificaciones las ejecute una \textbf{empresa instaladora habilitada},
+que emite el Certificado de Instalación Eléctrica. Sustituir un mecanismo (enchufe, interruptor) o una
+lámpara por otro equivalente se considera mantenimiento y lo hace habitualmente cualquier usuario,
+bajo su responsabilidad. Añadir enchufes, circuitos o cambiar el cuadro, no.
+\end{legal}
+
+\section{Cuatro magnitudes}\label{sec:magnitudes}
+\begin{description}
+\item[Tensión $V$ (voltios):] el ``empuje''. En casa, 230\,V de alterna monofásica (400\,V entre fases
+  en trifásica).
+\item[Intensidad $I$ (amperios):] la cantidad de corriente que circula. Es lo que calienta los cables
+  y lo que miden los automáticos.
+\item[Potencia $P$ (vatios):] $P = V\cdot I$ (por $\cos\varphi$ en motores). Un horno de 3\,450\,W
+  consume $I = 3\,450/230 = 15$\,A.
+\item[Energía $E$ (kWh):] potencia por tiempo. Lo que pagas en el término de energía de la factura.
+\end{description}
+\begin{codigo}
+\py{current(3450)} $\to$ 15,0\,A. \quad \py{energy\_cost(2000, 1.5, 0.15)} $\to$ 0,45\eur{} (estufa de
+2\,kW hora y media a 0,15\eur/kWh).
+\end{codigo}
+
+\section{La factura y la potencia contratada}\label{sec:potencia}
+La factura doméstica (peaje 2.0TD) tiene dos términos principales:
+\begin{itemize}
+\item \textbf{Potencia} (\eur/kW y día): pagas los kW que pueden funcionar a la vez, los uses o no.
+  Puede contratarse distinta en punta-llano (P1) y en valle (P2).
+\item \textbf{Energía} (\eur/kWh): lo que consumes, con precio distinto según el periodo horario:
+  \emph{punta} (laborables 10–14 y 18–22\,h), \emph{llano} (8–10, 14–18 y 22–24\,h) y \emph{valle}
+  (0–8\,h, fines de semana y festivos nacionales).
+\end{itemize}
+Si la suma de lo que está encendido supera la potencia contratada, el contador inteligente corta
+(``salta el ICP''). Para elegir potencia, suma lo que usas \emph{a la vez} con un coeficiente de
+simultaneidad: lavadora (2\,kW) + horno (2,5\,kW) + vitrocerámica en uso (2\,kW) + frigorífico y
+luces (0,5\,kW) son 7\,kW; si nunca los usas juntos, 4,6\,kW bastan. Bajar potencia ahorra; cambiarla
+cuesta unos derechos y sólo se puede bajar sin coste una vez al año.
+
+\begin{codigo}\py{simultaneous\_power([2000, 2500, 2000, 500], 0.65)} $\to$ 4\,550\,W.\end{codigo}
+
+\section{El cuadro eléctrico}\label{sec:cuadro}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
+  aut/.style={draw,thick,minimum width=1.25cm,minimum height=1.7cm,align=center,fill=white}]
+\draw[rounded corners,fill=fondo] (-0.4,-0.6) rectangle (12.2,2.6);
+\node[aut,fill=azul!15] (iga) at (0.6,1) {IGA\\25\,A\\2P};
+\node[aut,fill=rojo!15] (id) at (2.3,1) {ID\\40\,A\\30\,mA};
+\node[aut,fill=verde!15] (c1) at (4.2,1) {C1\\10\,A};
+\node[aut,fill=verde!15] (c2) at (5.7,1) {C2\\16\,A};
+\node[aut,fill=verde!15] (c3) at (7.2,1) {C3\\25\,A};
+\node[aut,fill=verde!15] (c4) at (8.7,1) {C4\\20\,A};
+\node[aut,fill=verde!15] (c5) at (10.2,1) {C5\\16\,A};
+\node[below=1mm of c1,font=\scriptsize] {luces};
+\node[below=1mm of c2,font=\scriptsize] {enchufes};
+\node[below=1mm of c3,font=\scriptsize] {cocina};
+\node[below=1mm of c4,font=\scriptsize] {lavadora};
+\node[below=1mm of c5,font=\scriptsize] {baño};
+\draw[-Latex,thick] (-1.6,1) node[left,align=right]{del\\contador} -- (iga);
+\draw[-Latex,thick] (iga) -- (id);
+\draw[-Latex,thick] (id) -- (c1);
+\draw[thick] (3.1,2.1) -- (10.2,2.1);
+\foreach \x in {5.7,7.2,8.7,10.2} \draw[-Latex,thick] (\x,2.1) -- (\x,1.86);
+\draw[thick] (3.1,1) -- (3.1,2.1);
+\end{tikzpicture}
+\caption{Cuadro de una vivienda de electrificación básica: interruptor general (IGA), diferencial (ID)
+y un pequeño interruptor automático (PIA) por circuito.}
+\label{fig:cuadro}
+\end{figure}
+
+\begin{description}
+\item[ICP / limitador:] hoy suele estar dentro del contador inteligente. Corta si superas la potencia
+  contratada.
+\item[IGA (interruptor general automático):] protege toda la instalación contra sobrecargas y
+  cortocircuitos. Es el ``interruptor general'' del cuadro.
+\item[ID (interruptor diferencial), 30\,mA:] \textbf{protege a las personas}. Compara la corriente que
+  sale por la fase con la que vuelve por el neutro; si falta más de 30\,mA (se está yendo a tierra,
+  quizá a través de alguien), corta en milisegundos. Tiene un botón \textbf{T} (test): púlsalo una vez
+  al mes o cada trimestre; debe saltar.
+\item[PIA (pequeños interruptores automáticos):] uno por circuito; protegen el \emph{cable} de ese
+  circuito contra sobrecargas (calentamiento lento) y cortocircuitos (disparo instantáneo).
+\end{description}
+
+\subsection{Circuitos de una vivienda}
+\begin{table}[ht]
+\centering
+\begin{tabular}{llcc}
+\toprule
+Circuito & Uso & Sección (mm$^2$) & PIA (A) \\
+\midrule
+C1 & Iluminación & 1,5 & 10 \\
+C2 & Tomas de uso general y frigorífico & 2,5 & 16 \\
+C3 & Cocina y horno & 6 & 25 \\
+C4 & Lavadora, lavavajillas y termo eléctrico & 4 & 20 \\
+C5 & Tomas de baño y auxiliares de cocina & 2,5 & 16 \\
+\bottomrule
+\end{tabular}
+\caption{Circuitos mínimos de la electrificación básica (REBT, ITC-BT-25; 5\,750\,W). La
+electrificación elevada (9\,200\,W) añade circuitos para calefacción (C6–C7), aire acondicionado (C8),
+secadora (C9), domótica (C10) y otros. En la librería: \py{CIRCUITS}.}
+\label{tab:circuitos}
+\end{table}
+
+\begin{clave}El automático protege el \emph{cable}, no el aparato. Por eso nunca se cambia un PIA
+de 16\,A por uno de 20\,A ``porque salta'': el cable de 2,5\,mm$^2$ se calentaría sin que nada corte.
+Si salta por sobrecarga, reparte los aparatos o pide un circuito nuevo.\end{clave}
+
+\section{Cuando salta algo}\label{sec:salta}
+\begin{pasos}{salta el diferencial}
+\begin{enumerate}
+\item Baja todos los PIA.
+\item Sube el diferencial.
+\item Sube los PIA uno a uno. El que hace saltar el diferencial es el circuito con la fuga.
+\item En ese circuito, desenchufa todo y vuelve a subir. Si ya no salta, enchufa los aparatos uno a uno
+  hasta dar con el culpable (típicos: termo, lavadora, horno, enchufes de terraza mojados).
+\item Si salta sin nada enchufado, la fuga está en el cableado o en una caja con humedad: instalador.
+\end{enumerate}
+\end{pasos}
+\begin{itemize}
+\item \textbf{Salta un PIA}: sobrecarga (demasiados aparatos en ese circuito; esperar y repartir) o
+  cortocircuito (salta al instante al conectar un aparato concreto: el aparato o su cable están mal).
+\item \textbf{Salta el limitador del contador}: has superado la potencia contratada.
+\item \textbf{Salta el diferencial con tormentas}: picos de tensión o humedad; si es frecuente, un
+  instalador puede montar protección contra sobretensiones o un diferencial superinmunizado.
+\end{itemize}
+
+\section{Cables y colores}
+\begin{center}
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+Conductor & Color & Función \\
+\midrule
+Fase (L) & Marrón, negro o gris & Lleva la tensión \\
+Neutro (N) & Azul & Retorno \\
+Protección (PE, tierra) & Verde-amarillo & Desvía fugas a tierra; nunca lleva corriente en servicio \\
+\bottomrule
+\end{tabularx}
+\end{center}
+En instalaciones antiguas puede haber otros colores, o no haber tierra: no te fíes del color,
+mide. Un \textbf{comprobador de tensión bipolar} o un \textbf{multímetro} (posición V$\sim$, escala
+$>$250\,V) entre fase y neutro debe marcar unos 230\,V; entre neutro y tierra, casi 0.
+
+\section{Caída de tensión y sección de cable}\label{sec:caida}
+Un cable largo y fino desperdicia tensión. Para una línea monofásica de longitud $L$ (m), corriente $I$
+(A) y sección $S$ (mm$^2$) de cobre,
+\[
+\Delta V = \frac{2\,L\,I}{\gamma\,S},\qquad \gamma \approx 48\ \text{m}/(\Omega\cdot\text{mm}^2)\ \text{a 70\,°C}.
+\]
+En viviendas el REBT limita la caída al 3\,\% (6,9\,V). Ejemplo: un circuito de enchufes de 25\,m con
+16\,A en cable de 2,5\,mm$^2$ cae $2\cdot 25\cdot 16/(48\cdot 2{,}5)=6{,}7$\,V (2,9\,\%): justo. Para un
+punto de carga de coche o un taller al fondo de una parcela, la distancia manda y la sección sube.
+\begin{codigo}
+\py{voltage\_drop(25, 16, 2.5)} $\to$ 6,67\,V. \quad \py{min\_section(25, 16)} $\to$ 2,5\,mm$^2$.
+\quad \py{min\_section(40, 25)} $\to$ 10\,mm$^2$.
+\end{codigo}
+
+\section{Tareas de mantenimiento}
+\subsection{Cambiar un enchufe}
+\begin{pasos}{sustituir una base de enchufe}
+\begin{enumerate}
+\item Corta el PIA del circuito y comprueba la ausencia de tensión en el enchufe con el comprobador.
+\item Quita el embellecedor y los tornillos de las garras o del marco; saca el mecanismo sin tirar de
+  los cables.
+\item Fotografía las conexiones. Afloja los bornes y libera los cables.
+\item Conecta el nuevo: fase y neutro en los dos bornes laterales (en un schuko es indiferente), tierra
+  en el borne central que va a las patillas metálicas.
+\item Aprieta firme (tira levemente de cada cable para comprobar), pliega los cables al fondo de la caja,
+  fija y monta el embellecedor.
+\item Sube el PIA y comprueba con el comprobador o con una lámpara.
+\end{enumerate}
+\end{pasos}
+
+\subsection{Interruptores y conmutadores}
+Un \textbf{interruptor} simple corta la fase hacia la lámpara: dos bornes. Un \textbf{conmutador}
+permite encender una luz desde dos sitios: tiene tres bornes (común y dos ``puentes''); si se cambia,
+el cable del borne común (suele estar marcado ``L'' o con tornillo de otro color) debe ir al común del
+nuevo. Con tres o más puntos hay \textbf{conmutadores de cruce} en medio. Fotografía antes de
+desconectar.
+
+\subsection{Colgar una lámpara o plafón}
+\begin{enumerate}
+\item Corta el circuito de iluminación (no basta con apagar el interruptor: a veces corta el neutro).
+\item Fija primero el soporte al techo con tacos adecuados (cap.~\ref{cap:taladrar}); la lámpara no puede
+  colgar de los cables.
+\item Conecta con regleta o bornas de conexión rápida: fase con fase, neutro con neutro, tierra a la
+  carcasa metálica si la tiene.
+\end{enumerate}
+
+\subsection{Iluminación LED}
+Compara lúmenes, no vatios: una bombilla de 60\,W incandescente da $\approx$ 800\,lm, que un LED da
+con 7–9\,W. Temperatura de color: 2\,700–3\,000\,K (cálida) para salones y dormitorios, 4\,000\,K (neutra)
+para cocina, baño y trabajo. Si tienes un regulador, compra LED \emph{regulables}.
+
+\section{Seguridad cotidiana}
+\begin{itemize}
+\item No encadenes regletas ni conectes estufas, hornos o calefactores a una regleta: van directos a
+  la pared.
+\item Un enchufe caliente, con olor a quemado o marcas negras indica una conexión floja: cambia la base.
+\item En baños el REBT (ITC-BT-27) define volúmenes alrededor de la bañera o ducha donde no puede haber
+  enchufes ni interruptores (volúmenes 0 a 2, hasta 0,6\,m del borde). Usa sólo aparatos aptos.
+\item Si tienes niños, bases con protección infantil (obturadores).
+\item Instalación vieja (sin tierra, cables de tela, fusibles de porcelana, sin diferencial): pide una
+  revisión. Es la causa de muchos incendios.
+\end{itemize}
+
+\section{El boletín (CIE)}\label{sec:cie}
+El Certificado de Instalación Eléctrica lo emite el instalador habilitado y se registra en la
+comunidad autónoma. Lo necesitas para dar de alta el suministro tras un corte largo, cambiar de
+titular en ciertos casos o aumentar potencia por encima de la que admite tu instalación. Una vivienda
+de electrificación básica admite hasta 5,75\,kW; por encima, hace falta adecuar la instalación.

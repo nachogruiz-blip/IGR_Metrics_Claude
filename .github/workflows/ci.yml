@@ -109,6 +109,17 @@ jobs:
       - run: pip install -r apuntes_geometria/requirements.txt
       - run: pytest apuntes_geometria/tests
 
+  guia_casa:
+    name: Tests de la guía de la casa
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r guia_casa/requirements.txt
+      - run: pytest guia_casa/tests
+
   latex:
     name: Compilar LaTeX
     runs-on: ubuntu-latest
@@ -128,9 +139,11 @@ jobs:
         run: cd curso_trader/latex && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
       - name: Apuntes de geometría
         run: cd apuntes_geometria/latex && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+      - name: Guía de la casa
+        run: cd guia_casa/latex && latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
       - name: Sin referencias rotas
         run: |
-          ! grep -E "LaTeX Warning: (Reference|Citation).*undefined" latex/main.log latex/guia/main.log curso_trader/latex/main.log apuntes_geometria/latex/main.log
+          ! grep -E "LaTeX Warning: (Reference|Citation).*undefined" latex/main.log latex/guia/main.log curso_trader/latex/main.log apuntes_geometria/latex/main.log guia_casa/latex/main.log
       - uses: actions/upload-artifact@v4
         with:
           name: pdfs
@@ -139,3 +152,4 @@ jobs:
             latex/guia/main.pdf
             curso_trader/latex/main.pdf
             apuntes_geometria/latex/main.pdf
+            guia_casa/latex/main.pdf

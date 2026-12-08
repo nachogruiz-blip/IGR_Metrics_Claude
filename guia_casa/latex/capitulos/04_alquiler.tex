@@ -1,0 +1,121 @@
+\chapter{Alquiler de vivienda}\label{cap:alquiler}
+
+El alquiler de vivienda habitual se rige por la Ley~29/1994 de Arrendamientos Urbanos (LAU),
+reformada varias veces (la última gran reforma, por la Ley~12/2023 por el derecho a la vivienda). Lo
+que aquí se resume vale para contratos firmados desde marzo de 2019; para contratos anteriores,
+mira la versión vigente cuando se firmaron.
+
+\section{Duración y prórrogas}
+\begin{legal}[Duración (arts.~9–11 LAU)]
+\begin{itemize}
+\item \textbf{Prórroga obligatoria}: aunque el contrato diga un año, el inquilino puede quedarse hasta
+  \textbf{5 años} (\textbf{7} si el casero es una persona jurídica), renovando año a año.
+\item \textbf{Prórroga tácita}: si al llegar a ese plazo nadie avisa (el casero con 4 meses, el inquilino
+  con 2), se prorroga año a año hasta \textbf{3 años} más.
+\item \textbf{Desistimiento del inquilino}: puede irse tras \textbf{6 meses} avisando con 30 días. Si se
+  pactó, indemniza un mes de renta por cada año que quede (proporcional).
+\item \textbf{Necesidad del casero}: sólo puede recuperar la vivienda antes de los 5 años (y pasado el
+  primero) para vivir él
+  o un familiar de primer grado si \emph{constaba en el contrato}, avisando con 2 meses.
+\end{itemize}
+\end{legal}
+
+\section{Dinero: renta, fianza, gastos}
+\subsection{Fianza y garantías}
+La fianza legal es \textbf{una mensualidad} (art.~36.1 LAU) y el casero debe depositarla en el
+organismo de su comunidad autónoma. Además se puede pactar una garantía adicional (aval, depósito) de
+como máximo \textbf{dos mensualidades} (art.~36.5). La fianza se devuelve al acabar el contrato; si no
+se devuelve en un mes desde la entrega de llaves, devenga el interés legal.
+
+\begin{codigo}
+\py{rental\_guarantees(900)} $\to$ fianza 900\eur, garantía adicional máxima 1\,800\eur, total 2\,700\eur.
+\end{codigo}
+
+\subsection{Gastos}
+\begin{itemize}
+\item \textbf{Inmobiliaria y formalización del contrato}: los paga siempre el casero (art.~20.1, tras
+  la Ley~12/2023). No te los pueden repercutir.
+\item \textbf{IBI y comunidad}: los paga el casero salvo pacto expreso por escrito con el importe anual.
+\item \textbf{Suministros} con contador individual (luz, agua, gas): el inquilino.
+\end{itemize}
+
+\subsection{Actualización de la renta}
+Sólo se actualiza si el contrato lo prevé. Desde 2025 la referencia legal para limitar la
+actualización anual es el \emph{Índice de Referencia de Arrendamientos de Vivienda} (IRAV) que publica
+el INE. En zonas declaradas tensionadas hay además topes a la renta del nuevo contrato. Comprueba la
+situación de tu municipio.
+
+\section{Conservación y averías: ¿quién arregla qué?}
+\begin{legal}[Art.~21 LAU]
+El casero debe hacer, sin subir la renta, \textbf{todas las reparaciones necesarias} para conservar la
+vivienda habitable, salvo que el daño sea imputable al inquilino. Las \textbf{pequeñas reparaciones
+por el desgaste del uso ordinario} son del inquilino.
+\end{legal}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{XX}
+\toprule
+Suele pagar el casero & Suele pagar el inquilino \\
+\midrule
+Caldera o termo averiados por antigüedad & Purga de radiadores, cambiar la pila del calentador \\
+Tuberías empotradas, bajantes, humedades estructurales & Desatascar un sifón por uso \\
+Instalación eléctrica (cuadro, cableado) & Bombillas, un enchufe roto por un golpe \\
+Electrodomésticos incluidos que fallan por vejez & Juntas de grifo, mecanismo de cisterna gastado (discutible) \\
+Ventanas que no cierran, persiana con eje roto & Cinta de persiana, desperfectos por mal uso \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{pasos}{comunicar una avería al casero}
+\begin{enumerate}
+\item Avisa por un medio que deje constancia (correo, mensaje con fecha) con fotos o vídeo.
+\item Si es urgente (sin agua, sin calefacción en invierno, fuga), el inquilino puede hacer la
+  reparación urgente para evitar un daño inminente y reclamar el importe inmediatamente (art.~21.3).
+\item Guarda la factura a tu nombre con el detalle del trabajo.
+\item Si no la hace y la vivienda deja de ser habitable, puedes pedir la reducción de renta o la
+  resolución del contrato; aquí ya conviene asesoramiento (OMIC, asociación de inquilinos, abogado).
+\end{enumerate}
+\end{pasos}
+
+\textbf{Obras del inquilino.} No puede hacer obras que modifiquen la configuración de la vivienda sin
+consentimiento escrito del casero (art.~23). Pintar, colgar cuadros y cambiar lámparas es uso normal;
+pintar de negro un salón o tirar un tabique, no. Al irse, debe devolver la vivienda como la recibió
+salvo el desgaste normal: por eso es esencial un \textbf{inventario con fotos} al entrar, firmado por
+ambos.
+
+\section{Entrada y salida}
+\begin{pasos}{entrar a vivir}
+\begin{enumerate}
+\item Nota simple: comprueba que quien alquila es el dueño (o tiene poder).
+\item Contrato por escrito con identidad de las partes, vivienda, duración, renta, forma de pago,
+  actualización y estado de la vivienda. Exige el certificado energético.
+\item Inventario con fotos de cada habitación, electrodomésticos y lecturas de contadores.
+\item Justificante del depósito de la fianza.
+\item Cambia los suministros a tu nombre o pacta el reparto por escrito.
+\end{enumerate}
+\end{pasos}
+
+\begin{pasos}{dejar la vivienda}
+\begin{enumerate}
+\item Preaviso por escrito con la antelación del contrato (30 días si desistes).
+\item Repara los desperfectos que te correspondan, limpia, retira tus cosas y tapa los agujeros si así
+  se pactó.
+\item Entrega de llaves con un documento firmado y lecturas de contadores; fotos del estado final.
+\item Reclama la fianza por escrito si no te la devuelven en un mes.
+\end{enumerate}
+\end{pasos}
+
+\section{Impago y desahucio}
+Si el inquilino no paga, el casero no puede cambiar la cerradura, cortar suministros ni entrar en la
+vivienda: puede ser un delito de coacciones o de allanamiento. La vía es el \textbf{juicio de
+desahucio} por falta de pago (juicio verbal), al que puede acumular la reclamación de rentas. Desde la
+Ley~12/2023, las demandas deben indicar si la vivienda es habitual del demandado y si el demandante
+es gran tenedor, y los servicios sociales pueden intervenir si hay vulnerabilidad, lo que puede
+suspender temporalmente el lanzamiento.
+
+\section{Alquiler de temporada y de habitaciones}
+Los contratos de temporada (por estudios, trabajo temporal) y los de habitaciones se rigen
+principalmente por lo pactado y por el Código Civil, no por la prórroga obligatoria de la LAU. El
+contrato debe justificar la causa de la temporalidad; un ``contrato de temporada'' que encubre una
+vivienda habitual puede declararse de vivienda habitual. Desde 2025 existe el Registro Único de
+Arrendamientos para los alquileres de corta duración y de temporada.

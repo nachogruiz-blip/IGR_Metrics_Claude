@@ -1,0 +1,111 @@
+\chapter{Pintar paredes y techos}\label{cap:pintura}
+
+Pintar bien es 70\,\% preparación y 30\,\% pintura. Una pared mal preparada se nota con cualquier
+pintura; una bien preparada queda bien incluso con una pintura modesta.
+
+\section{Tipos de pintura}
+\begin{center}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Pintura & Uso \\
+\midrule
+Plástica (vinílica o acrílica) mate & Paredes y techos interiores. Disimula imperfecciones. Lavable si lo indica (clase de resistencia al frote húmedo 1–2 en la norma UNE-EN 13300). \\
+Plástica satinada o sedosa & Cocinas, pasillos, cuartos de niños: más lavable, pero marca más los defectos. \\
+Temple & Pintura antigua al agua, muy barata, no lavable. Se reconoce porque mancha el dedo al frotar con un paño húmedo. No admite plástica encima sin fijador. \\
+Esmalte al agua & Carpintería, radiadores, metal y madera: secado rápido, poco olor, no amarillea. \\
+Esmalte sintético (al disolvente) & Máxima dureza (exterior, rejas); más olor, amarillea con el tiempo. \\
+Imprimación / fijador & Primera mano sobre yeso nuevo, pladur, temple o superficies polvorientas: unifica la absorción. \\
+Antimoho, antihumedad, antimanchas & Problemas concretos (baños, manchas de humo o agua que traspasan). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Herramientas}
+Rodillo de pelo corto (8–12\,mm) para superficies lisas y de pelo medio (14–18\,mm) para rugosas o
+gotelé; brocha plana de 50–70\,mm para recortar; paletina pequeña para esquinas; cubeta con rejilla;
+alargador para el rodillo; cinta de carrocero de calidad; plástico o papel para cubrir el suelo y los
+muebles; escalera estable.
+
+\section{Cuánta pintura comprar}\label{sec:cantidad-pintura}
+\[
+A = P\cdot h - A_\text{huecos},\qquad
+L = \frac{A\cdot n}{R}\,(1+m),
+\]
+con $P$ el perímetro de la habitación, $h$ la altura, $n$ el número de manos (dos, casi siempre),
+$R$ el rendimiento del bote (8–12\,m$^2$/L por mano; viene en la etiqueta) y $m$ una merma del 10\,\%.
+\begin{codigo}
+Habitación de 4$\times$4\,m y 2,5\,m de altura, con una puerta y una ventana (3,5\,m$^2$):
+\py{wall\_area(16, 2.5, 3.5)} $\to$ 36,5\,m$^2$; \py{paint\_litres(36.5)} $\to$ 8,0\,L;
+\py{cans\_needed(8.03, 4)} $\to$ 3 botes de 4\,L. El techo (16\,m$^2$) suma otros 3,5\,L.
+\end{codigo}
+
+\section{Preparar}
+\begin{pasos}{preparación}
+\begin{enumerate}
+\item Vacía o agrupa los muebles en el centro y cúbrelos. Protege el suelo.
+\item Quita embellecedores de enchufes e interruptores (con el automático bajado), clavos y tacos que
+  no vayas a reutilizar.
+\item Repara agujeros y grietas (cap.~\ref{cap:albanileria}), lija las reparaciones y elimina el polvo.
+\item Lava manchas de grasa con agua y jabón neutro o desengrasante, aclara. Trata el moho
+  (§\ref{sec:rocio}).
+\item Comprueba si la pared vieja es temple (mancha al frotar): si lo es, rásca lo suelto y aplica
+  fijador.
+\item Pon cinta de carrocero en marcos, rodapiés y techo (si no lo pintas), presionando bien el borde.
+\item Sobre yeso nuevo, pladur, reparaciones grandes o cambios de color fuertes: una mano de
+  imprimación.
+\end{enumerate}
+\end{pasos}
+
+\section{Pintar}
+\begin{pasos}{orden y técnica}
+\begin{enumerate}
+\item \textbf{Orden}: techo, paredes y, al final, carpintería y rodapiés.
+\item \textbf{Remueve} bien el bote. Si es la primera mano sobre superficie absorbente, puedes diluir un
+  5–10\,\% con agua (lo indica el fabricante).
+\item \textbf{Recorta} con brocha una franja de 5–8\,cm en esquinas, junto al techo, rodapiés, marcos y
+  enchufes.
+\item \textbf{Rodillo}: cárgalo en la cubeta y escurre en la rejilla. Pinta en paños de 1\,m$^2$
+  aproximadamente: extiende en \emph{W} o en zigzag, rellena sin levantar el rodillo y termina con
+  pasadas suaves de arriba abajo en la misma dirección.
+\item Trabaja \textbf{húmedo sobre húmedo}: une cada paño con el anterior antes de que seque para que
+  no queden marcas de empalme. Una pared, de esquina a esquina, sin parar a mitad.
+\item En el techo, la última pasada en dirección a la ventana (la luz rasante delata las marcas).
+\item \textbf{Segunda mano} cuando la primera esté seca al tacto y repintable (2–6\,h según la etiqueta).
+\item Retira la cinta cuando la última mano está aún algo fresca, tirando en ángulo hacia fuera.
+\end{enumerate}
+\end{pasos}
+
+\begin{truco}
+\begin{itemize}
+\item Condiciones: entre 10 y 30\,°C y humedad moderada. Ni con sol directo ni con la pared fría.
+\item Si mezclas varios botes del mismo color, mézclalos todos en un cubo grande (``cajear''): evita
+  diferencias de tono entre lotes.
+\item Entre manos, envuelve rodillo y brocha en film plástico en lugar de lavarlos.
+\item Pinturas al agua: limpia con agua y jabón. No tires los restos por el desagüe: deja secar los
+  restos y lleva los botes al punto limpio.
+\end{itemize}
+\end{truco}
+
+\section{El gotelé}
+\begin{itemize}
+\item \textbf{Gotelé de temple}: se reblandece con agua. Moja la pared con un pulverizador o rodillo en
+  tramos, espera unos minutos y rasca con espátula ancha. Luego, masilla, lija, fijador y pintura.
+\item \textbf{Gotelé plástico}: no sale con agua. O se lija el relieve y se \emph{alisa} con una o dos
+  capas de pasta de alisar (plaste) extendida con llana ancha, o se cubre con pladur. Es un trabajo de
+  mucho polvo y tiempo: valora un profesional para casas enteras.
+\end{itemize}
+
+\section{Carpintería, radiadores y metal}
+\begin{itemize}
+\item \textbf{Madera barnizada o lacada}: lija suave (grano 180–240) para abrir poro, limpia, imprimación
+  de agarre si estaba en esmalte brillante o sintético, y dos manos de esmalte al agua con rodillo de
+  espuma y brocha fina.
+\item \textbf{Radiadores}: con la calefacción apagada y fríos. Lija las zonas oxidadas, imprimación
+  antioxidante y esmalte para radiadores (resiste el calor).
+\item \textbf{Hierro}: cepillo de alambre, convertidor de óxido o imprimación anticorrosiva y esmalte.
+\end{itemize}
+
+\section{Colores en pocas reglas}
+Colores claros y cálidos amplían y dan luz; los oscuros recogen. Un techo más claro que las
+paredes parece más alto. Prueba siempre una muestra de 50$\times$50\,cm en dos paredes y míralas de día
+y de noche: el color de la carta cambia mucho con la luz de tu casa.

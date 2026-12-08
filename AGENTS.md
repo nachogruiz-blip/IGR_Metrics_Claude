@@ -56,3 +56,8 @@ de arriba no le aplican; tiene las suyas (su PDF es `curso_trader/latex/main.pdf
 Proyecto independiente (sus propias dependencias y tests: `pytest apuntes_geometria/tests`).
 Antes de modificarlo, lee `apuntes_geometria/AGENTS.md` (incluye la sección «Estado»). Las reglas de LaTeX/figuras
 de arriba no le aplican; tiene las suyas (su PDF es `apuntes_geometria/latex/main.pdf`).
+
+## Guía práctica de la casa (`guia_casa/`)
+Proyecto independiente (sus propias dependencias y tests: `pytest guia_casa/tests`).
+Antes de modificarlo, lee `guia_casa/AGENTS.md` (incluye la sección «Estado»). Las reglas de LaTeX/figuras
+de arriba no le aplican; tiene las suyas (su PDF es `guia_casa/latex/main.pdf`).

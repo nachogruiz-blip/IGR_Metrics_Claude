@@ -1,0 +1,53 @@
+\chapter{Cómo usar esta guía}\label{cap:intro}
+
+Una casa es a la vez un bien jurídico (se compra, se alquila, se asegura, se comparte con los
+vecinos) y una máquina (cables, tuberías, gas, aire, paredes, suelos y muebles). Esta guía recorre
+las dos caras con un objetivo práctico: que sepas \emph{qué está pasando}, \emph{qué puedes hacer tú}
+y \emph{cuándo llamar a quién}.
+
+\section{Estructura}
+\begin{description}
+\item[Parte I. La casa ante la ley.] Documentos y compraventa (cap.~\ref{cap:documentos}), seguros del
+  hogar (cap.~\ref{cap:seguros}), alquiler (cap.~\ref{cap:alquiler}), comunidad de propietarios
+  (cap.~\ref{cap:comunidad}) y protocolos para situaciones problemáticas: fugas, olor a gas, apagones,
+  robos, ocupaciones, cerrajeros\ldots{} (cap.~\ref{cap:emergencias}).
+\item[Parte II. Instalaciones.] Electricidad (cap.~\ref{cap:electricidad}), fontanería
+  (cap.~\ref{cap:fontaneria}), gas natural (cap.~\ref{cap:gas}), aire acondicionado, calefacción y
+  aerotermia (cap.~\ref{cap:clima}) y humedades (cap.~\ref{cap:humedades}).
+\item[Parte III. Bricolaje y reformas.] Caja de herramientas (cap.~\ref{cap:herramientas}), taladrar
+  y colgar (cap.~\ref{cap:taladrar}), albañilería (cap.~\ref{cap:albanileria}), pintura
+  (cap.~\ref{cap:pintura}), suelos (cap.~\ref{cap:suelos}), rodapiés y molduras (cap.~\ref{cap:rodapies}),
+  montaje de muebles (cap.~\ref{cap:muebles}) y puertas, ventanas y persianas (cap.~\ref{cap:carpinteria}).
+\item[Apéndices.] Calendario de mantenimiento, fórmulas y tablas, y glosario.
+\end{description}
+Los capítulos se pueden leer sueltos. Los recuadros siguen un código fijo:
+
+\begin{clave}Lo esencial del apartado.\end{clave}
+\begin{peligro}Riesgo para personas o daño grave a la casa. No te los saltes.\end{peligro}
+\begin{truco}Atajos de oficio que ahorran tiempo o dinero.\end{truco}
+\begin{legal}Normas y plazos legales. Cítalos al reclamar, pero comprueba que siguen vigentes.\end{legal}
+\begin{codigo}Función de la librería Python \py{casa} que hace la cuenta (ver apéndice~\ref{ap:formulas}).\end{codigo}
+
+\section{Tres reglas que valen para todo}
+\begin{enumerate}
+\item \textbf{Corta la energía antes de tocar.} Electricidad: baja el automático del circuito y
+  \emph{comprueba} que no hay tensión. Agua: cierra la llave de paso. Gas: no se toca; se llama.
+\item \textbf{Documenta.} Fotos con fecha antes, durante y después; facturas; presupuestos firmados;
+  comunicaciones por escrito (burofax, correo electrónico con acuse, registro de la comunidad).
+  En un siniestro o un conflicto gana quien tiene pruebas.
+\item \textbf{Conoce tu límite.} Cambiar un enchufe, un grifo o una bisagra es mantenimiento. Abrir un
+  muro de carga, ampliar la instalación eléctrica o manipular el gas no lo es: exige técnico, instalador
+  habilitado o licencia.
+\end{enumerate}
+
+\section{Las calculadoras}
+La carpeta \texttt{guia\_casa/} incluye el paquete Python \py{casa} con las cuentas habituales
+(litros de pintura, cajas de tarima, sección de cable, punto de rocío, coste de la aerotermia\ldots)
+y un script de línea de órdenes:
+\begin{verbatim}
+python scripts/calculadoras.py pintura --perimetro 16 --altura 2.5 --huecos 3.5
+python scripts/calculadoras.py rocio --temperatura 20 --humedad 65
+python scripts/calculadoras.py --help
+\end{verbatim}
+Cada fórmula del texto indica la función que la implementa; los tests (\texttt{pytest tests})
+comprueban los valores de los ejemplos resueltos de esta guía.

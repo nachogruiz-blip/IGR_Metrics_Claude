@@ -1,0 +1,101 @@
+\chapter{Albañilería básica}\label{cap:albanileria}
+
+\begin{peligro}[Estructura y amianto]
+\begin{itemize}
+\item \textbf{Muros de carga, pilares, vigas y forjados no se tocan} sin un técnico (arquitecto o
+  aparejador) que calcule y firme la obra. Pista: los muros de carga suelen ser más gruesos
+  (25\,cm o más), van alineados en todas las plantas y en los planos aparecen rayados. Ante la duda,
+  pregunta.
+\item \textbf{Amianto}: edificios anteriores a 2002 pueden tenerlo en placas onduladas (``uralita''),
+  bajantes y depósitos de fibrocemento, algunos suelos vinílicos y colas. No lo cortes, taladres ni
+  lijes: retirarlo es trabajo de empresa inscrita en el RERA (RD~396/2006).
+\end{itemize}
+\end{peligro}
+
+\section{Materiales}
+\begin{description}
+\item[Yeso:] para revestir interiores (enlucidos). Fragua en minutos; no apto para exteriores ni zonas
+  mojadas. El \emph{yeso rápido} sirve para tapar regatas y agujeros grandes.
+\item[Escayola:] yeso fino para molduras y falsos techos.
+\item[Mortero:] cemento + arena + agua (y a veces cal). Para levantar ladrillo, enfoscar exteriores y
+  recibir piezas. Se dosifica en volumen: 1:3 (rico, impermeable), 1:4 o 1:5 (general), 1:6 (pobre).
+\item[Hormigón:] cemento + arena + grava + agua. Para soleras y bases.
+\item[Cemento cola (adhesivo cementoso):] para pegar azulejo. Normas C1 (normal), C2 (mejorado, para
+  porcelánico y exterior), con letras extra: T (sin deslizamiento), E (tiempo abierto ampliado),
+  S1/S2 (deformable).
+\item[Masillas:] de relleno (agujeros y grietas pequeñas, interior), acrílica (juntas que se pintan),
+  de poliuretano (exterior, juntas con movimiento).
+\item[Placa de yeso laminado (pladur):] tabiques y trasdosados en seco sobre perfiles de acero.
+\end{description}
+
+\section{Hacer mortero}\label{sec:mortero}
+Volumen seco $\approx 1{,}3$ veces el volumen de mortero (la arena tiene huecos que llena el cemento).
+Para un mortero 1:$r$,
+\[
+V_\text{cemento} = \frac{1{,}3\,V}{1+r},\qquad V_\text{arena} = \frac{1{,}3\,V\,r}{1+r},\qquad
+m_\text{cemento}\approx 1\,400\,\tfrac{\text{kg}}{\text{m}^3}\cdot V_\text{cemento}.
+\]
+\begin{codigo}\py{mortar\_materials(0.1)} (100\,L de mortero 1:4) $\to$ 36,4\,kg de cemento (2 sacos de
+25\,kg) y 0,104\,m$^3$ de arena.\end{codigo}
+Mezcla en seco hasta que tenga un color uniforme, añade agua poco a poco hasta que tenga la
+consistencia de una pasta que se sostiene en la paleta sin escurrir. Úsalo en la hora y media siguiente;
+no le añadas agua cuando empiece a endurecer (``refrescar'' el mortero lo debilita).
+
+\section{Reparar grietas}
+\begin{itemize}
+\item \textbf{Fisuras finas en el yeso o la pintura} (``en tela de araña''): retracción, sin importancia.
+  Masilla, lija, pintura.
+\item \textbf{Grietas en la unión de tabique y techo o de dos materiales}: movimientos normales del
+  edificio. Ábrela en V con el cúter o la rasqueta, aplica masilla elástica o acrílica, o pon
+  \emph{malla de fibra de vidrio} o cinta de juntas embebida en masilla para que no reaparezca.
+\item \textbf{Grietas que crecen, diagonales en esquinas de puertas y ventanas, escalonadas en
+  fachada, o de más de 2–3\,mm}: posibles asientos o problemas estructurales. Pon un testigo (una marca
+  de yeso o un fisurómetro con fecha) y llama a un técnico; avisa a la comunidad si está en elementos
+  comunes.
+\end{itemize}
+
+\section{Tapar regatas y agujeros grandes}
+\begin{enumerate}
+\item Limpia el polvo y humedece el hueco (el yeso y el mortero secos absorben el agua de la mezcla
+  y fraguan mal).
+\item Rellena con yeso rápido o mortero de reparación a falta de 2–3\,mm.
+\item Acaba con masilla fina o enlucido, a ras con una regla o espátula ancha.
+\item Lija suave cuando esté seco y aplica imprimación antes de pintar.
+\end{enumerate}
+
+\section{Azulejos}\label{sec:azulejos}
+\subsection{Cambiar un azulejo roto}
+\begin{pasos}{sustituir una pieza}
+\begin{enumerate}
+\item Rasca la junta alrededor con un rascador de juntas o una sierra de juntas.
+\item Con gafas, rompe la pieza desde el centro (un agujero con broca y luego cincel y martillo) hacia
+  fuera, sin dañar las vecinas.
+\item Limpia el cemento cola viejo hasta tener 3–5\,mm de hueco.
+\item Pega la nueva con cemento cola (o adhesivo en pasta si es una sola pieza), peinado con llana
+  dentada, a nivel con las vecinas, con crucetas para respetar la junta.
+\item Al día siguiente, rejunta (ver abajo).
+\end{enumerate}
+\end{pasos}
+
+\subsection{Alicatar una superficie pequeña}
+Planifica el despiece: empieza por el centro o por la zona más vista para que los cortes queden en las
+esquinas y nunca haya tiras de menos de media pieza. Usa una regla (listón) nivelada como apoyo de la
+segunda fila y deja la primera para el final (el suelo nunca está nivelado). Corta con cortadora
+manual (rayar y partir) y haz los recortes con amoladora con disco de diamante o tenaza.
+\begin{codigo}\py{tiles\_needed(6, 30, 60, 2)} $\to$ 37 piezas de 30$\times$60\,cm para 6\,m$^2$ con junta de
+2\,mm y 10\,\% de merma.\end{codigo}
+
+\subsection{Rejuntar}
+Rasca las juntas sucias o con moho, limpia, y aplica el material de rejuntado (cementoso o epoxi en
+zonas muy húmedas) en diagonal a las juntas con una llana de goma, presionando. A los 15–30 minutos,
+limpia con esponja húmeda bien escurrida en diagonal y, cuando seque, retira el velo con un paño seco.
+
+\section{Pladur}
+\begin{itemize}
+\item Estructura: canales (U) en suelo y techo, montantes (C) cada 40 o 60\,cm. Placa atornillada cada
+  25\,cm con tornillos autorroscantes, cabeza ligeramente hundida sin romper el cartón.
+\item Juntas: cinta de papel o malla y pasta de juntas en tres capas; lijar.
+\item En baños: placa hidrófuga (verde). En techos de cocinas y para fuego: placa ignífuga (rosa).
+\item Para cargas, refuerza con un tablero entre montantes antes de cerrar o usa tacos basculantes
+  (§\ref{sec:tacos}).
+\end{itemize}

@@ -1,0 +1,104 @@
+\chapter{Hacer agujeros y colgar cosas}\label{cap:taladrar}
+
+\section{Antes de taladrar: ¿qué hay detrás?}
+\begin{peligro}[Cables y tuberías]
+Las canalizaciones empotradas suelen ir en tramos \textbf{verticales u horizontales} desde los
+enchufes, interruptores, grifos y cajas de registro, y en franjas de unos 15–30\,cm junto al techo,
+las esquinas y el suelo. Evita taladrar en esas líneas y usa un \textbf{detector} de cables y metales.
+En el suelo y el techo de baños y cocinas puede haber tuberías de agua o calefacción. Si tienes
+suelo radiante, no taladres el suelo sin plano.
+\end{peligro}
+
+\section{Identificar la pared}
+\begin{center}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+Pared & Cómo se reconoce & Cómo taladrar \\
+\midrule
+Ladrillo hueco (tabique) & Suena algo hueco; tras 1–2\,cm de yeso el polvo es rojo y de pronto la broca ``cae'' en el hueco. & Broca widia, \textbf{sin percusión} (rompe los tabiquillos interiores). Taco largo universal o químico. \\
+Ladrillo macizo / perforado & Polvo rojo de principio a fin, resistencia constante. & Widia con percusión. Taco de nylon. \\
+Hormigón & Muy duro, polvo gris, la broca chispea si toca la armadura. & SDS con perforador o widia buena con percusión. Si topas con hierro, desplázate. \\
+Bloque de hormigón / termoarcilla & Gris o rojo con grandes huecos. & Sin percusión; tacos para material hueco. \\
+Pladur (placa de yeso) & Suena hueco, polvo blanco y la broca atraviesa en 1–1,5\,cm. & Broca de madera o metal; tacos específicos de pladur. Busca los perfiles para cargas. \\
+Madera & Viruta. & Broca de madera; tornillo directo con agujero guía. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Técnica}
+\begin{pasos}{agujero limpio para un taco}
+\begin{enumerate}
+\item Marca el punto con lápiz. Para colgar varias cosas alineadas, nivel o láser.
+\item Elige la broca del \textbf{mismo diámetro que el taco} (taco de 6 $\to$ broca de 6).
+\item Marca la profundidad: longitud del taco más unos 5\,mm (tope del taladro o un trozo de cinta
+  en la broca).
+\item Empieza despacio y sin percusión hasta que la broca ``muerda''; mantén el taladro perpendicular.
+\item Sube la velocidad (y la percusión si procede) sin empujar en exceso: deja trabajar la broca.
+  Saca y mete la broca un par de veces para evacuar el polvo.
+\item Aspira el agujero, mete el taco a ras (con un toque de martillo si hace falta) y atornilla.
+\end{enumerate}
+\end{pasos}
+\begin{codigo}\py{drill\_depth(30)} $\to$ 35\,mm para un taco de 30\,mm. \quad \py{PLUGS[8]} $\to$
+broca de 8\,mm y tornillo de 5\,mm.\end{codigo}
+
+\begin{truco}
+\begin{itemize}
+\item \textbf{Polvo}: pega una nota adhesiva doblada en forma de bandeja bajo el punto, o que alguien
+  acerque la boquilla del aspirador.
+\item \textbf{Azulejo}: cinta de carrocero en cruz sobre el punto (la broca no patina); broca de
+  cerámica o widia afilada \emph{sin percusión} hasta atravesar el esmalte y la pieza; luego, si la
+  pared lo pide, percusión. Mejor taladrar en la junta si la medida lo permite.
+\item \textbf{Techo}: ponte gafas; un vaso de plástico atravesado por la broca recoge el polvo.
+\item \textbf{Agujero pasado o torcido}: taco de un diámetro mayor, o rellena con masilla de
+  reparación o taco químico y vuelve a taladrar al día siguiente.
+\end{itemize}
+\end{truco}
+
+\section{Tacos y fijaciones}\label{sec:tacos}
+\begin{center}
+\begin{tabularx}{\textwidth}{cccX}
+\toprule
+Taco & Broca (mm) & Tornillo (mm) & Uso típico \\
+\midrule
+5 & 5 & 3–3,5 & Cuadros ligeros, ganchos \\
+6 & 6 & 4 & Cuadros, espejos pequeños, toalleros \\
+8 & 8 & 5 & Estanterías, barras de cortina, muebles de baño \\
+10 & 10 & 6 & Muebles altos de cocina, soportes de TV \\
+12 & 12 & 8 & Cargas pesadas, toldos (mejor anclaje químico o metálico) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{description}
+\item[Taco de nylon (expansión):] el clásico. Funciona en material macizo: al entrar el tornillo se
+  abre y presiona las paredes del agujero.
+\item[Taco universal (de nudo):] en material hueco se anuda detrás del tabique; en macizo se expande.
+  Útil si no sabes qué hay.
+\item[Para pladur:] autoperforante (metálico o de nylon, se enrosca directamente) para cargas ligeras;
+  \emph{basculante} o \emph{paraguas} (metálico tipo Molly, que se abre al apretar) para cargas medias.
+  Para cargas pesadas, atornilla a los perfiles metálicos o refuerza con un tablero.
+\item[Anclaje químico:] resina que se inyecta (con tamiz en material hueco) y en la que se embebe una
+  varilla roscada. Para cargas grandes (toldos, calderas, termos) o paredes en mal estado.
+\item[Taco metálico de expansión / perno:] hormigón, cargas estructurales.
+\end{description}
+
+\begin{clave}La carga real la soporta el material de la pared, no el taco. En tabique de ladrillo
+hueco revestido de yeso, cuenta con pocos kilos por taco; para un mueble de cocina lleno (50–80\,kg),
+reparte en varios puntos, usa tacos largos o químicos, o cuelga de un riel atornillado en varios sitios.
+\end{clave}
+
+\section{Colgar sin taladrar}
+Tiras adhesivas que se despegan tirando (cuadros ligeros sobre pintura lisa y limpia), ganchos de
+clavo fino para yeso (aguantan sorprendentemente bien con varios clavos en ángulo), barras de cortina
+de presión, y adhesivo de montaje de alta resistencia sobre azulejo (definitivo). En alquiler,
+consulta antes qué está permitido.
+
+\section{Tapar agujeros}
+\begin{enumerate}
+\item Saca el taco (atornilla un tornillo unas vueltas y tira con alicates) o húndelo un par de
+  milímetros.
+\item Rellena con masilla de reparación con una espátula, presionando. En agujeros grandes, en dos
+  capas.
+\item Deja secar, lija a ras con grano 120–180 y pinta. Si queda una aureola, pinta toda la pared o
+  hasta la esquina.
+\end{enumerate}

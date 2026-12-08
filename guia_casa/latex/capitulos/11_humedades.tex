@@ -1,0 +1,87 @@
+\chapter{Humedades, ventilación y aislamiento}\label{cap:humedades}
+
+Una mancha de humedad tiene una causa, y el tratamiento depende de ella. Pintar encima sin
+diagnosticar sólo la esconde unas semanas.
+
+\section{Los cuatro tipos}
+\begin{center}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+Tipo & Cómo se reconoce & Remedio \\
+\midrule
+Condensación & Moho negro en esquinas, detrás de armarios, marcos de ventana; peor en invierno, en dormitorios y baños; cristales empañados por la mañana. & Ventilar, calefacción más regular, aislar el puente térmico, deshumidificador. \\
+Capilaridad & Planta baja; franja húmeda desde el suelo hasta 1\,m con cerco y sales blancas (salitre); la pintura se abomba. & Barrera química por inyección, morteros transpirables, drenaje perimetral. Técnico. \\
+Filtración & Aparece tras la lluvia; en fachadas, terrazas, cubiertas o junto a ventanas. & Reparar fachada, impermeabilizar terraza, sellar carpintería. A menudo, comunidad. \\
+Fuga & Mancha que crece sin relación con el tiempo, cerca de tuberías, bajo baños o cocinas. & Localizar y reparar la tubería (prueba del contador, cap.~\ref{cap:emergencias}). \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{La condensación y el punto de rocío}\label{sec:rocio}
+El aire contiene vapor de agua. Cuanto más caliente, más puede contener. Si el aire de una habitación
+toca una superficie más fría que su \textbf{punto de rocío}, el vapor se convierte en agua sobre ella.
+Con temperatura $T$ (°C) y humedad relativa $\phi$ (entre 0 y 1), la fórmula de Magnus da
+\[
+T_r = \frac{b\,\gamma}{a-\gamma},\qquad \gamma = \ln\phi + \frac{a\,T}{b+T},\qquad a = 17{,}62,\ b = 243{,}12\,\text{°C}.
+\]
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.8\textwidth,height=6cm,xlabel={humedad relativa (\%)},ylabel={punto de rocío (°C)},
+  xmin=30,xmax=90,ymin=0,ymax=22,grid=major,grid style={black!10},legend pos=north west,
+  legend style={font=\small,draw=none,fill=none},tick label style={font=\small},
+  /pgf/number format/use comma]
+\addplot[azul,very thick,domain=30:90,samples=61] {243.12*(ln(x/100)+17.62*18/(243.12+18))/(17.62-(ln(x/100)+17.62*18/(243.12+18)))};
+\addlegendentry{aire a 18\,°C}
+\addplot[rojo,very thick,domain=30:90,samples=61] {243.12*(ln(x/100)+17.62*21/(243.12+21))/(17.62-(ln(x/100)+17.62*21/(243.12+21)))};
+\addlegendentry{aire a 21\,°C}
+\addplot[black!60,dashed,thick,domain=30:90] {12};
+\node[font=\small,anchor=south west] at (axis cs:31,12) {pared fría a 12\,°C};
+\end{axis}
+\end{tikzpicture}
+\caption{Punto de rocío según la humedad relativa. Con aire a 21\,°C, una pared a 12\,°C condensa
+cuando la humedad pasa de $\approx$ 56\,\%.}
+\label{fig:rocio}
+\end{figure}
+
+\begin{codigo}
+\py{dew\_point(20, 0.65)} $\to$ 13,2\,°C. \quad \py{condensation\_risk(12, 20, 0.65)} $\to$ \py{True}:
+un rincón de fachada a 12\,°C en un salón a 20\,°C y 65\,\% de humedad condensará.
+\end{codigo}
+
+Las superficies frías son los \textbf{puentes térmicos}: esquinas exteriores, pilares en fachada,
+frentes de forjado, cajas de persiana, marcos de aluminio sin rotura de puente térmico. El moho
+aparece justo ahí.
+
+\subsection{Cómo reducir la condensación}
+\begin{itemize}
+\item \textbf{Ventila} 10 minutos al día con corriente cruzada, mejor por la mañana. Abrir mucho poco
+  tiempo es mejor que dejar una rendija todo el día.
+\item Extractor en baño y campana en cocina, \emph{usándolos} mientras haya vapor y un rato después.
+\item Tiende la ropa fuera o en una habitación ventilada; tapa las ollas.
+\item Separa los muebles 5\,cm de las paredes de fachada.
+\item Mantén la calefacción más constante (no apagarla del todo por la noche en casas mal aisladas).
+\item Un \textbf{higrómetro} (5–10\,\eur) te dice la verdad: objetivo 40–60\,\% de humedad relativa.
+  Por encima de 65\,\% de forma sostenida, deshumidificador.
+\end{itemize}
+
+\subsection{Limpiar el moho}
+Con guantes y mascarilla: frota con una solución de lejía al 10\,\% (una parte de lejía por nueve de
+agua) o con un fungicida comercial, deja actuar, aclara y seca. Si vas a pintar, usa una pintura
+\emph{antimoho} (con fungicida) después de tratar. No mezcles lejía con amoniaco ni con ácidos
+(salfumán, antical): desprenden gases tóxicos.
+
+\section{Aislamiento}
+\begin{itemize}
+\item \textbf{Ventanas}: es la mejora más rentable en casas antiguas. Doble acristalamiento con cámara
+  (mejor bajo emisivo) y marcos con rotura de puente térmico. Si no puedes cambiarlas: burletes
+  (cap.~\ref{cap:carpinteria}) y aislar la caja de persiana.
+\item \textbf{Fachada}: por el exterior (SATE, requiere comunidad) o por el interior (trasdosado de
+  pladur con lana mineral, resta unos 5–8\,cm de espacio).
+\item \textbf{Cámaras de aire}: en muchos edificios de los 70–90 se pueden rellenar inyectando
+  aislamiento (celulosa, lana insuflada) desde el interior o exterior, con poca obra.
+\item \textbf{Cubierta}: en un último piso o casa unifamiliar es la superficie que más pierde.
+\end{itemize}
+El \textbf{certificado de eficiencia energética} (cap.~\ref{cap:documentos}) incluye recomendaciones de
+mejora con su ahorro estimado: es un buen punto de partida.
