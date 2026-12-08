@@ -122,3 +122,43 @@ def test_plugs_and_mortar():
 
 def test_rental_guarantees():
     assert c.rental_guarantees(900) == {"fianza": 900, "garantia_adicional_max": 1800, "total_max": 2700}
+
+
+# ---------------------------------------------------------------- fotovoltaica (§20)
+def test_pv():
+    assert c.pv_annual_yield(4) == pytest.approx(5256)
+    assert c.panels_needed(4000) == 9 and c.panels_needed(4500) == 10
+    r = c.pv_savings(5256, 0.4, 0.16, 0.06)
+    assert r["ahorro_autoconsumo"] == pytest.approx(336.384)
+    assert r["compensacion"] == pytest.approx(189.216)
+    assert r["ahorro_total"] == pytest.approx(525.6)
+    assert r["autoconsumo_kwh"] + r["excedentes_kwh"] == pytest.approx(5256)
+    capped = c.pv_savings(5256, 0.4, 0.16, 0.06, compensation_cap=100)
+    assert capped["compensacion"] == 100
+    assert c.simple_payback(5000, 525.6) == pytest.approx(9.51, abs=0.01)
+    with pytest.raises(ValueError):
+        c.simple_payback(5000, 0)
+
+
+# ---------------------------------------------------------------- jardín y piscina (§22)
+def test_pool_and_garden():
+    assert c.pool_volume(8, 4, 1.2, 1.8) == pytest.approx(48)
+    assert c.pool_volume(8, 4, 1.5) == pytest.approx(48)
+    assert c.pool_dose_grams(48, 2, 0.65) == pytest.approx(147.69, abs=0.01)
+    assert c.filtration_hours(48, 8) == pytest.approx(6)
+    assert c.salt_needed_kg(48) == pytest.approx(192)
+    assert c.salt_needed_kg(48, 4, 5) == 0
+    assert c.irrigation_litres(60, 5) == pytest.approx(300)
+
+
+# ---------------------------------------------------------------- accesibilidad (§24)
+def test_ramps():
+    assert c.max_ramp_slope(2.9) == 0.10 and c.max_ramp_slope(4) == 0.08 and c.max_ramp_slope(7) == 0.06
+    assert c.max_ramp_slope(10, accessible=False) == 0.12
+    assert c.ramp_length(0.25) == pytest.approx(2.5)
+    assert c.ramp_length(0.4) == pytest.approx(5.0)
+    assert c.ramp_length(0.5) == pytest.approx(0.5 / 0.06)
+    # La rampa obtenida siempre respeta la pendiente máxima de su propia longitud.
+    for h in (0.05, 0.2, 0.29, 0.3, 0.45, 0.48, 0.6, 1.0):
+        length = c.ramp_length(h)
+        assert h / length <= c.max_ramp_slope(length) + 1e-12

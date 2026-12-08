@@ -1,0 +1,93 @@
+\chapter{Jardín, riego y piscina}\label{cap:jardin}
+
+\section{Riego}\label{sec:riego}
+\begin{itemize}
+\item \textbf{Goteo} para setos, arbustos, huertos y macetas: lleva el agua a la raíz con mínimas pérdidas.
+  Usa goteros autocompensantes (dan el mismo caudal, típicamente 2 o 4\,L/h, al principio y al final de la
+  línea) y un filtro de malla y un reductor de presión a la entrada.
+\item \textbf{Aspersión o difusores} para césped: agrupa en cada sector los emisores del mismo tipo (no
+  mezcles difusores y aspersores de turbina en una misma válvula) y procura que el chorro de uno llegue
+  al siguiente (``de cabeza a cabeza'') para regar uniforme.
+\item \textbf{Programador} con sensor de lluvia o conectado a la previsión meteorológica.
+\item \textbf{Cuándo}: al amanecer, cuando hay menos viento y evaporación. Regar de noche favorece hongos
+  en el césped; a mediodía se pierde mucha agua.
+\item \textbf{Cuánto}: un césped en pleno verano mediterráneo necesita del orden de 4–6\,L/m$^2$ al día; en
+  primavera y otoño, la mitad. Mejor riegos profundos espaciados que cortos diarios (raíces más hondas).
+\end{itemize}
+\begin{codigo}\py{irrigation\_litres(60, 5)} $\to$ 300\,L al día para 60\,m$^2$ de césped a 5\,L/m$^2$:
+más de 25\,m$^3$ en una temporada de tres meses.\end{codigo}
+\begin{truco}[Xerojardinería]
+Plantas autóctonas o de bajo consumo, acolchado (corteza, grava) que reduce la evaporación, el césped
+limitado a la zona que de verdad se pisa y riego por goteo. Muchos municipios restringen el riego en
+sequía: consulta las ordenanzas.
+\end{truco}
+
+\section{El jardín y los vecinos}
+\begin{legal}[Código Civil, arts.~591 y 592]
+\begin{itemize}
+\item Si no hay ordenanza ni costumbre del lugar, los \textbf{árboles altos} deben plantarse a
+  \textbf{2\,m} de la linde y los arbustos o árboles bajos a \textbf{50\,cm}. Puedes pedir que se arranquen
+  los plantados a menor distancia.
+\item Si las \textbf{ramas} del árbol del vecino se extienden sobre tu propiedad, puedes reclamar que las
+  corte; si son las \textbf{raíces}, puedes cortarlas tú mismo dentro de tu finca.
+\end{itemize}
+\end{legal}
+La caída de hojas o frutos no da derecho a cortar ramas por tu cuenta. Las quemas de restos vegetales
+suelen estar prohibidas o necesitar autorización (riesgo de incendio): usa el punto limpio o el compostaje.
+
+\section{Piscina}\label{sec:piscina}
+\subsection{Volumen}
+Todas las dosis dependen del volumen. Para una piscina rectangular, largo $\times$ ancho $\times$
+profundidad media:
+\begin{codigo}\py{pool\_volume(8, 4, 1.2, 1.8)} $\to$ 48\,m$^3$ (48\,000 litros).\end{codigo}
+
+\subsection{Los parámetros del agua}
+\begin{center}
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+Parámetro & Valor recomendado & Si se desvía \\
+\midrule
+pH & 7,2–7,6 & Alto: el cloro pierde eficacia, agua turbia, cal. Bajo: irrita ojos y corroe. \\
+Cloro libre & 1–2\,mg/L (ppm) & Bajo: algas y bacterias. Alto: irritación. \\
+Alcalinidad & 80–120\,mg/L & Estabiliza el pH. \\
+Ácido cianúrico & 30–50\,mg/L & Estabilizante del cloro al sol; por encima de 75 bloquea el cloro. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Mide con un kit de gotas o tiras dos o tres veces por semana en verano. \textbf{Corrige primero el pH}
+(con minorador o incrementador) y después el cloro.
+
+\subsection{Dosificar}
+1\,ppm equivale a 1\,g por m$^3$. Para subir el cloro libre $\Delta$ ppm con un producto de riqueza
+$r$ (fracción de cloro activo), hacen falta $V\,\Delta/r$ gramos.
+\begin{codigo}\py{pool\_dose\_grams(48, 2, 0.65)} $\to$ 148\,g de hipoclorito cálcico al 65\,\% para subir
+2\,ppm en 48\,m$^3$. Para un clorador salino a 4\,g/L, \py{salt\_needed\_kg(48)} $\to$ 192\,kg de sal.\end{codigo}
+
+\begin{peligro}[Productos químicos]
+\begin{itemize}
+\item \textbf{Nunca mezcles} productos de piscina entre sí (cloro y ácido liberan gas cloro) y añade
+  siempre el producto al agua, nunca agua sobre el producto.
+\item Guárdalos en su envase, cerrados, a la sombra, lejos de niños y separados (el ácido lejos del cloro).
+\item Báñate tras la dosificación sólo cuando el cloro vuelva a 1–2\,ppm (tras un tratamiento de choque,
+  al día siguiente).
+\end{itemize}
+\end{peligro}
+
+\subsection{Filtración}
+La depuradora debe recircular todo el volumen al menos una vez al día (dos en pleno verano o con mucho
+uso). Las horas necesarias son el volumen dividido por el caudal de la bomba. Una regla práctica
+equivalente: tantas horas como la temperatura del agua dividida entre dos.
+\begin{codigo}\py{filtration\_hours(48, 8)} $\to$ 6\,h al día con una bomba de 8\,m$^3$/h (una
+recirculación).\end{codigo}
+Haz un \textbf{lavado y enjuague} del filtro de arena cuando el manómetro suba unos 0,3–0,5\,bar sobre la
+presión con el filtro limpio. Limpia los cestillos de skimmers y prefiltro cada semana.
+
+\subsection{Seguridad e invernaje}
+\begin{itemize}
+\item Con niños: valla perimetral de al menos 1,2\,m con puerta de cierre automático, o cubierta de
+  seguridad; nunca dejar a un niño solo junto al agua, ni un instante.
+\item Las piscinas comunitarias tienen normas autonómicas (socorrista según tamaño y uso, horarios,
+  control sanitario); las de una sola vivienda, no.
+\item Invierno: no vacíes la piscina (el vaso puede levantarse o agrietarse por el nivel freático); usa un
+  invernador, baja el agua por debajo de los skimmers y cúbrela.
+\end{itemize}

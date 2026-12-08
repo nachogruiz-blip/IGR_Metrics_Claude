@@ -231,3 +231,94 @@ def rental_guarantees(monthly_rent: float) -> dict[str, float]:
     """Fianza legal (1 mensualidad, art. 36.1 LAU) y garantía adicional máxima (2 mensualidades, art. 36.5). Guía §4.2."""
     return {"fianza": monthly_rent, "garantia_adicional_max": 2 * monthly_rent,
             "total_max": 3 * monthly_rent}
+
+
+# --------------------------------------------------------------------------- fotovoltaica (guía §20)
+
+def pv_annual_yield(kwp: float, peak_sun_hours: float = 4.5, performance_ratio: float = 0.80) -> float:
+    """Producción anual E = P_pico · HSP · 365 · PR, en kWh (HSP ≈ 3,8–5,5 en España; PR ≈ 0,75–0,85). Guía §20.2."""
+    if not 0 < performance_ratio <= 1:
+        raise ValueError("0 < PR ≤ 1")
+    return kwp * peak_sun_hours * 365.0 * performance_ratio
+
+
+def panels_needed(target_wp: float, panel_wp: float = 450.0) -> int:
+    """Número de módulos para llegar a ``target_wp`` vatios pico. Guía §20.2."""
+    return math.ceil(target_wp / panel_wp - 1e-9)
+
+
+def pv_savings(production_kwh: float, self_consumption: float, price_buy: float, price_surplus: float,
+               compensation_cap: float | None = None) -> dict[str, float]:
+    """Ahorro anual: autoconsumo·p_compra + excedentes·p_compensación (con tope opcional). Guía §20.3.
+
+    En la compensación simplificada (RD 244/2019) los excedentes sólo descuentan el término de energía:
+    ``compensation_cap`` es ese importe (€/año) si quieres aplicarlo.
+    """
+    if not 0 <= self_consumption <= 1:
+        raise ValueError("0 ≤ fracción autoconsumida ≤ 1")
+    own = production_kwh * self_consumption
+    surplus = production_kwh - own
+    comp = surplus * price_surplus
+    if compensation_cap is not None:
+        comp = min(comp, compensation_cap)
+    return {"autoconsumo_kwh": own, "excedentes_kwh": surplus, "ahorro_autoconsumo": own * price_buy,
+            "compensacion": comp, "ahorro_total": own * price_buy + comp}
+
+
+def simple_payback(cost: float, annual_savings: float) -> float:
+    """Años de retorno simple: inversión / ahorro anual. Guía §20.3."""
+    if annual_savings <= 0:
+        raise ValueError("el ahorro anual debe ser positivo")
+    return cost / annual_savings
+
+
+# --------------------------------------------------------------------------- jardín y piscina (guía §22)
+
+def pool_volume(length_m: float, width_m: float, depth_min_m: float, depth_max_m: float | None = None) -> float:
+    """Volumen de una piscina rectangular con profundidad media (mín+máx)/2, en m³. Guía §22.3."""
+    depth = depth_min_m if depth_max_m is None else (depth_min_m + depth_max_m) / 2.0
+    return length_m * width_m * depth
+
+
+def pool_dose_grams(volume_m3: float, delta_ppm: float, active_fraction: float = 1.0) -> float:
+    """Gramos de producto para subir ``delta_ppm`` (1 ppm = 1 g/m³) con riqueza ``active_fraction``. Guía §22.3."""
+    if not 0 < active_fraction <= 1:
+        raise ValueError("0 < riqueza ≤ 1")
+    return volume_m3 * delta_ppm / active_fraction
+
+
+def filtration_hours(volume_m3: float, pump_m3_per_h: float, turnovers: float = 1.0) -> float:
+    """Horas de depuradora para recircular el volumen ``turnovers`` veces: n·V/Q. Guía §22.3."""
+    return turnovers * volume_m3 / pump_m3_per_h
+
+
+def salt_needed_kg(volume_m3: float, target_g_per_l: float = 4.0, current_g_per_l: float = 0.0) -> float:
+    """Sal para un clorador salino: V·(objetivo − actual) en kg (1 g/L = 1 kg/m³). Guía §22.3."""
+    return max(0.0, volume_m3 * (target_g_per_l - current_g_per_l))
+
+
+def irrigation_litres(area_m2: float, litres_per_m2: float) -> float:
+    """Agua de riego: superficie × dosis (césped en verano ≈ 4–6 L/m² y día). Guía §22.1."""
+    return area_m2 * litres_per_m2
+
+
+# --------------------------------------------------------------------------- accesibilidad (guía §24)
+
+def max_ramp_slope(length_m: float, accessible: bool = True) -> float:
+    """Pendiente máxima de una rampa (CTE DB SUA 1, §4.3.1): accesible 10 % (<3 m), 8 % (<6 m), 6 %; general 12 %. Guía §24.2."""
+    if not accessible:
+        return 0.12
+    if length_m < 3:
+        return 0.10
+    if length_m < 6:
+        return 0.08
+    return 0.06
+
+
+def ramp_length(height_m: float, accessible: bool = True) -> float:
+    """Longitud mínima de rampa para salvar ``height_m`` respetando la pendiente máxima de su tramo. Guía §24.2."""
+    for slope in ((0.10, 0.08, 0.06) if accessible else (0.12,)):
+        length = height_m / slope
+        if max_ramp_slope(length, accessible) >= slope - 1e-12:
+            return length
+    return height_m / 0.06

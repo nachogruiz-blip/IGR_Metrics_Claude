@@ -34,6 +34,16 @@ Inglete & mitad de la esquina & \py{miter\_angle}, \py{miter\_saw\_setting} \\
 Agujero para taco & taco + 5\,mm & \py{drill\_depth}, \py{PLUGS} \\
 Mortero 1:$r$ & §\ref{sec:mortero} & \py{mortar\_materials} \\
 Fianza y garantías & 1 + 2 mensualidades & \py{rental\_guarantees} \\
+Producción fotovoltaica & $P_\text{pico}\cdot\text{HSP}\cdot 365\cdot\text{PR}$ & \py{pv\_annual\_yield} \\
+Módulos necesarios & $\lceil P/P_\text{módulo}\rceil$ & \py{panels\_needed} \\
+Ahorro fotovoltaico & $f E p_c + \min((1-f)E p_v,\ \text{tope})$ & \py{pv\_savings} \\
+Retorno simple & inversión / ahorro anual & \py{simple\_payback} \\
+Agua de riego & $A\cdot q$ & \py{irrigation\_litres} \\
+Volumen de piscina & $l\cdot a\cdot (h_\text{mín}+h_\text{máx})/2$ & \py{pool\_volume} \\
+Dosis de producto & $V\Delta/r$ (1\,ppm = 1\,g/m$^3$) & \py{pool\_dose\_grams} \\
+Horas de filtración & $nV/Q$ & \py{filtration\_hours} \\
+Sal del clorador & $V(c_\text{obj}-c)$ & \py{salt\_needed\_kg} \\
+Pendiente de rampa & 10/8/6\,\% según longitud & \py{max\_ramp\_slope}, \py{ramp\_length} \\
 \bottomrule
 \end{longtable}
 \end{center}

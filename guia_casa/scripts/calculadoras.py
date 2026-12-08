@@ -12,6 +12,9 @@
   python scripts/calculadoras.py gas --m3 85 --factor 11.7
   python scripts/calculadoras.py mortero --litros 100 --proporcion 4
   python scripts/calculadoras.py fianza --renta 900
+  python scripts/calculadoras.py solar --kwp 4 --hsp 4.5 --autoconsumo 40 --precio-luz 0.16 --precio-excedente 0.06 --coste 5000
+  python scripts/calculadoras.py piscina --largo 8 --ancho 4 --prof-min 1.2 --prof-max 1.8 --bomba 8 --subir-cloro 2 --riqueza 65
+  python scripts/calculadoras.py rampa --altura 0.4
 """
 from __future__ import annotations
 
@@ -94,6 +97,28 @@ def main(argv: list[str] | None = None) -> list[str]:
     z = sub.add_parser("fianza", help="fianza y garantía adicional máxima de un alquiler (guía §4.2)")
     z.add_argument("--renta", type=float, required=True, help="€/mes")
 
+    pv = sub.add_parser("solar", help="producción, ahorro y retorno de placas de autoconsumo (guía §20.2–20.3)")
+    pv.add_argument("--kwp", type=float, required=True)
+    pv.add_argument("--hsp", type=float, default=4.5, help="horas solares pico")
+    pv.add_argument("--pr", type=float, default=0.80, help="rendimiento global")
+    pv.add_argument("--modulo", type=float, default=450.0, help="Wp por módulo")
+    pv.add_argument("--autoconsumo", type=float, default=40.0, help="%% de la producción autoconsumida")
+    pv.add_argument("--precio-luz", type=float, required=True, help="€/kWh")
+    pv.add_argument("--precio-excedente", type=float, required=True, help="€/kWh")
+    pv.add_argument("--coste", type=float, help="€ de la instalación")
+
+    pi = sub.add_parser("piscina", help="volumen, filtración y dosis de cloro (guía §22.3)")
+    pi.add_argument("--largo", type=float, required=True)
+    pi.add_argument("--ancho", type=float, required=True)
+    pi.add_argument("--prof-min", type=float, required=True)
+    pi.add_argument("--prof-max", type=float)
+    pi.add_argument("--bomba", type=float, help="m³/h de la depuradora")
+    pi.add_argument("--subir-cloro", type=float, help="ppm a subir")
+    pi.add_argument("--riqueza", type=float, default=100.0, help="%% de cloro activo del producto")
+
+    ra = sub.add_parser("rampa", help="longitud y pendiente de una rampa accesible (guía §24.2)")
+    ra.add_argument("--altura", type=float, required=True, help="m a salvar")
+
     x = ap.parse_args(argv)
     out: list[str] = []
     if x.cmd == "pintura":
@@ -144,6 +169,26 @@ def main(argv: list[str] | None = None) -> list[str]:
         out += [f"Fianza legal: {fmt(r['fianza'])} €",
                 f"Garantía adicional máxima: {fmt(r['garantia_adicional_max'])} €",
                 f"Total máximo exigible: {fmt(r['total_max'])} €"]
+    elif x.cmd == "solar":
+        prod = c.pv_annual_yield(x.kwp, x.hsp, x.pr)
+        r = c.pv_savings(prod, x.autoconsumo / 100, x.precio_luz, x.precio_excedente)
+        out += [f"Producción: {fmt(prod, 0)} kWh/año con {c.panels_needed(x.kwp * 1000, x.modulo)} módulos",
+                f"Autoconsumo: {fmt(r['autoconsumo_kwh'], 0)} kWh → {fmt(r['ahorro_autoconsumo'])} €",
+                f"Excedentes: {fmt(r['excedentes_kwh'], 0)} kWh → {fmt(r['compensacion'])} €",
+                f"Ahorro total: {fmt(r['ahorro_total'])} €/año"]
+        if x.coste:
+            out.append(f"Retorno simple: {fmt(c.simple_payback(x.coste, r['ahorro_total']), 1)} años")
+    elif x.cmd == "piscina":
+        vol = c.pool_volume(x.largo, x.ancho, x.prof_min, x.prof_max)
+        out.append(f"Volumen: {fmt(vol, 1)} m³")
+        if x.bomba:
+            out.append(f"Filtración: {fmt(c.filtration_hours(vol, x.bomba), 1)} h por recirculación")
+        if x.subir_cloro:
+            out.append(f"Producto: {fmt(c.pool_dose_grams(vol, x.subir_cloro, x.riqueza / 100), 0)} g")
+    elif x.cmd == "rampa":
+        length = c.ramp_length(x.altura)
+        out += [f"Longitud mínima: {fmt(length)} m",
+                f"Pendiente: {fmt(100 * x.altura / length, 1)} % (máxima admitida {fmt(100 * c.max_ramp_slope(length), 0)} %)"]
     for line in out:
         print(line)
     return out

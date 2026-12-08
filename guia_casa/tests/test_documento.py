@@ -58,6 +58,11 @@ def test_disclaimer_present():
     (["gas", "--m3", "85"], "994,5 kWh"),
     (["mortero", "--litros", "100"], "2 sacos"),
     (["fianza", "--renta", "900"], "2.700,00"),
+    (["solar", "--kwp", "4", "--precio-luz", "0.16", "--precio-excedente", "0.06", "--coste", "5000"],
+     "Retorno simple: 9,5 años"),
+    (["piscina", "--largo", "8", "--ancho", "4", "--prof-min", "1.2", "--prof-max", "1.8", "--bomba", "8",
+      "--subir-cloro", "2", "--riqueza", "65"], "Producto: 148 g"),
+    (["rampa", "--altura", "0.4"], "Longitud mínima: 5,00 m"),
 ])
 def test_cli(argv, expected, capsys):
     lines = calculadoras.main(argv)
