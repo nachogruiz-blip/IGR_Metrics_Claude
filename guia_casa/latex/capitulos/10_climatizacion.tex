@@ -1,0 +1,146 @@
+\chapter{Aire acondicionado, calefacción y aerotermia}\label{cap:clima}
+
+\section{La bomba de calor: una sola idea}
+Un aire acondicionado, una bomba de calor aire-aire y una aerotermia son la misma máquina: un
+circuito cerrado con un \textbf{refrigerante} que se evapora en un lado (absorbe calor) y se condensa
+en el otro (lo cede), movido por un \textbf{compresor}. No \emph{fabrica} calor: lo \emph{traslada}.
+Por eso por cada kWh de electricidad puede mover 3, 4 o 5\,kWh de calor.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,thick,rounded corners,minimum width=2.6cm,minimum height=1cm,align=center}]
+\node[box,fill=rojo!12] (cond) at (0,2.2) {condensador\\(cede calor)};
+\node[box,fill=azul!12] (evap) at (0,-0.6) {evaporador\\(absorbe calor)};
+\node[box,fill=fondo] (comp) at (3.4,0.8) {compresor\\(electricidad)};
+\node[box,fill=fondo] (val) at (-3.4,0.8) {válvula de\\expansión};
+\draw[-Latex,thick] (comp) |- (cond);
+\draw[-Latex,thick] (cond) -| (val);
+\draw[-Latex,thick] (val) |- (evap);
+\draw[-Latex,thick] (evap) -| (comp);
+\node[rojo,align=center] at (0,3.3) {interior en invierno / exterior en verano};
+\node[azul,align=center] at (0,-1.6) {exterior en invierno / interior en verano};
+\end{tikzpicture}
+\caption{Ciclo de una bomba de calor. Una válvula de cuatro vías invierte el sentido para pasar de
+frío a calor.}
+\label{fig:bomba}
+\end{figure}
+
+\subsection{Eficiencia: COP, EER, SCOP, SEER}
+\begin{itemize}
+\item \textbf{COP} (calor) y \textbf{EER} (frío): calor movido / electricidad consumida en un punto de
+  ensayo concreto.
+\item \textbf{SCOP} y \textbf{SEER}: lo mismo, pero estacional (promedio de una temporada en una zona
+  climática). Son los que aparecen en la etiqueta energética y los que sirven para comparar. Un
+  SEER de 7 y un SCOP de 4 (etiquetas A++/A+) son buenos valores para un split doméstico.
+\end{itemize}
+
+\section{Aire acondicionado}
+\subsection{Tipos}
+\begin{itemize}
+\item \textbf{Split} (una unidad interior y otra exterior) y \textbf{multisplit} (una exterior, varias
+  interiores).
+\item \textbf{Conductos}: una unidad oculta en el falso techo reparte el aire por rejillas. Más
+  silencioso y discreto, más caro de instalar.
+\item \textbf{Portátil}: una sola unidad con tubo a la ventana. Rinde mucho peor (el tubo calienta el
+  cuarto y crea depresión que aspira aire caliente); sólo para salir del paso.
+\end{itemize}
+Todos los actuales son \textbf{inverter}: el compresor varía su velocidad en lugar de arrancar y parar,
+lo que ahorra y da una temperatura más estable.
+
+\subsection{¿Cuánta potencia?}\label{sec:frigorias}
+Regla de bolsillo: unos \textbf{100\,W de frío por m$^2$} (80 en estancias bien aisladas y orientadas
+al norte; 120–130 con mucha cristalera al oeste o bajo cubierta). En España se habla aún de
+\emph{frigorías/hora}: $1\ \text{kW} = 860$\,frig/h.
+\begin{codigo}
+\py{cooling\_power\_estimate(20)} $\to$ 2\,000\,W; \quad \py{kw\_to\_frigorias(2.0)} $\to$ 1\,720\,frig/h:
+un split de 2,5\,kW (2\,150\,frig/h), el modelo comercial inmediatamente superior.
+\end{codigo}
+Sobredimensionar no enfría mejor: el aparato arranca y para, deshumidifica peor y gasta más.
+
+\subsection{Instalación y legalidad}
+\begin{itemize}
+\item La instalación la hace un \textbf{instalador habilitado} (RITE) con certificado de manipulación
+  de gases fluorados: es quien carga o recupera el refrigerante (hoy R32 en los domésticos).
+\item La unidad exterior en fachada puede requerir permiso de la comunidad (§\ref{sec:obras-comunidad})
+  y cumplir la ordenanza municipal (ubicación, ruido, goteo a la vía pública).
+\item El \textbf{desagüe de condensados} debe ir a un sumidero o a una bomba de condensados, no gotear
+  a la calle ni al balcón del vecino.
+\end{itemize}
+
+\subsection{Mantenimiento}
+\begin{pasos}{puesta a punto de un split}
+\begin{enumerate}
+\item Filtros de la unidad interior: sácalos, aspíralos o lávalos con agua tibia, sécalos a la sombra.
+  Cada 2–4 semanas en temporada.
+\item Limpia la batería interior con espuma específica si huele a humedad.
+\item Comprueba que el desagüe gotea al poner frío (si gotea por dentro de la casa, está obstruido).
+\item Unidad exterior: que nada tape la rejilla; limpia hojas y polvo con un cepillo suave.
+\item Revisión profesional (gas, presiones, limpieza a fondo) cada 1–2 años o si enfría poco.
+\end{enumerate}
+\end{pasos}
+\begin{truco}Temperatura de consigna en verano: 25–27\,°C. Cada grado menos supone en torno a un
+7\,\% más de consumo. Usa persianas y toldos de día y ventila de noche.\end{truco}
+
+\section{Calefacción por agua}
+Una caldera (de gas, gasóleo o biomasa) o una bomba de calor aire-agua calienta agua que circula por:
+\begin{itemize}
+\item \textbf{Radiadores}: convencionales a 60–80\,°C o de baja temperatura a 45–55\,°C.
+\item \textbf{Suelo radiante}: tubos bajo el pavimento a 30–40\,°C. Muy confortable y eficiente con
+  aerotermia; reacciona lento (no sirve encender y apagar a ratos).
+\item \textbf{Fancoils}: radiadores con ventilador; pueden también enfriar.
+\end{itemize}
+\textbf{Válvulas termostáticas} en los radiadores ajustan cada cuarto (posición 3 $\approx$ 20\,°C). En
+calefacción central de edificio, la normativa (RD~736/2020) obliga en muchos casos a instalar
+repartidores de costes para pagar según el consumo de cada vivienda.
+
+Temperatura de confort razonable en invierno: 19–21\,°C de día, 15–17\,°C de noche.
+
+\section{Aerotermia}\label{sec:aerotermia}
+Es una \textbf{bomba de calor aire-agua}: toma calor del aire exterior y lo entrega al agua de la
+calefacción y del \textbf{agua caliente sanitaria} (ACS), que se acumula en un depósito. Muchas
+también enfrían por suelo radiante o fancoils.
+
+\subsection{Cuándo es buena idea}
+\begin{itemize}
+\item Vivienda razonablemente aislada (o en rehabilitación energética).
+\item Emisores de baja temperatura: suelo radiante, radiadores sobredimensionados o de baja
+  temperatura. Con radiadores pequeños pensados para 80\,°C funciona, pero con peor SCOP.
+\item Sitio para la unidad exterior (ruido, permiso de la comunidad) y para el depósito de ACS
+  (150–300\,L).
+\item Contrato eléctrico adaptado: suele hacer falta subir algo de potencia.
+\end{itemize}
+
+\subsection{Cuánto gasta}
+La electricidad necesaria es la demanda de calor dividida por el SCOP:
+\[
+E_{\text{elec}} = \frac{Q}{\text{SCOP}},\qquad
+\text{coste}_{\text{aero}} = \frac{Q}{\text{SCOP}}\,p_e,\qquad
+\text{coste}_{\text{caldera}} = \frac{Q}{\eta}\,p_g .
+\]
+\begin{codigo}
+Una casa con una demanda de 8\,000\,kWh/año: \py{heating\_cost\_comparison(8000, 3.5, 0.16, 0.92, 0.09)}
+$\to$ aerotermia 365,71\eur, caldera de gas 782,61\eur, ahorro 416,89\eur{} al año (sin contar
+términos fijos ni mantenimiento).
+\end{codigo}
+El ahorro depende mucho de los precios de la luz y del gas, del SCOP real y de si al quitar el gas
+eliminas su término fijo. La instalación cuesta bastante más que una caldera; ha habido ayudas
+públicas y deducciones en el IRPF por mejora de eficiencia energética (con certificado energético antes
+y después): comprueba su vigencia en el momento de la obra.
+
+\subsection{Mantenimiento}
+\begin{itemize}
+\item Presión del circuito de agua (como en una caldera, 1–2\,bar) y filtro de agua (limpiarlo cada año).
+\item Unidad exterior despejada; en invierno hace ciclos de \emph{desescarche} (sale vapor): es normal.
+\item \textbf{Legionela}: el depósito de ACS debe subir periódicamente a 60–70\,°C (función
+  antilegionela, a menudo con una resistencia de apoyo). No la desactives para ahorrar.
+\item Revisión anual por la empresa mantenedora (RITE).
+\end{itemize}
+
+\section{Otras opciones}
+\begin{itemize}
+\item \textbf{Radiadores eléctricos, acumuladores y suelo radiante eléctrico}: rendimiento 1 (1\,kWh
+  eléctrico $\to$ 1\,kWh de calor). Baratos de instalar, caros de usar salvo uso puntual.
+\item \textbf{Estufas de pellets o leña}: necesitan chimenea con salida reglamentaria y limpieza anual.
+\item \textbf{Geotermia}: bomba de calor que toma calor del terreno; SCOP altísimo, obra cara.
+\item \textbf{Ventilador de techo}: con 30–60\,W da una sensación de 2–3\,°C menos.
+\end{itemize}

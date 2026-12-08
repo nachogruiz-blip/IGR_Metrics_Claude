@@ -1,0 +1,64 @@
+\chapter{Fórmulas, tablas y calculadoras}\label{ap:formulas}
+
+Todas las funciones están en \texttt{casa/calculos.py} y se usan desde Python
+(\py{from casa import calculos}) o con \texttt{scripts/calculadoras.py}.
+
+\begin{center}
+\small
+\begin{longtable}{p{0.27\textwidth}p{0.33\textwidth}p{0.30\textwidth}}
+\toprule
+Cálculo & Fórmula & Función \\
+\midrule
+\endhead
+Intensidad & $I = P/(V\cos\varphi)$ & \py{current} \\
+Coste de energía & $P\,t/1000\cdot p$ & \py{energy\_cost} \\
+Potencia simultánea & $k\sum P_i$ & \py{simultaneous\_power} \\
+Caída de tensión & $\Delta V = 2LI/(\gamma S)$ & \py{voltage\_drop} \\
+Sección mínima (3\,\%) & $S \ge 2LI/(\gamma\cdot 0{,}03\,V)$ & \py{min\_section} \\
+Circuitos C1–C5 & tabla~\ref{tab:circuitos} & \py{CIRCUITS} \\
+Gas facturado & $E = V\cdot f_c$ & \py{gas\_m3\_to\_kwh} \\
+Frigorías & $1\ \text{kW} = 860$\,frig/h & \py{kw\_to\_frigorias} \\
+Potencia de frío & $P\approx 100\,\text{W/m}^2\cdot A$ & \py{cooling\_power\_estimate} \\
+Consumo de bomba de calor & $E = Q/\text{SCOP}$ & \py{heat\_pump\_electricity} \\
+Aerotermia frente a caldera & $Q\,p_e/\text{SCOP}$ vs.\ $Q\,p_g/\eta$ & \py{heating\_cost\_comparison} \\
+Punto de rocío & Magnus, §\ref{sec:rocio} & \py{dew\_point}, \py{condensation\_risk} \\
+Presión & 1\,bar $= 10{,}2$\,m c.a. & \py{bar\_to\_mca} \\
+Caudal & $60\,V/t$ (L/min) & \py{flow\_rate} \\
+Desnivel de desagüe & $h = L\cdot i$ & \py{drain\_drop} \\
+Superficie de paredes & $P\,h - A_\text{huecos}$ & \py{wall\_area} \\
+Litros de pintura & $A\,n(1+m)/R$ & \py{paint\_litres}, \py{cans\_needed} \\
+Cajas de suelo & $\lceil A(1+m)/a\rceil$ & \py{floor\_boxes} \\
+Azulejos & $\lceil A(1+m)/((w+j)(h+j))\rceil$ & \py{tiles\_needed} \\
+Tiras de rodapié & $\lceil (P-\sum d)(1+m)/\ell\rceil$ & \py{skirting\_pieces} \\
+Inglete & mitad de la esquina & \py{miter\_angle}, \py{miter\_saw\_setting} \\
+Agujero para taco & taco + 5\,mm & \py{drill\_depth}, \py{PLUGS} \\
+Mortero 1:$r$ & §\ref{sec:mortero} & \py{mortar\_materials} \\
+Fianza y garantías & 1 + 2 mensualidades & \py{rental\_guarantees} \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+\section*{Equivalencias útiles}
+\begin{itemize}
+\item 1\,kWh = 3,6\,MJ = 860\,kcal. \quad 1\,frigoría/h = 1\,kcal/h $\approx$ 1,163\,W.
+\item 1\,bar = 100\,kPa $\approx$ 10,2\,m de columna de agua $\approx$ 1\,kg/cm$^2$.
+\item 1\,m$^3$ de gas natural $\approx$ 10,5–12\,kWh (según el factor de conversión).
+\item Bombilla incandescente de 60\,W $\approx$ 800\,lm $\approx$ LED de 7–9\,W.
+\item Pendiente del 2\,\% = 2\,cm por metro.
+\end{itemize}
+
+\section*{Rendimientos orientativos}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Material & Rendimiento \\
+\midrule
+Pintura plástica & 8–12\,m$^2$/L y mano \\
+Esmalte & 10–14\,m$^2$/L y mano \\
+Barniz para parquet & 10–12\,m$^2$/L y mano \\
+Cemento cola (llana de 6\,mm) & 3–4\,kg/m$^2$ \\
+Material de rejuntado (pieza 30$\times$60, junta 2\,mm) & 0,2–0,4\,kg/m$^2$ \\
+Masilla de alisar (gotelé) & 1–1,5\,kg/m$^2$ por capa \\
+\bottomrule
+\end{tabular}
+\end{center}

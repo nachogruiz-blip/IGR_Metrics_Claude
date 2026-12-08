@@ -1,0 +1,116 @@
+\chapter{Rodapiés, molduras y remates}\label{cap:rodapies}
+
+El rodapié protege la base de la pared de golpes y fregonas y tapa la junta entre suelo y pared
+(incluida la junta de dilatación de un suelo flotante). Bien puesto, remata una habitación; mal
+cortado, es lo primero que se ve.
+
+\section{Tipos}
+\begin{itemize}
+\item \textbf{MDF lacado blanco}: el más usado; barato, fácil de cortar y de repintar. Teme el agua.
+\item \textbf{Madera maciza o chapada}: a juego con el parquet o la carpintería.
+\item \textbf{PVC o poliestireno}: resistente al agua (baños, cocinas, alquileres), algunos con canal
+  para pasar cables.
+\item \textbf{Cerámico}: a juego con el gres, se pega con cemento cola y se rejunta.
+\item \textbf{Aluminio}: estilo moderno, a veces enrasado con la pared.
+\end{itemize}
+
+\section{Medir y comprar}\label{sec:medir-rodapie}
+Suma la longitud de todas las paredes, resta los pasos de puerta y añade un 10\,\% por cortes y
+empalmes. Las tiras suelen medir 2,2–2,5\,m.
+\begin{codigo}\py{skirting\_pieces(18, (0.8, 0.8))} $\to$ 8 tiras de 2,4\,m para una habitación de
+5$\times$4\,m con dos puertas.\end{codigo}
+
+\section{Cortar a inglete}\label{sec:inglete}
+En una esquina, dos piezas se unen cortadas cada una con un ángulo igual a la \textbf{mitad del ángulo
+de la esquina}: en una esquina de 90°, dos cortes de 45° que suman 90°.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+% esquina interior (vista en planta)
+\begin{scope}
+\fill[pattern=north east lines,pattern color=black!40] (0,0) rectangle (-0.3,3.3);
+\fill[pattern=north east lines,pattern color=black!40] (-0.3,3.3) rectangle (3.3,3.0);
+\draw[thick] (0,0) -- (0,3) -- (3.3,3);
+\fill[azul!25,draw=azul,thick] (0,0) -- (0,3) -- (0.4,2.6) -- (0.4,0) -- cycle;
+\fill[rojo!25,draw=rojo,thick] (0,3) -- (3.3,3) -- (3.3,2.6) -- (0.4,2.6) -- cycle;
+\draw[dashed] (0,3) -- (0.9,2.1);
+\node at (1.6,1.2) {esquina interior};
+\node[font=\scriptsize] at (1.05,2.25) {45°};
+\node[font=\scriptsize,align=center] at (-1.1,1.5) {pared};
+\end{scope}
+% esquina exterior
+\begin{scope}[xshift=7cm]
+\fill[pattern=north east lines,pattern color=black!40] (0,0) rectangle (2.6,2.6);
+\draw[thick] (2.6,0) -- (2.6,2.6) -- (0,2.6);
+\fill[azul!25,draw=azul,thick] (2.6,0) -- (2.6,2.6) -- (3.0,3.0) -- (3.0,0) -- cycle;
+\fill[rojo!25,draw=rojo,thick] (0,2.6) -- (2.6,2.6) -- (3.0,3.0) -- (0,3.0) -- cycle;
+\draw[dashed] (2.6,2.6) -- (3.5,3.5);
+\node[align=center] at (1.3,1.3) {pilar o\\tabique};
+\node at (1.8,-0.5) {esquina exterior};
+\end{scope}
+\end{tikzpicture}
+\caption{Vista en planta de las uniones a inglete. En la interior, la cara vista de cada pieza es la
+más corta; en la exterior, la más larga.}
+\label{fig:inglete}
+\end{figure}
+
+\begin{pasos}{cortar con caja de ingletes o ingletadora}
+\begin{enumerate}
+\item Coloca la pieza \textbf{de pie, apoyada contra el respaldo} de la caja o la ingletadora, como irá
+  en la pared (la cara trasera contra el respaldo, el canto inferior sobre la base). Así el corte de
+  45° queda correcto sin pensar en el bisel.
+\item Marca en la pieza el punto de la esquina y el sentido del corte (dibuja la inclinación con
+  lápiz).
+\item Haz los cortes con la sierra fina y sin forzar; prueba antes con dos recortes en la esquina.
+\end{enumerate}
+\end{pasos}
+
+\subsection{Esquinas que no son de 90°}
+Las paredes casi nunca son perfectamente rectas. Mide la esquina con una \emph{falsa escuadra} o un
+transportador digital y corta a la mitad.
+\begin{codigo}\py{miter\_angle(90)} $\to$ 45°; \py{miter\_angle(135)} $\to$ 67,5° respecto al canto, que en
+la escala de una ingletadora (0° = corte recto) es \py{miter\_saw\_setting(135)} $\to$ 22,5°. Una esquina de
+92° se corta a 46° (44° en la escala).\end{codigo}
+
+\subsection{El corte a media madera (contraperfil)}
+En esquinas \emph{interiores} con rodapiés moldurados, los profesionales prefieren el
+\textbf{contraperfil}: una pieza va recta contra la esquina y la otra se corta con el perfil de la
+primera (se corta a 45°, se repasa la línea de la moldura con un lápiz y se recorta con una segueta
+siguiendo la línea). Así la unión no se abre si la pared se mueve.
+
+\subsection{Empalmes en tramos rectos}
+Si una pared es más larga que una tira, une dos piezas con \textbf{cortes paralelos a 45°} (bisel
+sobre bisel) en lugar de a tope: la junta se disimula y no se abre. Procura que el empalme no quede
+frente a la puerta.
+
+\section{Fijar}
+\begin{itemize}
+\item \textbf{Adhesivo de montaje} en cordones o puntos en la trasera, y presión (o unas puntas sin
+  cabeza para sujetarlo mientras seca). Es lo habitual sobre yeso y en pisos con suelo flotante.
+\item \textbf{Clavos sin cabeza} con martillo o clavadora, en ángulo, y repasar con botador.
+\item \textbf{Clips} de fijación atornillados a la pared: permiten quitar el rodapié para pasar cables.
+\item \textbf{Tornillo y taco} en paredes irregulares que exigen fuerza, con la cabeza hundida y
+  tapada.
+\end{itemize}
+\begin{clave}Con suelo flotante, el rodapié se fija a la \emph{pared}, nunca al suelo: el suelo debe poder
+moverse por debajo.\end{clave}
+
+\section{Rematar}
+\begin{enumerate}
+\item Rellena los agujeros de clavos y los ingletes abiertos con masilla para madera o acrílica.
+\item Sella la junta entre rodapié y pared con \textbf{masilla acrílica} (pintable) aplicada con
+  pistola y alisada con el dedo húmedo. No uses silicona si vas a pintar: la pintura no agarra.
+\item Retoca la pintura o el lacado.
+\end{enumerate}
+
+\section{Otras molduras}
+\begin{itemize}
+\item \textbf{Tapajuntas} de puertas: se cortan a 45° en las esquinas superiores y se clavan al marco
+  dejando 3–5\,mm de ``retranqueo'' (que se vea un filo del marco).
+\item \textbf{Molduras de techo (cornisas) de poliestireno o escayola}: se pegan con adhesivo
+  específico; los ingletes se cortan con la pieza apoyada en la caja en la misma posición que irá en
+  la esquina techo-pared (la caja tiene marcas para ello).
+\item \textbf{Perfiles de transición} entre suelos de distinta altura y \textbf{cantoneras} para
+  esquinas de pared vulnerables.
+\end{itemize}

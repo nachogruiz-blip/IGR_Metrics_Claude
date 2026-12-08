@@ -1,0 +1,168 @@
+\chapter{Fontanería y saneamiento}\label{cap:fontaneria}
+
+La fontanería de una casa son dos redes que nunca deben mezclarse: la de \textbf{suministro} (agua
+limpia a presión, fría y caliente) y la de \textbf{evacuación} (aguas usadas, por gravedad, sin
+presión). La primera falla por fugas; la segunda, por atascos y olores.
+
+\section{Presión y caudal}\label{sec:presion}
+La presión se mide en bar: 1\,bar equivale a una columna de agua de unos 10\,m. El Código Técnico
+(CTE DB~HS4) pide en los grifos al menos 1\,bar (1,5\,bar en calentadores) y como máximo 5\,bar; lo
+cómodo son 2,5–3,5\,bar. Si la red da más, se instala una \textbf{válvula reductora de presión}
+tras el contador; si da menos (pisos altos), un grupo de presión comunitario.
+\begin{truco}[Prueba del cubo]
+Abre a tope el grifo de la ducha sobre un cubo de 10\,L y cronometra. Si tarda 60\,s, el caudal es de
+10\,L/min: correcto. Por debajo de 6\,L/min, revisa aireadores, la alcachofa (cal) y la llave de paso
+medio cerrada.
+\end{truco}
+\begin{codigo}\py{bar\_to\_mca(3)} $\to$ 30,6\,m c.a. \quad \py{flow\_rate(10, 60)} $\to$ 10\,L/min.\end{codigo}
+
+\section{Llaves de corte}
+\begin{itemize}
+\item \textbf{Llave general} de la vivienda: tras el contador (en la batería del portal o en el rellano)
+  y otra a la entrada de la casa.
+\item \textbf{Llaves de cuarto}: una para cocina y otra por baño, con fría y caliente.
+\item \textbf{Llaves de escuadra}: bajo cada lavabo, fregadero e inodoro, de donde sale el flexo.
+\end{itemize}
+Las llaves que no se mueven en años se agarrotan. \textbf{Ábrelas y ciérralas dos veces al año}; si
+gotean por el eje al moverlas, aprieta ligeramente la tuerca del prensaestopas.
+
+\section{Materiales}
+\begin{center}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Material & Dónde y cómo se une \\
+\midrule
+Cobre & Suministro en casas de los 70–2000. Soldadura con estaño y racores de compresión. \\
+Multicapa (PEX-Al-PEX) & Lo más habitual hoy en reformas. Racores de presión (prensados) o de compresión. \\
+PEX, polibutileno & Tubo flexible, en ``araña'' desde un colector. \\
+Hierro galvanizado & Casas antiguas: se oxida por dentro (agua rojiza, poca presión). Candidato a sustituir. \\
+Plomo & Prohibido en agua de consumo; si lo tienes, sustitúyelo. \\
+PVC & Desagües y bajantes. Unión encolada con adhesivo para PVC o junta elástica. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Sellar roscas}
+\begin{itemize}
+\item \textbf{Cinta de teflón}: en roscas cónicas o cilíndricas sin junta; 8–12 vueltas \emph{en el
+  sentido de la rosca} (en el sentido de las agujas del reloj mirando el extremo del tubo), que al
+  enroscar no se deshaga.
+\item \textbf{Hilo sellador o cáñamo con pasta}: más fiable en roscas grandes o que haya que orientar.
+\item \textbf{Junta plana} (fibra o goma): en las tuercas locas de flexos y latiguillos. Aquí
+  \emph{no} se pone teflón: sella la junta, no la rosca.
+\end{itemize}
+
+\section{Grifos}
+\subsection{Grifo que gotea}
+\begin{itemize}
+\item \textbf{Grifo de dos mandos} (bicontrol): la montura de cada mando tiene una zapata de goma o
+  unas pastillas cerámicas. Se cierra el agua, se desmonta el mando, se desenrosca la montura y se
+  cambia la zapata o la montura entera (lleva la vieja a la tienda).
+\item \textbf{Monomando}: lleva un \emph{cartucho cerámico} (de 35 o 40\,mm). Si gotea o cuesta mover
+  la palanca, se cambia el cartucho: se quita el embellecedor y el tornillo de la palanca, la tuerca
+  de la tapa, y se sustituye por uno igual.
+\item Gotea por la base del caño giratorio: juntas tóricas del caño.
+\end{itemize}
+
+\subsection{Cambiar un grifo de lavabo o fregadero}
+\begin{pasos}{sustituir un monomando}
+\begin{enumerate}
+\item Cierra las llaves de escuadra y abre el grifo para descargar presión.
+\item Desenrosca los flexos de las llaves (llave fija o inglesa; sujeta la llave de escuadra con otra
+  para no girarla).
+\item Afloja la tuerca o la varilla de fijación bajo la encimera y saca el grifo.
+\item Limpia el asiento, monta el grifo nuevo con su junta, enrosca sus flexos (vienen con él) y
+  fíjalo.
+\item Conecta los flexos a las llaves de escuadra (caliente a la izquierda) sin teflón (llevan junta).
+\item Abre despacio y comprueba fugas con papel de cocina seco en cada unión.
+\end{enumerate}
+\end{pasos}
+
+\begin{truco}Poco chorro y salpicaduras: desenrosca el aireador de la boca del grifo y déjalo una
+noche en vinagre. Lo mismo con la alcachofa de la ducha.\end{truco}
+
+\section{La cisterna}
+\begin{itemize}
+\item \textbf{No para de correr agua a la taza}: el agua se escapa por la \emph{válvula de descarga}
+  (junta de goma del fondo sucia o deformada) o rebosa por el tubo de rebose porque el
+  \emph{grifo de llenado} no corta (bájale el nivel con su tornillo o cambia la junta o el grifo).
+\item \textbf{Prueba del colorante}: unas gotas de colorante alimentario en la cisterna; si a los
+  20 minutos sin tirar el agua de la taza está coloreada, la descarga pierde.
+\item \textbf{Tarda en llenarse}: filtro del grifo de llenado con cal o llave de escuadra medio cerrada.
+\end{itemize}
+Las válvulas de descarga y grifos de llenado universales se cambian en media hora con la llave de
+escuadra cerrada.
+
+\section{Desagües y atascos}\label{sec:desagues}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+% lavabo
+\draw[thick] (-1.6,3.2) -- (-1.1,2.4) -- (1.1,2.4) -- (1.6,3.2);
+\node at (0,3.45) {lavabo};
+% tubo de bajada, U y salida (pared exterior e interior del tubo)
+\fill[azul!35] (-0.2,1.2) -- (-0.2,0.9) arc[start angle=180,end angle=360,radius=0.6] -- (1.0,1.2) -- (0.6,1.2) -- (0.6,0.9) arc[start angle=360,end angle=180,radius=0.2] -- (0.2,1.2) -- cycle;
+\draw[thick] (-0.2,2.4) -- (-0.2,0.9) arc[start angle=180,end angle=360,radius=0.6] -- (1.0,1.6) -- (4.2,1.45);
+\draw[thick] (0.2,2.4) -- (0.2,0.9) arc[start angle=180,end angle=360,radius=0.2] -- (0.6,2.0) -- (4.2,1.85);
+\draw[thick] (4.2,1.2) -- (4.2,2.4);
+\node[anchor=west,align=left] at (4.35,1.75) {bajante\\(pendiente 1--2\,\%)};
+\draw[-Latex] (2.2,0.3) node[anchor=west,align=left]{cierre hidráulico: el agua retenida\\impide que suban los olores} -- (0.75,0.55);
+\end{tikzpicture}
+\caption{Sifón en U bajo un lavabo. Si huele, casi siempre es un sifón seco o mal sellado.}
+\label{fig:sifon}
+\end{figure}
+
+\begin{pasos}{desatascar, de menos a más}
+\begin{enumerate}
+\item \textbf{Agua muy caliente} (no hirviendo en tuberías de PVC) con un chorro de lavavajillas: para
+  grasa.
+\item \textbf{Desatascador de ventosa}: tapa el rebosadero con un trapo húmedo, llena un poco de agua
+  y bombea con fuerza diez o quince veces.
+\item \textbf{Desmontar el sifón}: un cubo debajo, desenroscar a mano las tuercas, limpiar y volver a
+  montar con sus juntas. Es lo más eficaz en lavabos (pelos, jabón).
+\item \textbf{Muelle desatascador} (sonda de espiral) por el desagüe o por el sifón hacia la pared.
+\item \textbf{Productos químicos}: último recurso, nunca mezclados entre sí ni con lejía, con guantes y
+  gafas, y no si después vas a desmontar (el agua retenida quema). La sosa cáustica daña tuberías
+  viejas y el cromado.
+\item Si atasca la casa entera o rebosa el inodoro al usar otro aparato, el problema está en el
+  ramal o la bajante: fontanero con máquina o cámara; si es bajante común, la comunidad.
+\end{enumerate}
+\end{pasos}
+
+Un desagüe nuevo debe tener pendiente hacia la bajante: entre el 1 y el 4\,\% (2\,\% habitual), es
+decir, 2\,cm por metro. Con pendiente excesiva el agua corre y deja los sólidos; sin pendiente, se
+estanca.
+\begin{codigo}\py{drain\_drop(3.5)} $\to$ 0,07\,m: un desagüe de 3,5\,m baja 7\,cm.\end{codigo}
+
+\section{Silicona sanitaria}
+La junta entre bañera o plato y azulejo se renueva cuando ennegrece (moho) o se despega:
+\begin{enumerate}
+\item Retira la vieja con cúter y rasqueta; limpia restos con alcohol; seca bien (24\,h si hace falta).
+\item Llena la bañera de agua (se asienta y la junta no trabaja después a tracción).
+\item Cinta de carrocero a ambos lados de la junta, a 3–4\,mm.
+\item Cordón continuo de silicona \emph{sanitaria} (con fungicida); alisa con el dedo mojado en agua
+  jabonosa o con una espátula de juntas.
+\item Retira la cinta antes de que la silicona forme piel; deja 24\,h sin mojar.
+\end{enumerate}
+
+\section{Termo eléctrico y agua caliente}
+\begin{itemize}
+\item La \textbf{válvula de seguridad} gotea un poco mientras calienta: es normal (la dilatación del
+  agua). Conéctala a un desagüe. Si gotea siempre, la presión de red es alta o la válvula está
+  sucia: acciona su palanca una vez al mes.
+\item El \textbf{ánodo de magnesio} se sacrifica para que no se corroa el depósito: revísalo cada
+  2–3 años (más con agua dura) y cámbialo si está consumido.
+\item \textbf{Temperatura}: a 60\,°C se previene la \emph{legionela}; por debajo de 50\,°C de forma
+  sostenida, el riesgo aumenta. Si tiene programa antilegionela, úsalo.
+\item Si vas a estar fuera, déjalo encendido a baja temperatura o apágalo y al volver caliéntalo a
+  60\,°C antes de usar.
+\end{itemize}
+
+\section{Prevenir}
+\begin{itemize}
+\item Flexos: duran unos 5–10 años. Si están oxidados, abombados o tienen más de diez años, cámbialos
+  (son la causa más frecuente de inundaciones).
+\item Lavadora y lavavajillas: cierra su llave si te vas de viaje.
+\item Zonas frías (casas de campo): vacía la instalación en heladas o aísla las tuberías exteriores.
+\item Agua dura: un descalcificador protege termo y aparatos; un filtro antical en la lavadora ayuda poco.
+\end{itemize}
