@@ -1,0 +1,78 @@
+\chapter{Ejercicios resueltos}\label{ap:ejercicios}
+
+Casos completos que combinan varios capítulos. Las cifras se comprueban en
+\texttt{tests/test\_ejercicios.py}.
+
+\section*{D.1. Reformar un dormitorio}
+\textbf{Enunciado.} Dormitorio de 3,5$\times$3\,m y 2,5\,m de altura, con una puerta de 0,8$\times$2\,m y
+una ventana de 1,2$\times$1,2\,m. Se pintan paredes (dos manos, 10\,m$^2$/L) y techo, se pone suelo
+laminado en cajas de 2,13\,m$^2$ y rodapié en tiras de 2,4\,m.
+
+\textbf{Solución.} Perímetro $2(3{,}5+3)=13$\,m; huecos $1{,}6+1{,}44=3{,}04$\,m$^2$.
+\begin{itemize}
+\item Paredes: $13\cdot 2{,}5-3{,}04 = 29{,}46$\,m$^2$ $\Rightarrow$ $29{,}46\cdot 2/10\cdot 1{,}1 = 6{,}48$\,L: dos botes de 4\,L.
+\item Techo: $10{,}5$\,m$^2$ $\Rightarrow$ $2{,}31$\,L: un bote de 4\,L de pintura de techos.
+\item Suelo: $\lceil 10{,}5\cdot 1{,}08/2{,}13\rceil = 6$ cajas.
+\item Rodapié: $\lceil (13-0{,}8)\cdot 1{,}1/2{,}4\rceil = 6$ tiras.
+\end{itemize}
+\py{wall\_area}, \py{paint\_litres}, \py{cans\_needed}, \py{floor\_boxes}, \py{skirting\_pieces}.
+
+\section*{D.2. ¿Por qué salta el automático de la cocina?}
+\textbf{Enunciado.} En el circuito C5 (PIA de 16\,A) se enchufan a la vez un hervidor de 2\,200\,W, una
+tostadora de 900\,W y una freidora de aire de 1\,500\,W.
+
+\textbf{Solución.} $P = 4\,600$\,W $\Rightarrow$ $I = 4\,600/230 = 20$\,A $>$ 16\,A: el PIA dispara por
+sobrecarga al cabo de unos segundos o minutos. No es una avería: hay que repartir los aparatos entre C2 y
+C5 o no usarlos a la vez. Nunca subir el PIA a 20\,A (§\ref{sec:cuadro}). \py{current(4600)} $\to$ 20\,A.
+
+\section*{D.3. Un enchufe para el coche eléctrico en el garaje}
+\textbf{Enunciado.} Un cargador de 7,4\,kW (32\,A) a 35\,m del cuadro.
+
+\textbf{Solución.} Por caída de tensión: $S \ge 2\cdot 35\cdot 32/(48\cdot 0{,}03\cdot 230) = 6{,}76$\,mm$^2$,
+es decir, \textbf{10\,mm$^2$} (\py{min\_section(35, 32)}). Con 10\,mm$^2$ caen $2\cdot 35\cdot 32/(48\cdot
+10) = 4{,}67$\,V (2,0\,\%). Además hará falta revisar la potencia contratada y lo hará un instalador
+(circuito nuevo, ITC-BT-52).
+
+\section*{D.4. Moho en la esquina del dormitorio}
+\textbf{Enunciado.} Por la mañana, el dormitorio está a 19\,°C y 70\,\% de humedad; un termómetro de
+infrarrojos marca 12\,°C en la esquina de fachada.
+
+\textbf{Solución.} Punto de rocío: $T_r = 13{,}4$\,°C (\py{dew\_point(19, 0.70)}). La esquina está por debajo:
+condensa, y el moho es de condensación, no una fuga. Si se baja la humedad al 55\,\%, $T_r = 9{,}8$\,°C y
+deja de condensar: ventilar al levantarse, puerta abierta, y a medio plazo aislar el puente térmico
+(cap.~\ref{cap:humedades}).
+
+\section*{D.5. ¿Compensa la aerotermia con placas?}
+\textbf{Enunciado.} Una casa necesita 9\,000\,kWh de calor al año. Caldera de gas con $\eta = 0{,}9$ y gas a
+0,10\eur/kWh, frente a aerotermia con SCOP 3,6 y luz a 0,18\eur/kWh.
+
+\textbf{Solución.} Caldera: $9\,000/0{,}9\cdot 0{,}10 = 1\,000$\eur. Aerotermia: $9\,000/3{,}6\cdot 0{,}18 = 450$\eur.
+Ahorro de 550\eur{} al año, más el término fijo del gas si se da de baja. Si parte de los 2\,500\,kWh
+eléctricos de la aerotermia se cubren con placas en horas de sol (ACS por la tarde), el ahorro crece.
+\py{heating\_cost\_comparison(9000, 3.6, 0.18, 0.9, 0.10)}.
+
+\section*{D.6. Dimensionar unas placas}
+\textbf{Enunciado.} Consumo anual de 4\,500\,kWh, la mitad durante el día. Zona con HSP = 5, PR = 0,8.
+Módulos de 450\,Wp; luz a 0,16\eur/kWh y excedentes a 0,05\eur/kWh; presupuesto de 1\,300\eur/kWp.
+
+\textbf{Solución.} Para cubrir el consumo diurno (2\,250\,kWh) con margen se eligen 3\,kWp:
+producción $3\cdot 5\cdot 365\cdot 0{,}8 = 4\,380$\,kWh, 7 módulos (\py{panels\_needed(3000)}). Si se
+autoconsume el 45\,\%: $1\,971$\,kWh $\cdot$ 0,16 = 315,36\eur{} y $2\,409$\,kWh de excedentes $\cdot$ 0,05 =
+120,45\eur; total 435,81\eur/año. Coste 3\,900\eur{} $\Rightarrow$ retorno simple de 8,9 años.
+
+\section*{D.7. Una rampa en la entrada}
+\textbf{Enunciado.} Un portal con dos escalones de 17\,cm (34\,cm en total).
+
+\textbf{Solución.} Al 10\,\% saldrían 3,4\,m, que ya no es menos de 3\,m; al 8\,\%, $0{,}34/0{,}08 = 4{,}25$\,m,
+que sí es menos de 6\,m. Rampa de 4,25\,m con rellanos de 1,5\,m arriba y abajo y pasamanos
+(\py{ramp\_length(0.34)}). La comunidad está obligada si lo pide un vecino mayor de 70 años y el coste
+anual no pasa de doce cuotas (cap.~\ref{cap:accesibilidad}).
+
+\section*{D.8. Puesta en marcha de la piscina}
+\textbf{Enunciado.} Piscina de 10$\times$5\,m, profundidad de 1 a 2\,m, bomba de 10\,m$^3$/h, cloro libre a
+0,5\,ppm y se quiere llegar a 1,5\,ppm con hipoclorito cálcico al 70\,\%.
+
+\textbf{Solución.} $V = 10\cdot 5\cdot 1{,}5 = 75$\,m$^3$. Filtración: $75/10 = 7{,}5$\,h por recirculación.
+Cloro: $75\cdot 1/0{,}70 = 107$\,g, disuelto antes en un cubo de agua y repartido con la depuradora en
+marcha, después de ajustar el pH a 7,2–7,6. \py{pool\_volume}, \py{filtration\_hours},
+\py{pool\_dose\_grams}.

@@ -1,0 +1,86 @@
+\chapter{Domótica, internet y redes en casa}\label{cap:domotica}
+
+\section{La entrada de internet}
+\begin{description}
+\item[Fibra (FTTH):] llega una fibra óptica hasta una roseta; la \emph{ONT} (a menudo integrada en el
+  router) la convierte en señal eléctrica. Es la opción normal hoy.
+\item[Cable coaxial, ADSL y 4G/5G fijo:] alternativas donde no hay fibra. El 5G fijo funciona bien con la
+  antena del router junto a una ventana orientada hacia la estación base.
+\item[ICT (Infraestructura Común de Telecomunicaciones):] los edificios nuevos (y los rehabilitados)
+  tienen canalizaciones comunes y un registro en cada vivienda (RD~346/2011). Cualquier operador tiene
+  derecho a usarlas para darte servicio: si la fibra no ``entra'', el problema suele ser una canalización
+  obstruida o un acuerdo pendiente con la comunidad, que no puede negarse sin causa.
+\end{description}
+
+\section{Wifi que llegue a toda la casa}
+\begin{itemize}
+\item \textbf{Ubicación del router}: centrado, en alto y a la vista, lejos de microondas, espejos,
+  peceras y armarios metálicos. Un router dentro de un mueble o en el suelo de la entrada pierde la mitad
+  de la cobertura.
+\item \textbf{Bandas}: 2,4\,GHz atraviesa mejor las paredes pero es lenta y saturada; 5\,GHz es rápida a
+  corta distancia; 6\,GHz (Wifi 6E y 7) es la más rápida y limpia, con aún menos alcance.
+\item \textbf{Paredes}: el tabique de ladrillo resta algo; el hormigón armado, los forjados y los azulejos
+  de baño y cocina restan mucho. Cada planta suele necesitar su propio punto de acceso.
+\item \textbf{Sistemas en malla (mesh)}: dos o tres nodos que crean una sola red. Funcionan mucho mejor si
+  los nodos se unen por cable Ethernet (\emph{backhaul} cableado).
+\item \textbf{PLC}: llevan la red por la instalación eléctrica. Útiles donde no se puede tirar cable;
+  rinden peor si los enchufes están en circuitos distintos o con regletas con filtro.
+\item \textbf{Cable}: para el televisor, la consola, el ordenador de trabajo y los nodos mesh, cable de
+  categoría 6 por los tubos de la ICT o de la instalación (nunca por el mismo tubo que la electricidad).
+\end{itemize}
+
+\section{Seguridad de la red}
+\begin{pasos}{puesta a punto del router}
+\begin{enumerate}
+\item Cambia la contraseña de administración del router (no la del wifi: la de entrar en su
+  configuración).
+\item Cifrado WPA3 (o WPA2/WPA3 mixto) y una contraseña wifi larga.
+\item Desactiva WPS y la administración remota si no la usas.
+\item Crea una \textbf{red de invitados} y otra para aparatos domóticos y cámaras: si uno se compromete,
+  no ve tus ordenadores.
+\item Actualiza el firmware del router y de los dispositivos; retira los que el fabricante ya no actualiza.
+\end{enumerate}
+\end{pasos}
+
+\section{Domótica}
+\subsection{Protocolos}
+\begin{center}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Protocolo & Características \\
+\midrule
+Wifi & Sin pasarela, pero cada aparato carga la red y suele depender de la nube del fabricante. \\
+Zigbee & Malla de bajo consumo (sensores a pila durante años). Necesita una pasarela (\emph{hub}). \\
+Z-Wave & Similar a Zigbee, banda distinta con menos interferencias, ecosistema más cerrado. \\
+Thread + Matter & El estándar común de los grandes fabricantes: un aparato Matter funciona con cualquier asistente compatible y en local, sin depender de una nube concreta. Es la apuesta segura para comprar hoy. \\
+KNX & Cableado, profesional, para obra nueva o reforma integral. Muy fiable y caro. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Lo que más rinde}
+\begin{itemize}
+\item \textbf{Termostato inteligente} con programación horaria y detección de ausencia: el ahorro más
+  claro en calefacción y aire acondicionado. Las válvulas termostáticas inteligentes en los radiadores
+  permiten calentar sólo las habitaciones ocupadas.
+\item \textbf{Enchufes con medición de consumo}: para descubrir consumos ocultos (el ``stand-by'' de una
+  casa puede pasar de 30–50\,W permanentes, más de 400\,kWh al año) y programar el termo o la lavadora en
+  horas valle o de sol (cap.~\ref{cap:fotovoltaica}).
+\item \textbf{Sensores de inundación} bajo fregadero, lavadora y termo, con \textbf{electroválvula} que
+  cierra el agua automáticamente.
+\item \textbf{Persianas motorizadas} con programación según la hora y la estación (frescor en verano,
+  ganancia solar en invierno).
+\item \textbf{Detectores de humo conectados}: avisan al móvil aunque no estés.
+\end{itemize}
+
+\begin{peligro}Los mecanismos domóticos que sustituyen interruptores o se instalan en cajas de
+registro necesitan neutro en muchos casos y se conectan a 230\,V: aplica las reglas del
+cap.~\ref{cap:electricidad} (corta, comprueba, trabaja) o encárgalos a un instalador. No sobrecargues
+un microrruptor con cargas superiores a las que indica (un termo o un radiador eléctrico necesitan
+relé o contactor).\end{peligro}
+
+\section{Televisión}
+La TDT se recibe con la antena colectiva del edificio. Si se pierden canales tras un cambio de
+frecuencias, la comunidad debe ajustar el amplificador de cabecera (instalador de telecomunicaciones
+registrado). Dentro de casa, las tomas de antena se conectan con cable coaxial de calidad y conectores F;
+un mal conector en un derivador estropea la señal de las tomas siguientes.

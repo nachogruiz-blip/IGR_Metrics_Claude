@@ -1,0 +1,148 @@
+\chapter{Placas solares de autoconsumo}\label{cap:fotovoltaica}
+
+Una instalación fotovoltaica de autoconsumo convierte la luz en electricidad que usas en tu casa en el
+momento en que se produce; lo que sobra se vierte a la red y se descuenta de la factura. Bien
+dimensionada en una vivienda unifamiliar o en la cubierta de un edificio, suele amortizarse en menos
+de diez años y dura veinticinco o más.
+
+\section{Cómo funciona}
+\begin{description}
+\item[Módulos (paneles):] generan corriente continua. Un módulo doméstico actual da 400–500\,Wp
+  (vatios pico, en condiciones de ensayo) y mide unos 1,7–2\,m$^2$.
+\item[Inversor:] convierte la continua en alterna de 230\,V sincronizada con la red. Puede ser:
+  \emph{de cadena} (un aparato para todos los módulos; barato, pero la sombra en uno afecta a la cadena),
+  con \emph{optimizadores} (un pequeño equipo por módulo) o \emph{microinversores} (uno por módulo,
+  ideales con sombras parciales u orientaciones mixtas).
+\item[Contador bidireccional:] el contador inteligente de la distribuidora mide lo que importas y lo que
+  exportas cada hora.
+\item[Batería (opcional):] guarda los excedentes del día para la noche. Hoy son casi siempre de litio
+  ferrofosfato (LFP). Encarecen mucho la instalación: rara vez se pagan solas.
+\item[Protecciones:] fusibles y seccionador de continua, protección contra sobretensiones,
+  diferencial y magnetotérmico propios en el cuadro.
+\end{description}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,box/.style={draw,thick,rounded corners,minimum width=2.1cm,minimum height=0.95cm,align=center}]
+\foreach \i in {0,1,2} \fill[azul!40,draw=azul,thick] (\i*0.75,0) -- (\i*0.75+0.6,0) -- (\i*0.75+0.9,0.9) -- (\i*0.75+0.3,0.9) -- cycle;
+\node[align=center] at (1.05,-0.45) {módulos (CC)};
+\node[box,fill=fondo] (inv) at (4.2,0.45) {inversor};
+\node[box,fill=fondo] (cua) at (7.2,0.45) {cuadro de\\la vivienda};
+\node[box,fill=verde!15] (cons) at (7.2,-1.6) {consumos};
+\node[box,fill=fondo] (cont) at (11.2,0.45) {contador\\bidireccional};
+\node[box,fill=ambar!15] (red) at (11.2,-1.6) {red};
+\node[box,fill=fondo,dashed] (bat) at (4.2,-1.6) {batería\\(opcional)};
+\draw[-Latex,thick] (2.4,0.45) -- node[above]{CC} (inv);
+\draw[-Latex,thick] (inv) -- node[above]{CA} (cua);
+\draw[-Latex,thick] (cua) -- (cons);
+\draw[Latex-Latex,thick] (cua) -- node[above,font=\scriptsize]{excedentes} (cont);
+\draw[Latex-Latex,thick] (cont) -- (red);
+\draw[Latex-Latex,thick,dashed] (inv) -- (bat);
+\end{tikzpicture}
+\caption{Instalación de autoconsumo con excedentes. Lo que no se consume en el momento sale a la red a
+través del contador, que lo mide para la compensación.}
+\label{fig:fv}
+\end{figure}
+
+\section{Cuánto produce}\label{sec:fv-produccion}
+La producción anual se estima con las \textbf{horas solares pico} (HSP: irradiación diaria en kWh/m$^2$
+sobre el plano de los módulos, de unas 3,8 en el norte a 5,5 en el sur y Canarias) y el
+\textbf{rendimiento global} PR (pérdidas por temperatura, cableado, inversor y suciedad, 0,75–0,85):
+\[
+E\ [\text{kWh/año}] = P_\text{pico}\ [\text{kWp}]\times \text{HSP}\times 365\times \text{PR}.
+\]
+Cada kWp produce en España entre 1\,200 y 1\,700\,kWh al año. La herramienta gratuita PVGIS de la
+Comisión Europea da el cálculo exacto para tu tejado (ubicación, inclinación, orientación y sombras).
+\begin{codigo}
+\py{pv\_annual\_yield(4)} $\to$ 5\,256\,kWh/año para 4\,kWp con HSP = 4,5 y PR = 0,8;
+\py{panels\_needed(4000, 450)} $\to$ 9 módulos de 450\,Wp.
+\end{codigo}
+
+\begin{itemize}
+\item \textbf{Orientación}: sur es la óptima; este u oeste pierden un 10–20\,\% pero reparten la
+  producción en la mañana o la tarde, cuando a veces se consume más.
+\item \textbf{Inclinación}: 30–35° en la península maximiza la producción anual; en cubierta plana se
+  usan estructuras inclinadas (separadas para no hacerse sombra) o coplanares con menos inclinación.
+\item \textbf{Sombras}: chimeneas, antenas y edificios cercanos pesan más de lo que parece. Revisa el
+  tejado a distintas horas en invierno, cuando el sol está bajo.
+\end{itemize}
+
+\section{Cuánto ahorra}\label{sec:fv-ahorro}
+El ahorro tiene dos partes:
+\begin{enumerate}
+\item \textbf{Energía autoconsumida}: la que no compras. Vale el precio completo del kWh (energía,
+  peajes, cargos e impuestos). Sin batería, una vivienda autoconsume típicamente el 30–50\,\% de lo que
+  produce; más si teletrabajas o programas lavadora, lavavajillas, termo y aerotermia en las horas de sol.
+\item \textbf{Excedentes compensados}: se pagan mucho peor (precio de mercado mayorista o el que pacte
+  la comercializadora) y en la compensación simplificada sólo pueden reducir el término de energía de
+  la factura hasta cero, nunca la potencia ni generar saldo a favor. Algunas comercializadoras ofrecen
+  ``baterías virtuales'' que guardan en euros lo que sobra; lee sus condiciones.
+\end{enumerate}
+\begin{codigo}
+\py{pv\_savings(5256, 0.4, 0.16, 0.06)} $\to$ 2\,102\,kWh autoconsumidos (336,38\eur) y 3\,154\,kWh de
+excedentes compensados (189,22\eur): 525,60\eur{} al año. Con una instalación de 5\,000\eur,
+\py{simple\_payback(5000, 525.6)} $\to$ 9,5 años de retorno simple.
+\end{codigo}
+\begin{clave}Dimensiona para tu consumo diurno, no para tu tejado: cada kWp de más produce sobre todo
+excedentes, que valen menos de la mitad que la energía autoconsumida. Mira tu curva de consumo horaria en
+la web de la distribuidora (datos del contador inteligente).\end{clave}
+
+\section{Modalidades legales}\label{sec:fv-modalidades}
+\begin{legal}[Real Decreto~244/2019]
+\begin{itemize}
+\item \textbf{Sin excedentes}: un sistema antivertido impide inyectar a la red. Trámite más sencillo, pero
+  se pierde lo que sobra.
+\item \textbf{Con excedentes acogida a compensación}: la opción habitual. Requisitos: fuente renovable,
+  potencia de hasta 100\,kW y un contrato de compensación con tu comercializadora. Los excedentes se
+  valoran cada mes y se descuentan del término de energía.
+\item \textbf{Con excedentes no acogida a compensación}: vendes la energía en el mercado como
+  productor, con alta en el registro y obligaciones fiscales. Sólo compensa en instalaciones grandes.
+\end{itemize}
+\end{legal}
+
+\section{Legalización y trámites}
+\begin{pasos}{de la idea a la instalación legal}
+\begin{enumerate}
+\item Pide al menos tres presupuestos con estudio de producción (PVGIS), marca y modelo de módulos e
+  inversor, garantías (producto 12–25 años, rendimiento 25–30 años, inversor 5–10 ampliables) y lo que
+  incluye la tramitación.
+\item \textbf{Permiso municipal}: licencia de obra, declaración responsable o comunicación previa según
+  el ayuntamiento. Muchos bonifican el ICIO (impuesto de obras) y el IBI durante varios años: pregunta.
+\item Si vives en un edificio, autorización de la comunidad (§\ref{sec:fv-comunidad}).
+\item Montaje por \textbf{empresa instaladora habilitada}, que emite el \textbf{certificado de
+  instalación (CIE)} y lo registra en la comunidad autónoma.
+\item Inscripción en el registro autonómico de autoconsumo, que comunica los datos a la distribuidora.
+  Las instalaciones de hasta 15\,kW en suelo urbanizado están exentas de permisos de acceso y conexión.
+\item Firma del contrato de compensación de excedentes con tu comercializadora y adaptación del
+  contrato de acceso. A partir de ahí, la compensación aparece en la factura.
+\end{enumerate}
+\end{pasos}
+Ha habido subvenciones (fondos europeos gestionados por las comunidades autónomas) y deducciones en el
+IRPF por mejora de la eficiencia energética. Comprueba si siguen vigentes \emph{antes} de firmar: muchas
+exigen solicitarlas antes de empezar la obra.
+
+\section{En un edificio: autoconsumo colectivo}\label{sec:fv-comunidad}
+\begin{itemize}
+\item La instalación en la cubierta común para uso colectivo puede aprobarse con el voto de un
+  \textbf{tercio} de los propietarios que representen un tercio de las cuotas (art.~17.1 LPH); el coste
+  sólo se repercute a quienes la aprueben o se adhieran después.
+\item La energía se reparte entre los participantes con \textbf{coeficientes de reparto} fijos o
+  variables por hora, firmados por todos y comunicados a la distribuidora.
+\item Las instalaciones próximas a través de red pueden alimentar a consumidores situados a una
+  distancia limitada (hoy hasta 2\,km para instalaciones en cubierta); así nacen las comunidades
+  energéticas de barrio.
+\item Para un uso privativo de una parte de la cubierta común (un vecino que quiere sus propios
+  módulos), hace falta acuerdo de la junta.
+\end{itemize}
+
+\section{Mantenimiento y seguridad}
+\begin{itemize}
+\item Revisa en la app del inversor la producción diaria: una caída brusca sin nubes indica una avería
+  o un módulo sombreado.
+\item Limpieza: la lluvia basta en la mayoría de zonas; con mucho polvo o calima, agua sin cal y cepillo
+  suave, temprano y con los módulos fríos. Nada de hidrolimpiadora ni subir sin línea de vida.
+\item Revisión anual de conexiones, estructura (tornillería, corrosión) y protecciones.
+\end{itemize}
+\begin{peligro}Los módulos producen tensión en cuanto les da la luz, aunque el inversor esté
+apagado: un string doméstico puede superar los 400\,V de continua. No desconectes conectores ni toques
+el cableado de continua: es trabajo del instalador.\end{peligro}

@@ -1,0 +1,98 @@
+\chapter{Accesibilidad y adaptación de la vivienda}\label{cap:accesibilidad}
+
+Adaptar una casa a una silla de ruedas, a un andador o simplemente a la edad no es sólo cuestión de
+obras: también hay derechos frente a la comunidad y ayudas. Las cifras técnicas de este capítulo vienen
+del Código Técnico de la Edificación (DB~SUA) para itinerarios accesibles; en una vivienda privada no son
+obligatorias, pero son la referencia de lo que funciona.
+
+\section{Derechos frente a la comunidad}
+\begin{legal}[Ley de Propiedad Horizontal, art.~10]
+La comunidad está \textbf{obligada}, sin necesidad de acuerdo de la junta, a hacer las obras y ajustes
+razonables de accesibilidad (rampas, ascensor, salvaescaleras, puertas automáticas) cuando las pida un
+propietario en cuya vivienda viva, trabaje o sea voluntario una persona con discapacidad o mayor de
+70 años, siempre que su coste anual repercutido, descontadas subvenciones, no supere \textbf{doce
+mensualidades ordinarias} de gastos comunes. Si las supera, puede acordarse por mayoría simple
+(art.~17.2) y el solicitante puede asumir el exceso.
+\end{legal}
+Si la comunidad se niega, la vía es requerir por escrito al presidente y, después, demandar. Las obras
+dentro de tu vivienda son tuyas (con licencia municipal si procede).
+
+\section{Rampas}\label{sec:rampas}
+\begin{legal}[CTE DB~SUA~1, apartado~4.3]
+Una rampa de un itinerario accesible puede tener una pendiente máxima del \textbf{10\,\%} si mide menos
+de 3\,m, del \textbf{8\,\%} si mide menos de 6\,m y del \textbf{6\,\%} en el resto, con tramos de 9\,m como
+máximo, rellanos intermedios de 1,5\,m y pasamanos a ambos lados. Fuera de itinerarios accesibles, el
+máximo es el 12\,\%.
+\end{legal}
+Como la pendiente admitida depende de la longitud, y la longitud de la pendiente, se prueba de la más
+pronunciada a la más suave:
+\begin{codigo}
+\py{ramp\_length(0.25)} $\to$ 2,5\,m (10\,\%) para un escalón de 25\,cm; \py{ramp\_length(0.4)} $\to$ 5,0\,m
+(8\,\%); \py{ramp\_length(0.5)} $\to$ 8,33\,m (6\,\%). \py{max\_ramp\_slope(4)} $\to$ 0,08.
+\end{codigo}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.4cm,y=1.4cm,font=\small]
+\fill[black!10] (0,0) -- (3.4,0) -- (3.4,0.4) -- (0,0) -- cycle;
+\fill[black!10] (3.4,0) rectangle (4.5,0.4);
+\draw[very thick,azul] (0,0) -- node[above,sloped]{rampa de 5\,m al 8\,\%} (3.4,0.4) -- (4.5,0.4);
+\draw[thick] (-0.6,0) -- (4.6,0);
+\draw[|-|] (3.55,0) -- node[right]{0,40\,m} (3.55,0.4);
+\draw[|-|] (0,-0.25) -- node[below]{5,00\,m (proyección horizontal $\approx$ longitud)} (3.4,-0.25);
+\draw[|-|] (3.4,-0.25) -- node[below right]{rellano 1,5\,m} (4.5,-0.25);
+\draw[thick,rojo] (0,0.55) -- (3.4,0.95) -- (4.5,0.95) node[above left,font=\scriptsize,yshift=1mm]{pasamanos a 0,90 y 0,70\,m};
+\end{tikzpicture}
+\caption{Perfil de una rampa accesible para salvar 40\,cm (escala vertical exagerada).}
+\label{fig:rampa}
+\end{figure}
+
+Para un escalón aislado de pocos centímetros (umbral de terraza, plato de ducha) bastan rampas
+portátiles de aluminio o goma. Para salvar escaleras: \emph{salvaescaleras} de silla o de plataforma, o
+plataformas elevadoras verticales.
+
+\section{Dimensiones de referencia}
+\begin{center}
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+Elemento & Medida orientativa para silla de ruedas \\
+\midrule
+Paso libre de puertas & 0,80\,m como mínimo (hoja de 0,90\,m); manillas de palanca \\
+Pasillos & 1,10–1,20\,m de ancho \\
+Espacio de giro & Círculo de 1,50\,m de diámetro libre de obstáculos \\
+Altura de mecanismos & Interruptores y enchufes entre 0,80 y 1,20\,m; tomas a más de 0,40\,m del suelo \\
+Inodoro & Asiento a 0,45–0,50\,m; espacio de transferencia lateral de 0,80\,m \\
+Barras de apoyo & A 0,70–0,75\,m de altura, una abatible en el lado de transferencia \\
+Lavabo & Sin pie ni mueble debajo, con hueco libre de 0,70\,m de alto \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{El baño, lo primero}
+La mayoría de las caídas domésticas graves ocurren en el baño. Las reformas más útiles:
+\begin{itemize}
+\item \textbf{Cambiar la bañera por un plato de ducha} extraplano o a ras de suelo, antideslizante (clase 3
+  de resbaladicidad en zonas húmedas), con mampara abatible o cortina y un asiento abatible de pared.
+\item \textbf{Barras de apoyo} ancladas a la pared maciza con tacos adecuados (cap.~\ref{cap:taladrar}): una
+  barra mal anclada es más peligrosa que no tenerla. Nunca uses el toallero como asidero.
+\item Grifería termostática (evita quemaduras) y de palanca.
+\item Inodoro elevado o alzador, y luz automática con sensor de presencia.
+\end{itemize}
+
+\section{El resto de la casa}
+\begin{itemize}
+\item Retira alfombras sueltas y cables por el suelo; suelos antideslizantes y sin desniveles.
+\item Iluminación abundante, interruptores luminosos y luces de paso nocturnas.
+\item Pasamanos a ambos lados en escaleras interiores.
+\item Cocina: zonas de trabajo a distintas alturas, placa de inducción (no queda llama y se apaga sola),
+  armarios con baldas extraíbles.
+\item Domótica (cap.~\ref{cap:domotica}): control por voz de luces y persianas, videoportero en el móvil,
+  sensores de caída o de inactividad, teleasistencia.
+\end{itemize}
+
+\section{Ayudas}
+Hay ayudas autonómicas y municipales para la adaptación de viviendas y para la accesibilidad de edificios
+(a menudo dentro de los programas de rehabilitación), y prestaciones de la Ley de Dependencia para
+productos de apoyo. Las obras de accesibilidad en la vivienda habitual de personas con discapacidad o
+mayores pueden tener un IVA reducido. Las condiciones cambian cada año: pregunta en los servicios
+sociales de tu ayuntamiento y en la oficina de vivienda de tu comunidad autónoma \emph{antes} de
+empezar la obra.

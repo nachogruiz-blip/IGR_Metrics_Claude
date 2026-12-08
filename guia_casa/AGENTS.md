@@ -14,21 +14,28 @@ a este archivo.
   calendario de mantenimiento + fórmulas + glosario + normativa. 6 figuras TikZ/pgfplots (sin PNG).
   Paquete `casa/` (un módulo, `calculos.py`, 26 funciones y 4 tablas), `scripts/calculadoras.py` con 12
   subórdenes; 30 tests (< 1 s, sin red).
-- **Pendiente / ideas**: capítulo de energía solar fotovoltaica de autoconsumo (dimensionado, compensación
-  de excedentes, legalización); domótica y redes (wifi, cableado, PLC); jardín, piscina y riego; seguridad
-  (alarmas, cámaras y protección de datos); accesibilidad (rampas, baños adaptados, ayudas); ejercicios
-  resueltos de cálculo; fotografías o ilustraciones de paso a paso.
+- **Hecho (v1.1, dic. 2026)**: parte IV «Más allá de lo básico» con 5 capítulos nuevos (20 placas solares de
+  autoconsumo: producción, ahorro, modalidades del RD 244/2019, legalización, autoconsumo colectivo; 21 domótica,
+  internet y redes; 22 jardín, riego y piscina; 23 seguridad: alarmas, cámaras y RGPD, cerramientos; 24
+  accesibilidad: art. 10 LPH, rampas del CTE, baño adaptado, ayudas) y apéndice D con 8 ejercicios resueltos
+  (`tests/test_ejercicios.py`). 11 funciones nuevas (fotovoltaica, piscina, riego, rampas) y 3 subórdenes del
+  CLI (`solar`, `piscina`, `rampa`). 2 figuras nuevas (esquema fotovoltaico, perfil de rampa). PDF de 97 págs.; 37 funciones y 4 tablas; 44 tests.
+- **Pendiente / ideas**: fotografías o ilustraciones de paso a paso (necesitan material propio con licencia);
+  recarga de
+  vehículo eléctrico (ITC-BT-52) como capítulo propio; mudanzas y cambios de suministros; eficiencia
+  energética y lectura del certificado.
 
 ## Mapa
 
 | Ruta | Responsabilidad |
 |---|---|
-| `casa/calculos.py` | Electricidad (intensidad, caída de tensión, sección, potencia simultánea, coste, tabla C1–C5), gas (m³→kWh), clima (frigorías, potencia de frío, bomba de calor vs caldera), punto de rocío, fontanería (bar→m c.a., caudal, pendiente), pintura, suelos, azulejos, rodapiés, ingletes, tacos, mortero, fianza |
-| `scripts/calculadoras.py` | CLI con `argparse`: `pintura`, `suelo`, `azulejos`, `rodapie`, `inglete`, `cable`, `rocio`, `frio`, `aerotermia`, `gas`, `mortero`, `fianza` |
+| `casa/calculos.py` | Electricidad (intensidad, caída de tensión, sección, potencia simultánea, coste, tabla C1–C5), gas (m³→kWh), clima (frigorías, potencia de frío, bomba de calor vs caldera), punto de rocío, fontanería (bar→m c.a., caudal, pendiente), pintura, suelos, azulejos, rodapiés, ingletes, tacos, mortero, fianza, fotovoltaica (producción, módulos, ahorro con compensación, retorno), piscina (volumen, dosis, filtración, sal), riego, rampas |
+| `scripts/calculadoras.py` | CLI con `argparse`: `pintura`, `suelo`, `azulejos`, `rodapie`, `inglete`, `cable`, `rocio`, `frio`, `aerotermia`, `gas`, `mortero`, `fianza`, `solar`, `piscina`, `rampa` |
 | `tests/test_calculos.py` | Ejemplos resueltos de la guía contra sus valores |
+| `tests/test_ejercicios.py` | Ejercicios del apéndice D |
 | `tests/test_documento.py` | Coherencia LaTeX ↔ librería: todos los capítulos incluidos, toda función citada existe, toda función pública aparece en el apéndice B, `\ref` resueltas, aviso legal presente; CLI |
 | `latex/main.tex` | Preámbulo, recuadros (`clave`, `peligro`, `truco`, `legal`, `pasos{…}`, `codigo`) y orden de capítulos |
-| `latex/capitulos/NN_*.tex` | Un archivo por capítulo; `A_`, `B_`, `C_` apéndices; `bibliografia.tex` normativa |
+| `latex/capitulos/NN_*.tex` | Un archivo por capítulo; `A_`–`D_` apéndices (mantenimiento, fórmulas, glosario, ejercicios); `bibliografia.tex` normativa |
 
 ## Comandos (desde `guia_casa/`)
 
@@ -63,3 +70,4 @@ cd latex && latexmk -pdf main.tex              # → latex/main.pdf (comprometer
   `main.tex` en su parte, una línea en la estructura de `01_introduccion.tex` y en el Estado de arriba.
 - **Nueva tarea de mantenimiento periódica**: fila en `A_mantenimiento.tex`.
 - **Nuevo término**: entrada en `C_glosario.tex` (orden alfabético).
+- **Nuevo ejercicio resuelto**: sección `D.N` en `D_ejercicios.tex` y su test en `tests/test_ejercicios.py`.
